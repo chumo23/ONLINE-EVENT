@@ -1,0 +1,67 @@
+# Production on one Linux VM (e.g. Hetzner / any VPS with a public IPv4).
+#   cp deploy/.env.production.example deploy/.env.production   # fill it in
+#   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env.production up -d --build
+#
+# Profiles:
+#   (default)           web + server, database given by DATABASE_URL (e.g. Neon)
+#   --profile db        + local PostgreSQL container
+#   --profile livekit   + self-hosted LiveKit (otherwise use LiveKit Cloud)
+
+name: ves
+
+services:
+  web:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: web }
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [server]
+
+  server:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: server }
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      NODE_ENV: production
+      CLIENT_ORIGIN: https://${DOMAIN}
+      UPLOAD_DIR: /data/uploads # only used without S3_* (R2) settings
+    volumes:
+      - uploads:/data/uploads
+
+  postgres:
+    profiles: [db]
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ves
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ves
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ves -d ves"]
+      interval: 5s
+      retries: 10
+
+  livekit:
+    profiles: [livekit]
+    image: livekit/livekit-server:latest
+    restart: unless-stopped
+    # WebRTC needs the real public IP and many UDP ports: host networking is the simple way.
+    network_mode: host
+    command: --config /etc/livekit.yaml
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+
+volumes:
+  caddy-data:
+  caddy-config:
+  uploads:
+  pgdata:

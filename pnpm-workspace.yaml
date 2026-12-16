@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  esbuild: true
+  # Prisma downloads its schema engine (used by `prisma migrate`) in postinstall.
+  prisma: true
+  "@prisma/engines": true
+  msgpackr-extract: false

@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ves
+      POSTGRES_PASSWORD: ves
+      POSTGRES_DB: ves
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ves -d ves"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  livekit:
+    image: livekit/livekit-server:latest
+    restart: unless-stopped
+    # --dev: API key "devkey", secret "secret"; fine for local development only
+    command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
+    ports:
+      - "7880:7880"     # HTTP / WebSocket signaling
+      - "7881:7881"     # WebRTC over TCP
+      - "7882:7882/udp" # WebRTC over UDP
+
+volumes:
+  pgdata:

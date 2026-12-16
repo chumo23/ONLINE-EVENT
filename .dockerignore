@@ -1,0 +1,8 @@
+node_modules
+**/node_modules
+**/dist
+.env
+deploy/.env.production
+apps/server/uploads
+apps/server/src/generated
+*.log

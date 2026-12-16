@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3b6b"/><stop offset="1" stop-color="#3d78b8"/></linearGradient></defs>
+  <rect width="900" height="1200" fill="url(#g)"/>
+  <g fill="#fff" opacity="0.8">
+    <circle cx="80" cy="120" r="6"/><circle cx="210" cy="60" r="4"/><circle cx="760" cy="140" r="7"/><circle cx="640" cy="70" r="4"/><circle cx="830" cy="300" r="5"/><circle cx="60" cy="420" r="5"/><circle cx="420" cy="40" r="5"/>
+  </g>
+  <polygon points="450,200 600,520 300,520" fill="#2f7a4f"/><polygon points="450,300 640,680 260,680" fill="#2b6d47"/>
+  <rect x="425" y="680" width="50" height="60" fill="#7a4a2a"/>
+  <polygon points="450,160 462,192 496,192 469,212 479,244 450,225 421,244 431,212 404,192 438,192" fill="#f6c445"/>
+  <g fill="#e94b3c"><circle cx="400" cy="420" r="12"/><circle cx="520" cy="580" r="12"/><circle cx="370" cy="620" r="12"/></g>
+  <g fill="#f6c445"><circle cx="480" cy="460" r="12"/><circle cx="430" cy="560" r="12"/><circle cx="560" cy="640" r="12"/></g>
+  <rect y="760" width="900" height="440" fill="#f4f8fc"/>
+  <text x="450" y="860" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#1d3b6b" text-anchor="middle">Winter Snow Town Carnival</text>
+  <text x="450" y="930" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#3a4b60" text-anchor="middle">Winter Event Town · Online event</text>
+  <text x="450" y="1010" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="32" fill="#3a4b60" text-anchor="middle">📅 Starts Sat, Dec 20 at 7:00 PM</text>
+  <text x="450" y="1062" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#3a4b60" text-anchor="middle">Walk up to chat · Visit the gallery · Grab a hot cocoa</text>
+  <text x="450" y="1140" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#7a8899" text-anchor="middle">(Sample poster — replace it from the admin area)</text>
+</svg>

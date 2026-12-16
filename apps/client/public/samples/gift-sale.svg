@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#c8322b"/>
+  <rect x="40" y="40" width="820" height="1120" fill="none" stroke="#f6c445" stroke-width="10" stroke-dasharray="30 20"/>
+  <rect x="330" y="300" width="240" height="220" fill="#2f7a4f"/><rect x="430" y="300" width="40" height="220" fill="#f6c445"/><rect x="330" y="390" width="240" height="40" fill="#f6c445"/>
+  <text x="450" y="210" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#fff" text-anchor="middle">Christmas Sale</text>
+  <text x="450" y="680" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="56" fill="#f6c445" text-anchor="middle">50% off all outfits</text>
+  <text x="450" y="770" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#fff" text-anchor="middle">(Sample content — no gifts are really shipped 🎁)</text>
+</svg>

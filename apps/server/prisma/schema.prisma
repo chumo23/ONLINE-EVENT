@@ -1,0 +1,72 @@
+// Stage 7: the map, admin settings and uploads live in PostgreSQL.
+// After editing: `pnpm --filter @ves/server db:migrate` (creates a migration + regenerates the client).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// The /admin editor's working copy (a single row, id "main"). Autosaved; players never see it.
+model MapDraft {
+  id        String   @id @default("main")
+  doc       Json
+  updatedAt DateTime @updatedAt
+}
+
+/// Every published map. Players get the newest one.
+model MapRelease {
+  version   Int      @id @default(autoincrement())
+  doc       Json
+  createdAt DateTime @default(now())
+}
+
+/// Admin settings as JSON values: "event" (EventInfo), "proximity" (ProximityConfig).
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+/// Files uploaded for bulletin boards (bytes live in the storage adapter, e.g. ./uploads).
+model Upload {
+  id           String   @id
+  originalName String
+  mime         String
+  size         Int
+  url          String
+  createdAt    DateTime @default(now())
+}
+
+enum Role {
+  user
+  coadmin
+  admin
+}
+
+/// Player / staff accounts. Admins come from ADMIN_EMAILS; co-admins are set in /admin → Users.
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(user)
+  /// Bumped on password reset (and role change): older tokens stop working.
+  tokenVersion Int       @default(0)
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+}
+
+/// The latest emailed verification code per address and purpose ("signup" / "reset"). Stored hashed.
+model EmailCode {
+  email     String
+  purpose   String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  sentAt    DateTime @default(now())
+
+  @@id([email, purpose])
+}

@@ -1,0 +1,24 @@
+{
+  "name": "virtual-event-space",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @ves/client --filter @ves/server dev",
+    "dev:client": "pnpm --filter @ves/client dev",
+    "dev:server": "pnpm --filter @ves/server dev",
+    "livekit": "livekit-server --dev",
+    "db": "node scripts/db.mjs",
+    "share": "pnpm --filter @ves/client build && pnpm --parallel --filter @ves/client --filter @ves/server share",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "bot": "pnpm --filter @ves/server bot"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

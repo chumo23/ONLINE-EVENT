@@ -1,0 +1,37 @@
+{
+  "name": "@ves/server",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "bot": "tsx scripts/bot.ts",
+    "share": "tsx src/index.ts",
+    "test": "vitest run",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@colyseus/core": "^0.18.30",
+    "@colyseus/schema": "^5.0.53",
+    "@colyseus/ws-transport": "^0.18.5",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "10.1.9",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@ves/shared": "workspace:*",
+    "fastify": "^5.12.8",
+    "livekit-server-sdk": "^2.20.2"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "^0.18.10",
+    "@types/node": "^26.6.12",
+    "prisma": "7.10.1",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="-60 -60 120 120">
+  <rect x="-60" y="-60" width="120" height="120" fill="#f4f8fc"/>
+  <g fill="#8996a6"><rect x="-60" y="-18" width="120" height="6"/><rect x="-60" y="12" width="120" height="6"/><rect x="-18" y="-60" width="6" height="120"/><rect x="12" y="-60" width="6" height="120"/></g>
+  <rect x="-12" y="-12" width="24" height="24" fill="#dfeaf3" stroke="#b8c6d6" stroke-width="0.4"/>
+  <polygon points="0,-5 4,4 -4,4" fill="#2f7a4f"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="0" y="9" font-size="3" fill="#1d3b6b">Christmas Square</text>
+    <rect x="-37" y="-27" width="8" height="7" fill="#e9a04b"/><text x="-33" y="-29" font-size="2.8" fill="#1d3b6b">Snowman Cafe</text>
+    <rect x="-5" y="-27" width="10" height="7" fill="#4aa3df"/><text x="0" y="-29" font-size="2.8" fill="#1d3b6b">Winter Gallery</text>
+    <rect x="29" y="-27" width="8" height="7" fill="#e94b3c"/><text x="33" y="-29" font-size="2.8" fill="#1d3b6b">Reindeer Gifts</text>
+    <text x="0" y="-50" font-size="5" font-weight="700" fill="#1d3b6b">Snow Town Map</text>
+    <text x="0" y="40" font-size="2.6" fill="#3a4b60">Colored buildings can be entered: walk into the door</text>
+    <text x="0" y="45" font-size="2.6" fill="#3a4b60">Bulletin boards: walk up and press E</text>
+  </g>
+</svg>

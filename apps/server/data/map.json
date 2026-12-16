@@ -1,0 +1,9255 @@
+{
+  "name": "Winter Event Town",
+  "objects": [
+    {
+      "id": "road-x-15--57",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -57,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15--57",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -57
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15--51",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -51,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15--51",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -51
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15--45",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -45,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15--45",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -45
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15--39",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -39,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15--39",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -39
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15--33",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -33,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15--33",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -33
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15--27",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -27,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15--27",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -27
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15--21",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -21,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15--21",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -21
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15--9",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -9,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15--9",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15--3",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -3,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15--3",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15-3",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 3,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15-3",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15-9",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 9,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15-9",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15-21",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 21,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15-21",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 21
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15-27",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 27,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15-27",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 27
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15-33",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 33,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15-33",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 33
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15-39",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 39,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15-39",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 39
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15-45",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 45,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15-45",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 45
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15-51",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 51,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15-51",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 51
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x-15-57",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 57,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z-15-57",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 57
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15--57",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -57,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15--57",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -57
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15--51",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -51,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15--51",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -51
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15--45",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -45,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15--45",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -45
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15--39",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -39,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15--39",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -39
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15--33",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -33,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15--33",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -33
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15--27",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -27,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15--27",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -27
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15--21",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -21,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15--21",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -21
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15--9",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -9,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15--9",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15--3",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -3,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15--3",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15-3",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 3,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15-3",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15-9",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 9,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15-9",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15-21",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 21,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15-21",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 21
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15-27",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 27,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15-27",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 27
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15-33",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 33,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15-33",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 33
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15-39",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 39,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15-39",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 39
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15-45",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 45,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15-45",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 45
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15-51",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 51,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15-51",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 51
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-x15-57",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 57,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "road-z15-57",
+      "type": "model",
+      "props": {
+        "asset": "road-straight"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 57
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "crossroad--15--15",
+      "type": "model",
+      "props": {
+        "asset": "road-crossroad"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "crossroad--15-15",
+      "type": "model",
+      "props": {
+        "asset": "road-crossroad"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -15,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "crossroad-15--15",
+      "type": "model",
+      "props": {
+        "asset": "road-crossroad"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": -15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "crossroad-15-15",
+      "type": "model",
+      "props": {
+        "asset": "road-crossroad"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 15,
+        "y": 0.05,
+        "z": 15
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -54,
+        "y": 0,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-2",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -48,
+        "y": 0,
+        "z": -18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-3",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -11.3,
+        "y": 0,
+        "z": -54
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-4",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -18.7,
+        "y": 0,
+        "z": -48
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-5",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -42,
+        "y": 0,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-6",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -36,
+        "y": 0,
+        "z": -18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-7",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -11.3,
+        "y": 0,
+        "z": -42
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-8",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -18.7,
+        "y": 0,
+        "z": -36
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-9",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -30,
+        "y": 0,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-10",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": -18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-11",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -11.3,
+        "y": 0,
+        "z": -30
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-12",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -18.7,
+        "y": 0,
+        "z": -24
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-13",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -6,
+        "y": 0,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-15",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -11.3,
+        "y": 0,
+        "z": -6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-16",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -18.7,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-17",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-18",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 12,
+        "y": 0,
+        "z": -18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-19",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -11.3,
+        "y": 0,
+        "z": 6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-20",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -18.7,
+        "y": 0,
+        "z": 12
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-21",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-22",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 36,
+        "y": 0,
+        "z": -18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-23",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -11.3,
+        "y": 0,
+        "z": 30
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-24",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -18.7,
+        "y": 0,
+        "z": 36
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-25",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 42,
+        "y": 0,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-26",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 48,
+        "y": 0,
+        "z": -18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-27",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -11.3,
+        "y": 0,
+        "z": 42
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-28",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -18.7,
+        "y": 0,
+        "z": 48
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-29",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 54,
+        "y": 0,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-30",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 60,
+        "y": 0,
+        "z": -18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-31",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -11.3,
+        "y": 0,
+        "z": 54
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-32",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -18.7,
+        "y": 0,
+        "z": 60
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-33",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -54,
+        "y": 0,
+        "z": 18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-34",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -48,
+        "y": 0,
+        "z": 11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-35",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 18.7,
+        "y": 0,
+        "z": -54
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-36",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 11.3,
+        "y": 0,
+        "z": -48
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-37",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -42,
+        "y": 0,
+        "z": 18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-38",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -36,
+        "y": 0,
+        "z": 11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-39",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 18.7,
+        "y": 0,
+        "z": -42
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-40",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 11.3,
+        "y": 0,
+        "z": -36
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-41",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -30,
+        "y": 0,
+        "z": 18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-42",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": 11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-43",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 18.7,
+        "y": 0,
+        "z": -30
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-44",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 11.3,
+        "y": 0,
+        "z": -24
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-45",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -6,
+        "y": 0,
+        "z": 18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-46",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-47",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 18.7,
+        "y": 0,
+        "z": -6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-48",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 11.3,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-49",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": 18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-50",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 12,
+        "y": 0,
+        "z": 11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-51",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 18.7,
+        "y": 0,
+        "z": 6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-52",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 11.3,
+        "y": 0,
+        "z": 12
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-53",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": 18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-54",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 36,
+        "y": 0,
+        "z": 11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-55",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 18.7,
+        "y": 0,
+        "z": 30
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-56",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 11.3,
+        "y": 0,
+        "z": 36
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-57",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 42,
+        "y": 0,
+        "z": 18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-58",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 48,
+        "y": 0,
+        "z": 11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-59",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 18.7,
+        "y": 0,
+        "z": 42
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-60",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 11.3,
+        "y": 0,
+        "z": 48
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-61",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 54,
+        "y": 0,
+        "z": 18.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-62",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 60,
+        "y": 0,
+        "z": 11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-63",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 18.7,
+        "y": 0,
+        "z": 54
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "lamp-64",
+      "type": "model",
+      "props": {
+        "asset": "light-curved"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 11.3,
+        "y": 0,
+        "z": 60
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "town-tree",
+      "type": "model",
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "scale": {
+        "x": 4,
+        "y": 4,
+        "z": 4
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "present",
+      "type": "model",
+      "props": {
+        "asset": "present-a-cube"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": 3.153,
+        "y": 0,
+        "z": 0.975
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.3,
+        "z": 0
+      }
+    },
+    {
+      "id": "present-2",
+      "type": "model",
+      "props": {
+        "asset": "present-b-rectangle"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": 1.54,
+        "y": 0,
+        "z": 2.919
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.085,
+        "z": 0
+      }
+    },
+    {
+      "id": "present-3",
+      "type": "model",
+      "props": {
+        "asset": "present-a-round"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": -0.975,
+        "y": 0,
+        "z": 3.153
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.871,
+        "z": 0
+      }
+    },
+    {
+      "id": "present-4",
+      "type": "model",
+      "props": {
+        "asset": "present-b-cube"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": -2.919,
+        "y": 0,
+        "z": 1.54
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.656,
+        "z": 0
+      }
+    },
+    {
+      "id": "present-5",
+      "type": "model",
+      "props": {
+        "asset": "present-a-cube"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": -3.153,
+        "y": 0,
+        "z": -0.975
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.442,
+        "z": 0
+      }
+    },
+    {
+      "id": "present-6",
+      "type": "model",
+      "props": {
+        "asset": "present-b-rectangle"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": -1.54,
+        "y": 0,
+        "z": -2.919
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.227,
+        "z": 0
+      }
+    },
+    {
+      "id": "present-7",
+      "type": "model",
+      "props": {
+        "asset": "present-a-round"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": 0.975,
+        "y": 0,
+        "z": -3.153
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.012,
+        "z": 0
+      }
+    },
+    {
+      "id": "present-8",
+      "type": "model",
+      "props": {
+        "asset": "present-b-cube"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": 2.919,
+        "y": 0,
+        "z": -1.54
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.798,
+        "z": 0
+      }
+    },
+    {
+      "id": "snowman",
+      "type": "model",
+      "props": {
+        "asset": "snowman-hat"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": 6.5,
+        "y": 0,
+        "z": 4
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "snowman-2",
+      "type": "model",
+      "props": {
+        "asset": "snowman"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": -6.5,
+        "y": 0,
+        "z": 4.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "reindeer",
+      "type": "model",
+      "props": {
+        "asset": "reindeer"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": -7,
+        "y": 0,
+        "z": -5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.8,
+        "z": 0
+      }
+    },
+    {
+      "id": "sled",
+      "type": "model",
+      "props": {
+        "asset": "sled"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": -5.4,
+        "y": 0,
+        "z": -6.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.8,
+        "z": 0
+      }
+    },
+    {
+      "id": "train",
+      "type": "model",
+      "props": {
+        "asset": "train-locomotive"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": -6
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.6,
+        "z": 0
+      }
+    },
+    {
+      "id": "train-wagon",
+      "type": "model",
+      "props": {
+        "asset": "train-wagon"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 7.6,
+        "y": 0,
+        "z": -4.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.6,
+        "z": 0
+      }
+    },
+    {
+      "id": "plaza-lantern",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": -10,
+        "y": 0,
+        "z": -10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "plaza-lantern-2",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": 10,
+        "y": 0,
+        "z": -10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "plaza-lantern-3",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": -10,
+        "y": 0,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "plaza-lantern-4",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": 10,
+        "y": 0,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "plaza-bench",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "position": {
+        "x": 2.2,
+        "y": 0,
+        "z": 8.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "plaza-bench-2",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "position": {
+        "x": 8.5,
+        "y": 0,
+        "z": 2.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "plaza-bench-3",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "position": {
+        "x": -8.5,
+        "y": 0,
+        "z": 2.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "plaza-bench-4",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "position": {
+        "x": 2.2,
+        "y": 0,
+        "z": -8.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "candy-cane",
+      "type": "model",
+      "props": {
+        "asset": "candy-cane-red"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": -11,
+        "y": 0,
+        "z": -3
+      },
+      "rotation": {
+        "x": 0,
+        "y": -11,
+        "z": 0
+      }
+    },
+    {
+      "id": "candy-cane-2",
+      "type": "model",
+      "props": {
+        "asset": "candy-cane-red"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 11,
+        "y": 0,
+        "z": 3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 11,
+        "z": 0
+      }
+    },
+    {
+      "id": "candy-cane-3",
+      "type": "model",
+      "props": {
+        "asset": "candy-cane-red"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": -3,
+        "y": 0,
+        "z": -11
+      },
+      "rotation": {
+        "x": 0,
+        "y": -3,
+        "z": 0
+      }
+    },
+    {
+      "id": "candy-cane-4",
+      "type": "model",
+      "props": {
+        "asset": "candy-cane-red"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 11
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "candy-cane-5",
+      "type": "model",
+      "props": {
+        "asset": "candy-cane-red"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": -11,
+        "y": 0,
+        "z": 6
+      },
+      "rotation": {
+        "x": 0,
+        "y": -11,
+        "z": 0
+      }
+    },
+    {
+      "id": "candy-cane-6",
+      "type": "model",
+      "props": {
+        "asset": "candy-cane-red"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 11,
+        "y": 0,
+        "z": -7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 11,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 2.5,
+        "y": 2.5,
+        "z": 2.5
+      },
+      "position": {
+        "x": -9,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 7.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-2",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 2.5,
+        "y": 2.5,
+        "z": 2.5
+      },
+      "position": {
+        "x": 9,
+        "y": 0,
+        "z": -9
+      },
+      "rotation": {
+        "x": 0,
+        "y": -9,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-3",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 2.5,
+        "y": 2.5,
+        "z": 2.5
+      },
+      "position": {
+        "x": -9,
+        "y": 0,
+        "z": -2
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-4",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 2.5,
+        "y": 2.5,
+        "z": 2.5
+      },
+      "position": {
+        "x": 2,
+        "y": 0,
+        "z": -9.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -9.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "spawn-square",
+      "type": "spawn",
+      "props": {
+        "radius": 3
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "board-welcome",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/welcome-poster.svg",
+        "title": "About the event",
+        "fileType": "image"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "position": {
+        "x": -4.5,
+        "y": 0,
+        "z": 10.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "board-agenda",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/agenda.pdf",
+        "title": "Event agenda",
+        "fileType": "pdf"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "position": {
+        "x": 4.5,
+        "y": 0,
+        "z": 10.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "board-map",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/town-guide.svg",
+        "title": "Snow Town map guide",
+        "fileType": "image"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "position": {
+        "x": 19.5,
+        "y": 0,
+        "z": 9
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe",
+      "type": "building",
+      "props": {
+        "door": {
+          "x": 0,
+          "z": 3.25
+        },
+        "name": "Snowman Cafe",
+        "asset": "building-a",
+        "interior": {
+          "depth": 10,
+          "theme": "cafe",
+          "width": 14
+        }
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -33,
+        "y": 0,
+        "z": -22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-lights",
+      "type": "model",
+      "props": {
+        "asset": "lights-colored"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": -33,
+        "y": 3.6,
+        "z": -19.1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-wreath",
+      "type": "model",
+      "props": {
+        "asset": "wreath-decorated"
+      },
+      "scale": {
+        "x": 1.3,
+        "y": 1.3,
+        "z": 1.3
+      },
+      "position": {
+        "x": -35.2,
+        "y": 2.2,
+        "z": -19.05
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery",
+      "type": "building",
+      "props": {
+        "door": {
+          "x": 0,
+          "z": 3.4
+        },
+        "name": "Winter Gallery",
+        "asset": "building-e",
+        "interior": {
+          "depth": 12,
+          "theme": "gallery",
+          "width": 18
+        }
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-lights",
+      "type": "model",
+      "props": {
+        "asset": "lights-colored"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 0,
+        "y": 3.6,
+        "z": -18.95
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-wreath",
+      "type": "model",
+      "props": {
+        "asset": "wreath-decorated"
+      },
+      "scale": {
+        "x": 1.3,
+        "y": 1.3,
+        "z": 1.3
+      },
+      "position": {
+        "x": -2.2,
+        "y": 2.2,
+        "z": -18.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gift-shop",
+      "type": "building",
+      "props": {
+        "door": {
+          "x": 0,
+          "z": 3.45
+        },
+        "name": "Reindeer Gift Shop",
+        "asset": "building-h",
+        "interior": {
+          "depth": 10,
+          "theme": "shop",
+          "width": 12
+        }
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 33,
+        "y": 0,
+        "z": -22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gift-shop-lights",
+      "type": "model",
+      "props": {
+        "asset": "lights-colored"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 33,
+        "y": 3.6,
+        "z": -18.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gift-shop-wreath",
+      "type": "model",
+      "props": {
+        "asset": "wreath-decorated"
+      },
+      "scale": {
+        "x": 1.3,
+        "y": 1.3,
+        "z": 1.3
+      },
+      "position": {
+        "x": 30.8,
+        "y": 2.2,
+        "z": -18.85
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-b",
+      "type": "model",
+      "props": {
+        "asset": "building-b"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -45,
+        "y": 0,
+        "z": -22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-d",
+      "type": "model",
+      "props": {
+        "asset": "building-d"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -22,
+        "y": 0,
+        "z": -22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-g",
+      "type": "model",
+      "props": {
+        "asset": "building-g"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 22,
+        "y": 0,
+        "z": -22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-f",
+      "type": "model",
+      "props": {
+        "asset": "building-f"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 45,
+        "y": 0,
+        "z": -22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-skyscraper-a",
+      "type": "model",
+      "props": {
+        "asset": "building-skyscraper-a"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -54,
+        "y": 0,
+        "z": -22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-skyscraper-b",
+      "type": "model",
+      "props": {
+        "asset": "building-skyscraper-b"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 54,
+        "y": 0,
+        "z": -22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-c",
+      "type": "model",
+      "props": {
+        "asset": "building-c"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -48,
+        "y": 0,
+        "z": -44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-skyscraper-a-2",
+      "type": "model",
+      "props": {
+        "asset": "building-skyscraper-a"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -36,
+        "y": 0,
+        "z": -44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-f-2",
+      "type": "model",
+      "props": {
+        "asset": "building-f"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": -44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-b-2",
+      "type": "model",
+      "props": {
+        "asset": "building-b"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 24,
+        "y": 0,
+        "z": -44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-skyscraper-b-2",
+      "type": "model",
+      "props": {
+        "asset": "building-skyscraper-b"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 36,
+        "y": 0,
+        "z": -44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-d-2",
+      "type": "model",
+      "props": {
+        "asset": "building-d"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 48,
+        "y": 0,
+        "z": -44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-a",
+      "type": "model",
+      "props": {
+        "asset": "house-a"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -50,
+        "y": 0,
+        "z": 24
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-k",
+      "type": "model",
+      "props": {
+        "asset": "house-k"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -40,
+        "y": 0,
+        "z": 24
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-o",
+      "type": "model",
+      "props": {
+        "asset": "house-o"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -28,
+        "y": 0,
+        "z": 24
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-c",
+      "type": "model",
+      "props": {
+        "asset": "house-c"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 28,
+        "y": 0,
+        "z": 24
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-f",
+      "type": "model",
+      "props": {
+        "asset": "house-f"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 40,
+        "y": 0,
+        "z": 24
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-t",
+      "type": "model",
+      "props": {
+        "asset": "house-t"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 51,
+        "y": 0,
+        "z": 24
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-t-2",
+      "type": "model",
+      "props": {
+        "asset": "house-t"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -46,
+        "y": 0,
+        "z": 44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-c-2",
+      "type": "model",
+      "props": {
+        "asset": "house-c"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -32,
+        "y": 0,
+        "z": 44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-k-2",
+      "type": "model",
+      "props": {
+        "asset": "house-k"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 32,
+        "y": 0,
+        "z": 44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-a-2",
+      "type": "model",
+      "props": {
+        "asset": "house-a"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 46,
+        "y": 0,
+        "z": 44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-g-2",
+      "type": "model",
+      "props": {
+        "asset": "building-g"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-h",
+      "type": "model",
+      "props": {
+        "asset": "building-h"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": 6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-building-b-3",
+      "type": "model",
+      "props": {
+        "asset": "building-b"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 28,
+        "y": 0,
+        "z": -4
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-o-2",
+      "type": "model",
+      "props": {
+        "asset": "house-o"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": -45,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "bld-house-f-2",
+      "type": "model",
+      "props": {
+        "asset": "house-f"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "position": {
+        "x": 45,
+        "y": 0,
+        "z": 2
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 1.968440738771316,
+        "y": 1.968440738771316,
+        "z": 1.968440738771316
+      },
+      "position": {
+        "x": -57.5,
+        "y": 0,
+        "z": -54.738
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.817,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-2",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.4016424144625863,
+        "y": 2.4016424144625863,
+        "z": 2.4016424144625863
+      },
+      "position": {
+        "x": -55.312,
+        "y": 0,
+        "z": 56.098
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.069,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-3",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.308731683580546,
+        "y": 2.308731683580546,
+        "z": 2.308731683580546
+      },
+      "position": {
+        "x": -47.235,
+        "y": 0,
+        "z": -55.871
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.301,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-4",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.3663210826769103,
+        "y": 2.3663210826769103,
+        "z": 2.3663210826769103
+      },
+      "position": {
+        "x": -47.05,
+        "y": 0,
+        "z": 55.226
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.351,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-5",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.1743165301039427,
+        "y": 2.1743165301039427,
+        "z": 2.1743165301039427
+      },
+      "position": {
+        "x": -39.406,
+        "y": 0,
+        "z": -57.338
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.297,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-6",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.2104443704758046,
+        "y": 2.2104443704758046,
+        "z": 2.2104443704758046
+      },
+      "position": {
+        "x": -38.733,
+        "y": 0,
+        "z": 56.922
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.772,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-7",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.261946188873586,
+        "y": 2.261946188873586,
+        "z": 2.261946188873586
+      },
+      "position": {
+        "x": -30.73,
+        "y": 0,
+        "z": -55.434
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.045,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-8",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.068309022238622,
+        "y": 2.068309022238622,
+        "z": 2.068309022238622
+      },
+      "position": {
+        "x": -30.764,
+        "y": 0,
+        "z": 57.225
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.339,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-9",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.0381116663283256,
+        "y": 2.0381116663283256,
+        "z": 2.0381116663283256
+      },
+      "position": {
+        "x": -22.988,
+        "y": 0,
+        "z": -56.503
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.959,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-10",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.245896556063507,
+        "y": 2.245896556063507,
+        "z": 2.245896556063507
+      },
+      "position": {
+        "x": -24.215,
+        "y": 0,
+        "z": 55.385
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.889,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-11",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.0187926759099555,
+        "y": 2.0187926759099555,
+        "z": 2.0187926759099555
+      },
+      "position": {
+        "x": -15.312,
+        "y": 0,
+        "z": -54.866
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.368,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-12",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 1.9543599200222455,
+        "y": 1.9543599200222455,
+        "z": 1.9543599200222455
+      },
+      "position": {
+        "x": -15.818,
+        "y": 0,
+        "z": 56.026
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.648,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-13",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.0752978840262153,
+        "y": 2.0752978840262153,
+        "z": 2.0752978840262153
+      },
+      "position": {
+        "x": -6.773,
+        "y": 0,
+        "z": -57.335
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.296,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-14",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 1.9324403223267013,
+        "y": 1.9324403223267013,
+        "z": 1.9324403223267013
+      },
+      "position": {
+        "x": -7.507,
+        "y": 0,
+        "z": 57.273
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.235,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-15",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.1391602342665013,
+        "y": 2.1391602342665013,
+        "z": 2.1391602342665013
+      },
+      "position": {
+        "x": -0.283,
+        "y": 0,
+        "z": -56.649
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.29,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-16",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 1.9865844705079612,
+        "y": 1.9865844705079612,
+        "z": 1.9865844705079612
+      },
+      "position": {
+        "x": -0.502,
+        "y": 0,
+        "z": 56.095
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.858,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-17",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.3081042113285997,
+        "y": 2.3081042113285997,
+        "z": 2.3081042113285997
+      },
+      "position": {
+        "x": 9.219,
+        "y": 0,
+        "z": -56.126
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.422,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-18",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.351196028921379,
+        "y": 2.351196028921379,
+        "z": 2.351196028921379
+      },
+      "position": {
+        "x": 8.403,
+        "y": 0,
+        "z": 56.049
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.173,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-19",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.00089661972639,
+        "y": 2.00089661972639,
+        "z": 2.00089661972639
+      },
+      "position": {
+        "x": 17.319,
+        "y": 0,
+        "z": -56.31
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.45,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-20",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.113145461824325,
+        "y": 2.113145461824325,
+        "z": 2.113145461824325
+      },
+      "position": {
+        "x": 16.261,
+        "y": 0,
+        "z": 55.552
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.077,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-21",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.455349686674471,
+        "y": 2.455349686674471,
+        "z": 2.455349686674471
+      },
+      "position": {
+        "x": 24.884,
+        "y": 0,
+        "z": -54.867
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.698,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-22",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 1.8623071912966236,
+        "y": 1.8623071912966236,
+        "z": 1.8623071912966236
+      },
+      "position": {
+        "x": 22.733,
+        "y": 0,
+        "z": 55.72
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.965,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-23",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 1.9154022541434514,
+        "y": 1.9154022541434514,
+        "z": 1.9154022541434514
+      },
+      "position": {
+        "x": 33.489,
+        "y": 0,
+        "z": -56.84
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.973,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-24",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.5374967366165935,
+        "y": 2.5374967366165935,
+        "z": 2.5374967366165935
+      },
+      "position": {
+        "x": 31.871,
+        "y": 0,
+        "z": 56.279
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.866,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-25",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.52620984722218,
+        "y": 2.52620984722218,
+        "z": 2.52620984722218
+      },
+      "position": {
+        "x": 41.154,
+        "y": 0,
+        "z": -54.828
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.562,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-26",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 1.9986351420165205,
+        "y": 1.9986351420165205,
+        "z": 1.9986351420165205
+      },
+      "position": {
+        "x": 40.783,
+        "y": 0,
+        "z": 55.326
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.066,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-27",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 1.9851010245201648,
+        "y": 1.9851010245201648,
+        "z": 1.9851010245201648
+      },
+      "position": {
+        "x": 46.728,
+        "y": 0,
+        "z": -57.495
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.876,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-28",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 1.9904388450972919,
+        "y": 1.9904388450972919,
+        "z": 1.9904388450972919
+      },
+      "position": {
+        "x": 48.723,
+        "y": 0,
+        "z": 55.968
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.32,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-29",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.515421830078318,
+        "y": 2.515421830078318,
+        "z": 2.515421830078318
+      },
+      "position": {
+        "x": 57.146,
+        "y": 0,
+        "z": -56.795
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.35,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-30",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.530392666501176,
+        "y": 2.530392666501176,
+        "z": 2.530392666501176
+      },
+      "position": {
+        "x": 54.855,
+        "y": 0,
+        "z": 55.968
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.019,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-31",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.520042274482568,
+        "y": 2.520042274482568,
+        "z": 2.520042274482568
+      },
+      "position": {
+        "x": -55.589,
+        "y": 0,
+        "z": -46.734
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.132,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-32",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.343500506758457,
+        "y": 2.343500506758457,
+        "z": 2.343500506758457
+      },
+      "position": {
+        "x": 55.064,
+        "y": 0,
+        "z": -46.594
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.552,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-33",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.2515286414192657,
+        "y": 2.2515286414192657,
+        "z": 2.2515286414192657
+      },
+      "position": {
+        "x": -56.701,
+        "y": 0,
+        "z": -40.832
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.313,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-34",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.371261887890874,
+        "y": 2.371261887890874,
+        "z": 2.371261887890874
+      },
+      "position": {
+        "x": 54.657,
+        "y": 0,
+        "z": -39.192
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.403,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-35",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.5352236929979286,
+        "y": 2.5352236929979286,
+        "z": 2.5352236929979286
+      },
+      "position": {
+        "x": -56.005,
+        "y": 0,
+        "z": -33.402
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.693,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-36",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 1.8296487480540056,
+        "y": 1.8296487480540056,
+        "z": 1.8296487480540056
+      },
+      "position": {
+        "x": 54.892,
+        "y": 0,
+        "z": -31.436
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.611,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-37",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.56343261188056,
+        "y": 2.56343261188056,
+        "z": 2.56343261188056
+      },
+      "position": {
+        "x": -54.851,
+        "y": 0,
+        "z": -22.916
+      },
+      "rotation": {
+        "x": 0,
+        "y": 6.238,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-38",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.3821327882735677,
+        "y": 2.3821327882735677,
+        "z": 2.3821327882735677
+      },
+      "position": {
+        "x": 56.795,
+        "y": 0,
+        "z": -24.241
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.56,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-39",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.1239072760212734,
+        "y": 2.1239072760212734,
+        "z": 2.1239072760212734
+      },
+      "position": {
+        "x": -54.853,
+        "y": 0,
+        "z": -16.305
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.475,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-40",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.2972087769290472,
+        "y": 2.2972087769290472,
+        "z": 2.2972087769290472
+      },
+      "position": {
+        "x": 57.161,
+        "y": 0,
+        "z": -15.824
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.208,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-41",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.138201874279511,
+        "y": 2.138201874279511,
+        "z": 2.138201874279511
+      },
+      "position": {
+        "x": -55.295,
+        "y": 0,
+        "z": -8.495
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.557,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-42",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.5953177798517597,
+        "y": 2.5953177798517597,
+        "z": 2.5953177798517597
+      },
+      "position": {
+        "x": 55.096,
+        "y": 0,
+        "z": -8.565
+      },
+      "rotation": {
+        "x": 0,
+        "y": 6.192,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-43",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 1.9596308783440064,
+        "y": 1.9596308783440064,
+        "z": 1.9596308783440064
+      },
+      "position": {
+        "x": -55.603,
+        "y": 0,
+        "z": 1.117
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.77,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-44",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.2458985613872757,
+        "y": 2.2458985613872757,
+        "z": 2.2458985613872757
+      },
+      "position": {
+        "x": 56.436,
+        "y": 0,
+        "z": -1.094
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.126,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-45",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 1.9497207910519656,
+        "y": 1.9497207910519656,
+        "z": 1.9497207910519656
+      },
+      "position": {
+        "x": -55.186,
+        "y": 0,
+        "z": 9.337
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.029,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-46",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.2173766417509766,
+        "y": 2.2173766417509766,
+        "z": 2.2173766417509766
+      },
+      "position": {
+        "x": 55.84,
+        "y": 0,
+        "z": 6.998
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.163,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-47",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.089962557465752,
+        "y": 2.089962557465752,
+        "z": 2.089962557465752
+      },
+      "position": {
+        "x": -55.815,
+        "y": 0,
+        "z": 16.02
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.757,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-48",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.2333529008707744,
+        "y": 2.2333529008707744,
+        "z": 2.2333529008707744
+      },
+      "position": {
+        "x": 56.753,
+        "y": 0,
+        "z": 14.578
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.878,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-49",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 1.9885718841983806,
+        "y": 1.9885718841983806,
+        "z": 1.9885718841983806
+      },
+      "position": {
+        "x": -56.892,
+        "y": 0,
+        "z": 24.669
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.828,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-50",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.418305366401703,
+        "y": 2.418305366401703,
+        "z": 2.418305366401703
+      },
+      "position": {
+        "x": 56.479,
+        "y": 0,
+        "z": 23.788
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.473,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-51",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.3447234551164895,
+        "y": 2.3447234551164895,
+        "z": 2.3447234551164895
+      },
+      "position": {
+        "x": -55.031,
+        "y": 0,
+        "z": 33.246
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.718,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-52",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.2808341304216695,
+        "y": 2.2808341304216695,
+        "z": 2.2808341304216695
+      },
+      "position": {
+        "x": 57.377,
+        "y": 0,
+        "z": 30.576
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.788,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-53",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 1.9087680262088627,
+        "y": 1.9087680262088627,
+        "z": 1.9087680262088627
+      },
+      "position": {
+        "x": -55.328,
+        "y": 0,
+        "z": 41.195
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.233,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-54",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 1.8075970746612162,
+        "y": 1.8075970746612162,
+        "z": 1.8075970746612162
+      },
+      "position": {
+        "x": 54.741,
+        "y": 0,
+        "z": 38.825
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.533,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-55",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 1.9069174614301498,
+        "y": 1.9069174614301498,
+        "z": 1.9069174614301498
+      },
+      "position": {
+        "x": -55.685,
+        "y": 0,
+        "z": 49.337
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.206,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-56",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.165085688403382,
+        "y": 2.165085688403382,
+        "z": 2.165085688403382
+      },
+      "position": {
+        "x": 55.107,
+        "y": 0,
+        "z": 48.525
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.528,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-57",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.4194750703030614,
+        "y": 2.4194750703030614,
+        "z": 2.4194750703030614
+      },
+      "position": {
+        "x": -2.518,
+        "y": 0,
+        "z": 29.768
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.233,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-58",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 1.984104605849881,
+        "y": 1.984104605849881,
+        "z": 1.984104605849881
+      },
+      "position": {
+        "x": 4.691,
+        "y": 0,
+        "z": 33.749
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.384,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-59",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.5404299981614713,
+        "y": 2.5404299981614713,
+        "z": 2.5404299981614713
+      },
+      "position": {
+        "x": -6.077,
+        "y": 0,
+        "z": 41.423
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.958,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-60",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.2820929626385182,
+        "y": 2.2820929626385182,
+        "z": 2.2820929626385182
+      },
+      "position": {
+        "x": 8.026,
+        "y": 0,
+        "z": 42.866
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.32,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-61",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.3172395362133344,
+        "y": 2.3172395362133344,
+        "z": 2.3172395362133344
+      },
+      "position": {
+        "x": -0.988,
+        "y": 0,
+        "z": 48.734
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.714,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-62",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 1.8601850856375812,
+        "y": 1.8601850856375812,
+        "z": 1.8601850856375812
+      },
+      "position": {
+        "x": -21.832,
+        "y": 0,
+        "z": 35.942
+      },
+      "rotation": {
+        "x": 0,
+        "y": 6.244,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-63",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 1.804922399672178,
+        "y": 1.804922399672178,
+        "z": 1.804922399672178
+      },
+      "position": {
+        "x": 21.74,
+        "y": 0,
+        "z": 33.443
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.026,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-64",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.5392528094068414,
+        "y": 2.5392528094068414,
+        "z": 2.5392528094068414
+      },
+      "position": {
+        "x": -36.26,
+        "y": 0,
+        "z": 31.774
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.472,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-65",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.483951327150665,
+        "y": 2.483951327150665,
+        "z": 2.483951327150665
+      },
+      "position": {
+        "x": 37.832,
+        "y": 0,
+        "z": 32.792
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.745,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-66",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.257730613862039,
+        "y": 2.257730613862039,
+        "z": 2.257730613862039
+      },
+      "position": {
+        "x": -18.613,
+        "y": 0,
+        "z": -33.097
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.158,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-67",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.1958620777334374,
+        "y": 2.1958620777334374,
+        "z": 2.1958620777334374
+      },
+      "position": {
+        "x": 19.544,
+        "y": 0,
+        "z": -33.279
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.123,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-68",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.306252346051043,
+        "y": 2.306252346051043,
+        "z": 2.306252346051043
+      },
+      "position": {
+        "x": -7.798,
+        "y": 0,
+        "z": -32.335
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.179,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-69",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.590596206854375,
+        "y": 2.590596206854375,
+        "z": 2.590596206854375
+      },
+      "position": {
+        "x": 9.687,
+        "y": 0,
+        "z": -34.846
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.31,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-70",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 2.580072958758135,
+        "y": 2.580072958758135,
+        "z": 2.580072958758135
+      },
+      "position": {
+        "x": -30.186,
+        "y": 0,
+        "z": 7.961
+      },
+      "rotation": {
+        "x": 0,
+        "y": 6.014,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-71",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-b"
+      },
+      "scale": {
+        "x": 2.506120467887316,
+        "y": 2.506120467887316,
+        "z": 2.506120467887316
+      },
+      "position": {
+        "x": 31.573,
+        "y": 0,
+        "z": 8.738
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.154,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-72",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-c"
+      },
+      "scale": {
+        "x": 2.4296046680908674,
+        "y": 2.4296046680908674,
+        "z": 2.4296046680908674
+      },
+      "position": {
+        "x": -39.375,
+        "y": 0,
+        "z": -5.286
+      },
+      "rotation": {
+        "x": 0,
+        "y": 6.002,
+        "z": 0
+      }
+    },
+    {
+      "id": "tree-73",
+      "type": "model",
+      "props": {
+        "asset": "tree-snow-a"
+      },
+      "scale": {
+        "x": 1.8832946062475884,
+        "y": 1.8832946062475884,
+        "z": 1.8832946062475884
+      },
+      "position": {
+        "x": 39.121,
+        "y": 0,
+        "z": -10.786
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.017,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-5",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": -3,
+        "y": 0,
+        "z": 26
+      },
+      "rotation": {
+        "x": 0,
+        "y": -3,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-6",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 12,
+        "y": 0,
+        "z": 28
+      },
+      "rotation": {
+        "x": 0,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-7",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": 40
+      },
+      "rotation": {
+        "x": 0,
+        "y": -14,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-8",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 26,
+        "y": 0,
+        "z": -32
+      },
+      "rotation": {
+        "x": 0,
+        "y": 26,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-9",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -30
+      },
+      "rotation": {
+        "x": 0,
+        "y": -26,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-10",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": 42,
+        "y": 0,
+        "z": 18
+      },
+      "rotation": {
+        "x": 0,
+        "y": 42,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-pile-11",
+      "type": "model",
+      "props": {
+        "asset": "snow-pile"
+      },
+      "scale": {
+        "x": 3,
+        "y": 3,
+        "z": 3
+      },
+      "position": {
+        "x": -42,
+        "y": 0,
+        "z": 18
+      },
+      "rotation": {
+        "x": 0,
+        "y": -42,
+        "z": 0
+      }
+    },
+    {
+      "id": "snowman-3",
+      "type": "model",
+      "props": {
+        "asset": "snowman-hat"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": 26,
+        "y": 0,
+        "z": 30
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.3,
+        "z": 0
+      }
+    },
+    {
+      "id": "snowman-4",
+      "type": "model",
+      "props": {
+        "asset": "snowman"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": 28
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.4,
+        "z": 0
+      }
+    },
+    {
+      "id": "snow-fort",
+      "type": "model",
+      "props": {
+        "asset": "snow-bunker"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": 10,
+        "y": 0,
+        "z": 38
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.2,
+        "z": 0
+      }
+    },
+    {
+      "id": "rocks",
+      "type": "model",
+      "props": {
+        "asset": "rocks-medium"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": 47
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-menu",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/cafe-menu.pdf",
+        "title": "Cafe menu",
+        "fileType": "pdf"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "cafe",
+      "position": {
+        "x": -3,
+        "y": 0,
+        "z": -4.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-tree",
+      "type": "model",
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "scale": {
+        "x": 1.3,
+        "y": 1.3,
+        "z": 1.3
+      },
+      "parent": "cafe",
+      "position": {
+        "x": 5.2,
+        "y": 0,
+        "z": -3.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-bench",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "parent": "cafe",
+      "position": {
+        "x": -4,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-bench-2",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "parent": "cafe",
+      "position": {
+        "x": -4,
+        "y": 0,
+        "z": 2.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-bench-3",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "parent": "cafe",
+      "position": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-bench-4",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "parent": "cafe",
+      "position": {
+        "x": 1,
+        "y": 0,
+        "z": 2.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-lantern",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.4,
+        "y": 1.4,
+        "z": 1.4
+      },
+      "parent": "cafe",
+      "position": {
+        "x": -6,
+        "y": 0,
+        "z": -4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-lantern-2",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.4,
+        "y": 1.4,
+        "z": 1.4
+      },
+      "parent": "cafe",
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": 3.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "cafe-gingerbread",
+      "type": "model",
+      "props": {
+        "asset": "gingerbread-man"
+      },
+      "scale": {
+        "x": 1.4,
+        "y": 1.4,
+        "z": 1.4
+      },
+      "parent": "cafe",
+      "position": {
+        "x": 3.5,
+        "y": 0,
+        "z": -4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-poster-1",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/gallery-photo.svg",
+        "title": "Winter photo show",
+        "fileType": "image"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "gallery",
+      "position": {
+        "x": -5,
+        "y": 0,
+        "z": -5.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-poster-2",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/agenda.pdf",
+        "title": "Opening ceremony program",
+        "fileType": "pdf"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "gallery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -5.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-poster-3",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/town-guide.svg",
+        "title": "Snow Town map guide",
+        "fileType": "image"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "gallery",
+      "position": {
+        "x": 5,
+        "y": 0,
+        "z": -5.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-nutcracker",
+      "type": "model",
+      "props": {
+        "asset": "nutcracker"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "parent": "gallery",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": -5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-nutcracker-2",
+      "type": "model",
+      "props": {
+        "asset": "nutcracker"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "parent": "gallery",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-snowman",
+      "type": "model",
+      "props": {
+        "asset": "snowman-hat"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "gallery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-bench",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "parent": "gallery",
+      "position": {
+        "x": -4,
+        "y": 0,
+        "z": 2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "gallery-bench-2",
+      "type": "model",
+      "props": {
+        "asset": "bench"
+      },
+      "scale": {
+        "x": 1.7,
+        "y": 1.7,
+        "z": 1.7
+      },
+      "parent": "gallery",
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": 2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-tree",
+      "type": "model",
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-present",
+      "type": "model",
+      "props": {
+        "asset": "present-a-cube"
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": 1.8,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-present-2",
+      "type": "model",
+      "props": {
+        "asset": "present-b-rectangle"
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": 0.9,
+        "y": 0,
+        "z": -0.941
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.047,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-present-3",
+      "type": "model",
+      "props": {
+        "asset": "present-a-round"
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": -0.9,
+        "y": 0,
+        "z": -0.941
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.094,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-present-4",
+      "type": "model",
+      "props": {
+        "asset": "present-b-cube"
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": -1.8,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-present-5",
+      "type": "model",
+      "props": {
+        "asset": "present-a-cube"
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": -0.9,
+        "y": 0,
+        "z": -4.059
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.189,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-present-6",
+      "type": "model",
+      "props": {
+        "asset": "present-b-rectangle"
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": 0.9,
+        "y": 0,
+        "z": -4.059
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.236,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-nutcracker",
+      "type": "model",
+      "props": {
+        "asset": "nutcracker"
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": -4.5,
+        "y": 0,
+        "z": -3.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-gingerbread",
+      "type": "model",
+      "props": {
+        "asset": "gingerbread-man"
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": 4.5,
+        "y": 0,
+        "z": -3.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-train",
+      "type": "model",
+      "props": {
+        "asset": "train-locomotive"
+      },
+      "scale": {
+        "x": 2.5,
+        "y": 2.5,
+        "z": 2.5
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": -3,
+        "y": 0,
+        "z": 1.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-cane",
+      "type": "model",
+      "props": {
+        "asset": "candy-cane-green"
+      },
+      "scale": {
+        "x": 2.5,
+        "y": 2.5,
+        "z": 2.5
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": 4.5,
+        "y": 0,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "shop-sale",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/gift-sale.svg",
+        "title": "Christmas sale",
+        "fileType": "image"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "gift-shop",
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": -4.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall",
+      "type": "building",
+      "props": {
+        "door": {
+          "x": 1.6,
+          "z": 4.8
+        },
+        "name": "Christmas Hall",
+        "asset": "building-e",
+        "interior": {
+          "depth": 26,
+          "theme": "hall",
+          "width": 30
+        }
+      },
+      "scale": {
+        "x": 9,
+        "y": 9,
+        "z": 9
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lights",
+      "type": "model",
+      "props": {
+        "asset": "lights-colored"
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "position": {
+        "x": -3,
+        "y": 5.2,
+        "z": -39.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lights-2",
+      "type": "model",
+      "props": {
+        "asset": "lights-colored"
+      },
+      "scale": {
+        "x": 5,
+        "y": 5,
+        "z": 5
+      },
+      "position": {
+        "x": 3,
+        "y": 5.2,
+        "z": -39.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-wreath",
+      "type": "model",
+      "props": {
+        "asset": "wreath-decorated"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "position": {
+        "x": 1.6,
+        "y": 3.4,
+        "z": -39.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-tree",
+      "type": "model",
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "scale": {
+        "x": 2.6,
+        "y": 2.6,
+        "z": 2.6
+      },
+      "position": {
+        "x": -8.5,
+        "y": 0,
+        "z": -36.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-tree-2",
+      "type": "model",
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "scale": {
+        "x": 2.6,
+        "y": 2.6,
+        "z": 2.6
+      },
+      "position": {
+        "x": 8.5,
+        "y": 0,
+        "z": -36.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lantern",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": -3.5,
+        "y": 0,
+        "z": -36
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lantern-2",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "position": {
+        "x": 3.5,
+        "y": 0,
+        "z": -36
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "board-hall",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/agenda.pdf",
+        "title": "Christmas Hall (head north)",
+        "fileType": "pdf"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "position": {
+        "x": -9,
+        "y": 0,
+        "z": -19.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-stage",
+      "type": "stage",
+      "props": {
+        "depth": 7,
+        "width": 22,
+        "height": 0.6
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -9.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-podium",
+      "type": "podium",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 0,
+        "y": 0.6,
+        "z": -7.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-screen",
+      "type": "screen",
+      "props": {
+        "width": 12,
+        "height": 6.75
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 0,
+        "y": 5.4,
+        "z": -12.85
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-l1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -1.8,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-r1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 1.8,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-l2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-r2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-l3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -4.4,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-r3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 4.4,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-l4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -5.7,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-r4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 5.7,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-l5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -7,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-r5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-l6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -8.3,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-1-r6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 8.3,
+        "y": 0,
+        "z": -2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-l1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -1.8,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-r1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 1.8,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-l2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-r2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-l3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -4.4,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-r3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 4.4,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-l4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -5.7,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-r4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 5.7,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-l5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -7,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-r5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-l6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -8.3,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-2-r6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 8.3,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-l1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -1.8,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-r1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 1.8,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-l2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-r2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-l3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -4.4,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-r3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 4.4,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-l4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -5.7,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-r4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 5.7,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-l5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -7,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-r5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-l6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -8.3,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-3-r6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 8.3,
+        "y": 0,
+        "z": 2.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-l1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -1.8,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-r1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 1.8,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-l2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-r2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-l3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -4.4,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-r3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 4.4,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-l4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -5.7,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-r4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 5.7,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-l5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -7,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-r5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-l6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -8.3,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-4-r6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 8.3,
+        "y": 0,
+        "z": 5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-l1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -1.8,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-r1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 1.8,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-l2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-r2",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-l3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -4.4,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-r3",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 4.4,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-l4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -5.7,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-r4",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 5.7,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-l5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -7,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-r5",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-l6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -8.3,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-seat-5-r6",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": 8.3,
+        "y": 0,
+        "z": 7.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-stage-tree",
+      "type": "model",
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "parent": "hall",
+      "position": {
+        "x": -9.5,
+        "y": 0.6,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-stage-tree-2",
+      "type": "model",
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "parent": "hall",
+      "position": {
+        "x": 9.5,
+        "y": 0.6,
+        "z": -11.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-nutcracker",
+      "type": "model",
+      "props": {
+        "asset": "nutcracker"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "hall",
+      "position": {
+        "x": -3,
+        "y": 0.6,
+        "z": -7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-nutcracker-2",
+      "type": "model",
+      "props": {
+        "asset": "nutcracker"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "hall",
+      "position": {
+        "x": 3,
+        "y": 0.6,
+        "z": -7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-present",
+      "type": "model",
+      "props": {
+        "asset": "present-a-cube"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "parent": "hall",
+      "position": {
+        "x": -8,
+        "y": 0.6,
+        "z": -10.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": -8,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-present-2",
+      "type": "model",
+      "props": {
+        "asset": "present-b-rectangle"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "parent": "hall",
+      "position": {
+        "x": -7.2,
+        "y": 0.6,
+        "z": -10.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": -7.2,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-present-3",
+      "type": "model",
+      "props": {
+        "asset": "present-a-round"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "parent": "hall",
+      "position": {
+        "x": 7.4,
+        "y": 0.6,
+        "z": -10.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 7.4,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-present-4",
+      "type": "model",
+      "props": {
+        "asset": "present-b-cube"
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 1.8
+      },
+      "parent": "hall",
+      "position": {
+        "x": 8.2,
+        "y": 0.6,
+        "z": -10.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 8.2,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-wall-lights",
+      "type": "model",
+      "props": {
+        "asset": "lights-colored"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "parent": "hall",
+      "position": {
+        "x": -6,
+        "y": 8.6,
+        "z": -12.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-wall-lights-2",
+      "type": "model",
+      "props": {
+        "asset": "lights-colored"
+      },
+      "scale": {
+        "x": 6,
+        "y": 6,
+        "z": 6
+      },
+      "parent": "hall",
+      "position": {
+        "x": 6,
+        "y": 8.6,
+        "z": -12.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lantern-in",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "hall",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": -3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lantern-in-2",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "hall",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": -3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lantern-in-3",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "hall",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": 4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lantern-in-4",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "hall",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": 4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lantern-in-5",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "hall",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-lantern-in-6",
+      "type": "model",
+      "props": {
+        "asset": "lantern"
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "parent": "hall",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "hall-program",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/agenda.pdf",
+        "title": "Tonight's program",
+        "fileType": "pdf"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "parent": "hall",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": 10.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      }
+    },
+    {
+      "id": "spawn-1",
+      "type": "spawn",
+      "props": {
+        "radius": 3
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "stage-1",
+      "type": "stage",
+      "props": {
+        "depth": 5,
+        "width": 10,
+        "height": 0.6
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "seat-1",
+      "type": "seat",
+      "props": {},
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.142,
+        "z": 0
+      }
+    },
+    {
+      "id": "board-1",
+      "type": "bulletin",
+      "props": {
+        "file": "/samples/welcome-poster.svg",
+        "title": "New board",
+        "fileType": "image"
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "version": 1,
+  "groundHalfSize": 60
+}
