@@ -13,7 +13,7 @@ export function hasWebGL(): boolean {
 export function FatalScreen({ title, detail }: { title: string; detail?: string }) {
   return (
     <div className="loading-screen fatal">
-      <div className="loading-flake">☃️</div>
+      <img className="loading-mascot" src="/assets/ui/noot.png" alt="Noot Noot, the event mascot" width={132} height={132} />
       <div>{title}</div>
       {detail && <div className="loading-detail">{detail}</div>}
       <button className="link-button" onClick={() => location.reload()}>

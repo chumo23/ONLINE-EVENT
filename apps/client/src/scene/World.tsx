@@ -7,17 +7,18 @@ import { Player } from "./Player";
 import { RemotePlayers } from "./RemotePlayers";
 import { Snowfall } from "./Snowfall";
 import { SunLight } from "./SunLight";
-
-const SKY = "#cfe0ee";
+import { Atmosphere } from "./Atmosphere";
+import { ChimneySmoke } from "./ChimneySmoke";
+import { Twinkle } from "./twinkle";
+import { WarmUp } from "./WarmUp";
 
 export function World() {
   return (
     <>
-      <color attach="background" args={[SKY]} />
-      <fog attach="fog" args={[SKY, 30, 85]} />
-
-      <hemisphereLight args={["#eaf4ff", "#9fb3c8", 1.2]} />
+      <Atmosphere />
       <SunLight />
+      <Twinkle />
+      <ChimneySmoke />
 
       <Physics gravity={[0, -20, 0]}>
         <MapView />
@@ -30,6 +31,7 @@ export function World() {
 
       <Snowfall />
       <CameraRig />
+      <WarmUp />
     </>
   );
 }

@@ -6,6 +6,8 @@ export interface DropdownOption<T extends string | number> {
   label: string;
   /** Heading the option is listed under (options of one group should be adjacent). */
   group?: string;
+  /** Extra words the search box matches (e.g. an asset's tags). */
+  keywords?: string;
 }
 
 /**
@@ -43,7 +45,7 @@ export function Dropdown<T extends string | number>({
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? options.filter((o) => o.label.toLowerCase().includes(q) || (o.group ?? "").toLowerCase().includes(q)) : options;
+    return q ? options.filter((o) => o.label.toLowerCase().includes(q) || (o.group ?? "").toLowerCase().includes(q) || (o.keywords ?? "").toLowerCase().includes(q)) : options;
   }, [options, query]);
 
   const close = () => {

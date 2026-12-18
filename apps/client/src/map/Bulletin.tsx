@@ -2,7 +2,7 @@ import { SpaceHtml } from "./SpaceHtml";
 import { useTexture } from "@react-three/drei";
 import { CuboidCollider, RigidBody } from "@react-three/rapier";
 import type { BulletinObject, Vec3 } from "@ves/shared";
-import { Suspense, useMemo } from "react";
+import { Component, Suspense, useMemo, type ReactNode } from "react";
 import { CanvasTexture, SRGBColorSpace } from "three";
 import { getToonGradient } from "../scene/toon";
 
@@ -41,6 +41,20 @@ function ImageFace({ url }: { url: string }) {
   return <meshBasicMaterial map={tex} toneMapped={false} />;
 }
 
+/** A poster that fails to load (missing or broken file) must not take the whole game down: show a blank face. */
+class FaceBoundary extends Component<{ children: ReactNode; url: string }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(e: unknown) {
+    console.warn(`[bulletin] could not load ${this.props.url}`, e);
+  }
+  render() {
+    return this.state.failed ? <meshBasicMaterial color="#e8eef5" /> : this.props.children;
+  }
+}
+
 /** A bulletin board on two posts; its face shows the image (or a PDF card). */
 export function Bulletin({ board, position }: { board: BulletinObject; position: Vec3 }) {
   const { title, file, fileType } = board.props;
@@ -72,9 +86,11 @@ export function Bulletin({ board, position }: { board: BulletinObject; position:
         {pdf ? (
           <meshBasicMaterial map={pdf} toneMapped={false} />
         ) : (
-          <Suspense fallback={<meshBasicMaterial color="#e8eef5" />}>
-            <ImageFace url={file} />
-          </Suspense>
+          <FaceBoundary key={file} url={file}>
+            <Suspense fallback={<meshBasicMaterial color="#e8eef5" />}>
+              <ImageFace url={file} />
+            </Suspense>
+          </FaceBoundary>
         )}
       </mesh>
       <SpaceHtml position={[0, BOARD_Y + BOARD_H / 2 + 0.45, 0]} center zIndexRange={[10, 0]} pointerEvents="none">

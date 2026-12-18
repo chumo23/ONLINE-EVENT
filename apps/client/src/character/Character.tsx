@@ -1,4 +1,5 @@
 import { useAnimations, useGLTF } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
 import {
   HAIR_COLORS,
   OUTFIT_COLORS,
@@ -44,6 +45,9 @@ const CLIP: Record<AnimationState, string> = {
   walk: "walk",
   run: "sprint",
   sit: "sit",
+  wave: "interact-right",
+  dance: "emote-yes",
+  jump: "jump",
 };
 const FADE = 0.2;
 
@@ -94,7 +98,7 @@ export function Character({ appearance, animation, debugRoles = false }: Charact
   useEffect(() => {
     const action = actions[CLIP[animation]];
     if (!action) return;
-    if (animation === "sit") {
+    if (animation === "sit" || animation === "jump") {
       action.setLoop(LoopOnce, 1);
       action.clampWhenFinished = true;
     }
@@ -104,11 +108,35 @@ export function Character({ appearance, animation, debugRoles = false }: Charact
     };
   }, [actions, animation]);
 
+  // The model has no dance / real jump clip: add a little body motion on top of the clip.
+  const motion = useRef<Group>(null);
+  const started = useRef(0);
+  useEffect(() => void (started.current = performance.now()), [animation]);
+  useFrame(() => {
+    const g = motion.current;
+    if (!g) return;
+    const t = (performance.now() - started.current) / 1000;
+    if (animation === "dance") {
+      g.position.y = Math.abs(Math.sin(t * 6)) * 0.12;
+      g.rotation.y = Math.sin(t * 3) * 0.6;
+      g.rotation.z = Math.sin(t * 6) * 0.08;
+    } else if (animation === "jump") {
+      const k = Math.min(t / 0.7, 1);
+      g.position.y = Math.sin(k * Math.PI) * 0.7;
+      g.rotation.set(0, 0, 0);
+    } else if (g.position.y !== 0 || g.rotation.y !== 0 || g.rotation.z !== 0) {
+      g.position.y = 0;
+      g.rotation.set(0, 0, 0);
+    }
+  });
+
   return (
+    <group ref={motion}>
     <group ref={root} scale={CHARACTER_SCALE}>
       <group scale={BODY_SCALE[appearance.body] ?? BODY_SCALE.regular}>
         <primitive object={scene} />
       </group>
+    </group>
     </group>
   );
 }

@@ -3,7 +3,7 @@ import { create } from "zustand";
 
 /**
  * In-page confirmation dialog. Replaces window.confirm(), which some embedded browsers
- * (e.g. the Claude desktop app's browser pane) answer with "Cancel" without showing it.
+ * (e.g. some embedded browser panes) answer with "Cancel" without showing it.
  *
  *   if (!(await askConfirm({ title: "Publish?", message: "…", confirmLabel: "Publish" }))) return;
  */

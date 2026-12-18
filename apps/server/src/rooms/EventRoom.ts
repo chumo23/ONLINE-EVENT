@@ -3,21 +3,30 @@ import {
   MessageType,
   buildingAt,
   checkUse,
+  clampToLand,
   defaultConfig,
   getOccupants,
   isDoorJump,
+  isRoomFull,
+  type RoomFullMessage,
+  isEmoji,
+  isOnLand,
   pickSpawn,
   normalizeUsername,
   parseUsingComponent,
   relocateAfterMapChange,
+  resolveTeleport,
   sanitizeAppearance,
   sanitizeMove,
   shouldRelease,
   usingValue,
   validateUsername,
+  type EmojiShownMessage,
   type JoinOptions,
   type LiveKitGrantMessage,
   type MapUpdatedMessage,
+  type TeleportDeniedMessage,
+  type TeleportedMessage,
 } from "@ves/shared";
 import { isDevBotToken, roleOf, userFromToken } from "../accounts";
 import { LIVEKIT_ROOM, createLiveKitToken, livekitPublicUrl } from "../livekit";
@@ -46,8 +55,12 @@ export class EventRoom extends Room {
 
   /** Server time of each player's last accepted move (ms). */
   private lastMoveAt = new Map<string, number>();
-  /** Players moved by a publish: until this time, moves far from the new spot are ignored. */
+  /** Players moved by a publish or teleport: until this time, moves far from the new spot are ignored. */
   private relocatedUntil = new Map<string, number>();
+  /** Server time of each player's last teleport (ms), for the cooldown. */
+  private lastTeleportAt = new Map<string, number>();
+  /** Server time of each player's last emoji (ms), for the cooldown. */
+  private lastEmojiAt = new Map<string, number>();
 
   private onPublished = (next: LoadedMap, prev: LoadedMap) => {
     const until = Date.now() + RELOCATE_GRACE_MS;
@@ -98,11 +111,40 @@ export class EventRoom extends Room {
 
       player.x += dx * k;
       player.z += dz * k;
+      // Outdoors the island ends at the water: pull anything past the shore wall back
+      // (with a little slack for physics jitter; the client walls normally stop players first).
+      if (buildingAt(map.layouts, player.x, player.z) === "" && !isOnLand(map.island, player.x, player.z, 0.5)) {
+        const c = clampToLand(map.island, player.x, player.z);
+        player.x = c.x;
+        player.z = c.z;
+      }
       player.y = move.y;
       player.rotY = move.rotY;
       player.anim = move.anim;
       // Derived from the position, never trusted from the client.
+      const before = player.buildingId;
       player.buildingId = buildingAt(map.layouts, player.x, player.z);
+      // Walked into a room that is already full: send them back to its door in the lobby.
+      if (player.buildingId !== before && player.buildingId) {
+        const roomId = player.buildingId;
+        let others = 0;
+        this.state.players.forEach((p, id) => {
+          if (id !== client.sessionId && p.buildingId === roomId) others++;
+        });
+        if (isRoomFull(map.layouts, roomId, others)) {
+          const l = map.layouts.get(roomId)!;
+          const back = l.exitSpawn;
+          player.x = back.x;
+          player.z = back.z;
+          player.buildingId = buildingAt(map.layouts, back.x, back.z);
+          this.relocatedUntil.set(client.sessionId, now + RELOCATE_GRACE_MS);
+          const msg: TeleportedMessage = { x: back.x, y: 0, z: back.z };
+          client.send(MessageType.teleported, msg);
+          const full: RoomFullMessage = { name: l.name };
+          client.send(MessageType.roomFull, full);
+          return;
+        }
+      }
       // Walked / teleported away from the podium or seat → no longer using it.
       if (shouldRelease(map.components, player.usingComponent, player)) player.usingComponent = "";
     });
@@ -131,6 +173,52 @@ export class EventRoom extends Room {
       player.z = c.usePosition.z;
       player.rotY = c.useRotY;
       console.log(`[room] ${player.username} → ${player.usingComponent}`);
+    });
+
+    // Quick travel to the plaza or a building: the server picks the spot and tells the client.
+    this.onMessage(MessageType.teleport, (client, message: unknown) => {
+      const player = this.state.players.get(client.sessionId);
+      if (!player) return;
+      const target = typeof message === "object" && message !== null ? (message as { target?: unknown }).target : undefined;
+      const now = Date.now();
+      const wait = (this.lastTeleportAt.get(client.sessionId) ?? 0) + movement.teleportCooldownMs - now;
+      if (wait > 0) {
+        const denied: TeleportDeniedMessage = { reason: "cooldown", retryInMs: wait };
+        client.send(MessageType.teleportDenied, denied);
+        return;
+      }
+      const map = getMap();
+      const to = resolveTeleport(map.doc, map.layouts, target);
+      if (!to) {
+        const denied: TeleportDeniedMessage = { reason: "unknown" };
+        client.send(MessageType.teleportDenied, denied);
+        return;
+      }
+      this.lastTeleportAt.set(client.sessionId, now);
+      // Leaving a podium / seat by teleporting: just free it (no step off the stage).
+      player.usingComponent = "";
+      player.x = to.x;
+      player.y = to.y;
+      player.z = to.z;
+      player.buildingId = buildingAt(map.layouts, to.x, to.z);
+      // Moves still in flight from the old spot must not drag the player back.
+      this.relocatedUntil.set(client.sessionId, now + RELOCATE_GRACE_MS);
+      this.lastMoveAt.set(client.sessionId, now);
+      const msg: TeleportedMessage = { x: to.x, y: to.y, z: to.z };
+      client.send(MessageType.teleported, msg);
+      console.log(`[room] ${player.username} teleported to ${String(target)}`);
+    });
+
+    // Emoji above the head: only the fixed list, rate-limited, relayed to everyone (tiny message).
+    this.onMessage(MessageType.emoji, (client, message: unknown) => {
+      if (!this.state.players.has(client.sessionId)) return;
+      const emoji = typeof message === "object" && message !== null ? (message as { emoji?: unknown }).emoji : undefined;
+      if (!isEmoji(emoji)) return;
+      const now = Date.now();
+      if (now - (this.lastEmojiAt.get(client.sessionId) ?? 0) < movement.emojiCooldownMs) return;
+      this.lastEmojiAt.set(client.sessionId, now);
+      const shown: EmojiShownMessage = { id: client.sessionId, emoji };
+      this.broadcast(MessageType.emojiShown, shown);
     });
 
     this.onMessage(MessageType.release, (client) => {
@@ -201,6 +289,8 @@ export class EventRoom extends Room {
     this.state.players.delete(client.sessionId);
     this.lastMoveAt.delete(client.sessionId);
     this.relocatedUntil.delete(client.sessionId);
+    this.lastTeleportAt.delete(client.sessionId);
+    this.lastEmojiAt.delete(client.sessionId);
     console.log(`[room] ${name ?? client.sessionId} left (${this.clients.length} online)`);
   }
 

@@ -3,14 +3,16 @@ import { useRef } from "react";
 import type { DirectionalLight } from "three";
 import { localPlayer } from "../game/playerRef";
 import { qualitySettings, useQualityStore } from "../game/quality";
+import { useLighting } from "./Atmosphere";
 
-const OFFSET = { x: 18, y: 30, z: 12 };
 const SHADOW_HALF = 35;
 
 /** Directional "sun" whose shadow camera follows the player, so shadows work anywhere on the map. */
 export function SunLight() {
   const light = useRef<DirectionalLight>(null);
   const q = qualitySettings(useQualityStore((s) => s.level));
+  const lighting = useLighting();
+  const OFFSET = lighting.sunOffset;
   useFrame(() => {
     const l = light.current;
     if (!l) return;
@@ -28,8 +30,8 @@ export function SunLight() {
       key={q.shadowMapSize}
       ref={light}
       castShadow={q.shadows}
-      intensity={1.6}
-      color="#fff6e8"
+      intensity={lighting.sunIntensity}
+      color={lighting.sunColor}
       shadow-mapSize={[q.shadowMapSize, q.shadowMapSize]}
       shadow-camera-left={-SHADOW_HALF}
       shadow-camera-right={SHADOW_HALF}

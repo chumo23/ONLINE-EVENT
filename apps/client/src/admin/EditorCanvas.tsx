@@ -1,7 +1,7 @@
 import { Grid, Helper, MapControls, OrthographicCamera, PerspectiveCamera } from "@react-three/drei";
 import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Physics } from "@react-three/rapier";
-import { getInteriorLayouts, type InteriorLayout, type MapObject } from "@ves/shared";
+import { getInteriorLayouts, mapModelAssets, type InteriorLayout, type MapObject } from "@ves/shared";
 import { memo, Suspense, useEffect, useMemo } from "react";
 import { BoxHelper, Plane, Vector3 } from "three";
 
@@ -13,6 +13,8 @@ interface MapControlsImpl {
   update: () => void;
 }
 import { SpaceContext, useSpaceStore } from "../game/space";
+import { RoomDoor } from "../map/RoomDoor";
+import { roomsIn } from "@ves/shared";
 import { Interior } from "../map/Interior";
 import { MapObjectView, layoutKey, objectKey } from "../map/MapView";
 import { preloadAssets } from "../map/modelCache";
@@ -232,7 +234,7 @@ export function EditorCanvas() {
   // Labels (drei <Html>) only show for the space being edited.
   useEffect(() => useSpaceStore.setState({ space }), [space]);
   useEffect(() => {
-    preloadAssets(draft.objects.flatMap((o) => (o.type === "model" || o.type === "building" ? [o.props.asset] : [])));
+    preloadAssets(mapModelAssets(draft));
   }, [draft]);
 
   const extent = layout ? Math.max(layout.width, layout.depth) + 4 : 90;
@@ -270,7 +272,8 @@ export function EditorCanvas() {
       <Physics paused>
         <SpaceContext.Provider value={space}>
           {!space && <Ground key={draft.groundHalfSize} halfSize={draft.groundHalfSize} />}
-          {layout && <Interior key={layoutKey(layout)} layout={layout} />}
+          {layout && <Interior key={layoutKey(layout)} layout={layout} hasScreen={draft.objects.some((o) => o.type === "screen" && o.parent === layout.buildingId)} />}
+          {layout && roomsIn(layouts, layout.buildingId).map((r) => <RoomDoor key={layoutKey(r)} room={r} lobby={layout} />)}
           {/* One boundary per object: previewing a not-yet-loaded model must not blank the whole map. */}
           {objects.map((o) => (
             <Suspense key={objectKey(o)} fallback={null}>

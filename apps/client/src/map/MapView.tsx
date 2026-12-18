@@ -2,15 +2,19 @@ import { InstancedModels, InstancedSeats } from "./InstancedObjects";
 import type { InstanceTransform } from "./instancing";
 import { useFrame } from "@react-three/fiber";
 import {
+  NPC_TALK_DISTANCE,
   USE_DISTANCE,
+  mapModelAssets,
   defaultConfig,
   type AssetId,
   worldPosition,
   type BulletinObject,
   type ComponentInfo,
+  roomsIn,
   type InteriorLayout,
   type MapDocument,
   type MapObject,
+  type NpcObject,
 } from "@ves/shared";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import type { Group } from "three";
@@ -19,8 +23,11 @@ import { SpaceContext, syncSpace } from "../game/space";
 import { localPlayer } from "../game/playerRef";
 import { Ground } from "../scene/Ground";
 import { BuildingDoor } from "./BuildingDoor";
+import { RoomDoor } from "./RoomDoor";
 import { Bulletin } from "./Bulletin";
-import { Interior } from "./Interior";
+import { NpcView } from "./Npc";
+import { checkTalkDistance, npcPositions } from "../game/npc";
+import { Interior, themeWallHeight } from "./Interior";
 import { MapModel } from "./MapModel";
 import { Podium } from "./Podium";
 import { Seat } from "./Seat";
@@ -72,18 +79,21 @@ function planInstancing(objects: MapObject[], layouts: Map<string, InteriorLayou
 function SpaceObjects({ objects, layouts, withLayoutKey }: { objects: MapObject[]; layouts: Map<string, InteriorLayout>; withLayoutKey?: boolean }) {
   const plan = useMemo(() => planInstancing(objects, layouts), [objects, layouts]);
   return (
-    <Suspense fallback={null}>
-      <InstancedModels byAsset={plan.byAsset} />
-      {plan.seats.length > 0 && <InstancedSeats items={plan.seats} />}
-      {objects.map((o) => (
-        <MapObjectView
-          key={objectKey(o) + (withLayoutKey && o.type === "building" ? layoutKey(layouts.get(o.id) ?? ({} as InteriorLayout)) : "")}
-          o={o}
-          layouts={layouts}
-          instanced={plan.ids.has(o.id)}
-        />
-      ))}
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <InstancedModels byAsset={plan.byAsset} />
+        {plan.seats.length > 0 && <InstancedSeats items={plan.seats} />}
+      </Suspense>
+      {/* Each object waits for its own model, so one slow download never hides the whole town. */}
+      {objects.map((o) => {
+        const key = objectKey(o) + (withLayoutKey && o.type === "building" ? layoutKey(layouts.get(o.id) ?? ({} as InteriorLayout)) : "");
+        return (
+          <Suspense key={key} fallback={null}>
+            <MapObjectView o={o} layouts={layouts} instanced={plan.ids.has(o.id)} />
+          </Suspense>
+        );
+      })}
+    </>
   );
 }
 
@@ -107,13 +117,15 @@ export function MapObjectView({ o, layouts, instanced = false }: { o: MapObject;
     case "bulletin":
       return <Bulletin board={o} position={pos} />;
     case "stage":
-      return <Stage stage={o} position={pos} />;
+      return <Stage stage={o} position={pos} roomHeight={o.parent ? themeWallHeight(layouts.get(o.parent)?.theme ?? "cafe") : 0} />;
     case "podium":
       return <Podium podium={o} position={pos} />;
     case "seat":
       return instanced ? null : <Seat seat={o} position={pos} />; // no collider: nothing left to draw
     case "screen":
       return <StageScreen screen={o} position={pos} />;
+    case "npc":
+      return <NpcView npc={o} position={pos} buildingId={o.parent ?? ""} />;
     case "spawn":
       return null; // invisible
   }
@@ -131,6 +143,7 @@ function useNearbyInteractable(map: MapDocument, layouts: Map<string, InteriorLa
         .map((b) => ({ board: b, pos: worldPosition(b, layouts), buildingId: b.parent ?? "" })),
     [map, layouts],
   );
+  const npcs = useMemo(() => map.objects.filter((o): o is NpcObject => o.type === "npc"), [map]);
   useFrame(() => {
     const p = localPlayer.position;
     let best: BulletinObject | null = null;
@@ -155,13 +168,29 @@ function useNearbyInteractable(map: MapDocument, layouts: Map<string, InteriorLa
         }
       }
     }
-    // Only the closer of the two gets the "Press E" prompt.
-    if (comp && best) {
-      if (compD < bestD) best = null;
-      else comp = null;
+    let npc: NpcObject | null = null;
+    let npcD = NPC_TALK_DISTANCE;
+    if (!localPlayer.usingComponent) {
+      for (const n of npcs) {
+        const at = npcPositions.get(n.id);
+        if (!at || at.buildingId !== localPlayer.buildingId) continue;
+        const d = Math.hypot(at.x - p.x, at.z - p.z);
+        if (d < npcD) {
+          npcD = d;
+          npc = n;
+        }
+      }
     }
+    checkTalkDistance(p.x, p.z, localPlayer.buildingId);
+    // Only the closest thing gets the "Press E" prompt.
+    const closest = Math.min(best ? bestD : Infinity, comp ? compD : Infinity, npc ? npcD : Infinity);
+    if (best && bestD !== closest) best = null;
+    if (comp && compD !== closest) comp = null;
+    if (npc && npcD !== closest) npc = null;
+    if (best && comp) comp = null;
+    if (npc && (best || comp)) npc = null;
     const s = useInteractStore.getState();
-    if (s.nearby?.id !== best?.id || s.component?.id !== comp?.id) useInteractStore.setState({ nearby: best, component: comp });
+    if (s.nearby?.id !== best?.id || s.component?.id !== comp?.id || s.npc?.id !== npc?.id) useInteractStore.setState({ nearby: best, component: comp, npc });
   });
 }
 
@@ -178,7 +207,7 @@ export function MapView() {
   const rooms = useRef(new Map<string, Group>());
 
   useEffect(() => {
-    preloadAssets(map.objects.flatMap((o) => (o.type === "model" || o.type === "building" ? [o.props.asset] : [])));
+    preloadAssets(mapModelAssets(map));
   }, [map]);
 
   const groups = useMemo(() => {
@@ -224,6 +253,9 @@ export function MapView() {
         >
           <SpaceContext.Provider value={l.buildingId}>
             <Interior layout={l} />
+            {roomsIn(layouts, l.buildingId).map((r) => (
+              <RoomDoor key={layoutKey(r)} room={r} lobby={l} />
+            ))}
             <SpaceObjects objects={groups.get(l.buildingId) ?? NONE} layouts={layouts} />
           </SpaceContext.Provider>
         </group>

@@ -66,6 +66,28 @@ export function TextField({ label, value, onCommit, maxLength }: { label: string
   );
 }
 
+/** Multi-line text, one entry per line (empty lines dropped); commits on blur. */
+export function LinesField({ label, value, onCommit, maxLines, maxLength }: { label: string; value: string[]; onCommit: (v: string[]) => void; maxLines: number; maxLength: number }) {
+  const joined = value.join("\n");
+  const [text, setText] = useState(joined);
+  useEffect(() => setText(joined), [joined]);
+  const commitText = () => {
+    const lines = text
+      .split("\n")
+      .map((l) => l.trim().slice(0, maxLength))
+      .filter(Boolean)
+      .slice(0, maxLines);
+    if (lines.length && lines.join("\n") !== joined) onCommit(lines);
+    else setText(joined);
+  };
+  return (
+    <label className="field-row lines">
+      <span>{label}</span>
+      <textarea value={text} rows={Math.min(8, Math.max(3, value.length + 1))} onChange={(e) => setText(e.target.value)} onBlur={commitText} />
+    </label>
+  );
+}
+
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="panel-section">

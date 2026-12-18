@@ -8,7 +8,9 @@
  * the player into the room. Which building a player is in is derived from their
  * position (buildingAt), on both client and server, so it cannot be spoofed.
  */
+import { npcLookIds } from "./npc";
 import { isAssetId, type AssetId, type ColliderKind } from "./assets";
+import { islandHalfExtent, islandShape } from "./island";
 import type { Vec3 } from "./types";
 
 export const MAP_VERSION = 1;
@@ -31,14 +33,36 @@ export interface ModelObject extends MapObjectBase {
   props: { asset: AssetId; collider?: ColliderKind };
 }
 
-export type InteriorTheme = "cafe" | "shop" | "gallery" | "hall";
+export type InteriorTheme = "cafe" | "shop" | "gallery" | "hall" | "arcade";
+
+/**
+ * A room inside a building ("room in a room"): its own space, entered through a door in the
+ * building's lobby. Different spaces cannot hear each other, so rooms keep groups apart.
+ */
+export interface RoomProps {
+  /** Space id, unique across the whole map (objects use it as `parent`). */
+  id: string;
+  name: string;
+  width: number;
+  depth: number;
+  theme: InteriorTheme;
+  /** Most players allowed in at once; the door refuses more ("Room full"). */
+  capacity?: number;
+  /** Door position in the lobby (relative to the lobby floor centre). Default: spread along the back wall. */
+  door?: { x: number; z: number };
+}
 
 export interface InteriorProps {
   /** Room size in metres (x, z). */
   width: number;
   depth: number;
   theme: InteriorTheme;
+  /** Rooms reached from this interior (the lobby). */
+  rooms?: RoomProps[];
 }
+
+/** Most rooms one building can have. */
+export const MAX_ROOMS = 8;
 
 export interface BuildingObject extends MapObjectBase {
   type: "building";
@@ -96,7 +120,30 @@ export interface StageObject extends MapObjectBase {
   props: { width: number; depth: number; height: number };
 }
 
-export type MapObject = ModelObject | BuildingObject | BulletinObject | SpawnObject | PodiumObject | SeatObject | ScreenObject | StageObject;
+/** Friendly characters players can talk to (press E). Only the local player sees the chat. */
+export type NpcCharacter = "noot" | "santa" | "gingerbread" | "snowman" | "cat";
+export const NPC_CHARACTERS: readonly NpcCharacter[] = ["noot", "santa", "gingerbread", "snowman", "cat"];
+
+export interface NpcObject extends MapObjectBase {
+  type: "npc";
+  /** `lines` are said one after another, each time the player presses E. */
+  /** `look` picks one of the character's models (see NPC_LOOKS); missing = picked from the id. */
+  props: { character: NpcCharacter; name: string; lines: string[]; look?: string };
+}
+
+export const NPC_MAX_LINES = 12;
+export const NPC_MAX_LINE_LENGTH = 160;
+
+export type MapObject =
+  | ModelObject
+  | BuildingObject
+  | BulletinObject
+  | SpawnObject
+  | PodiumObject
+  | SeatObject
+  | ScreenObject
+  | StageObject
+  | NpcObject;
 export type MapObjectType = MapObject["type"];
 
 export interface MapDocument {
@@ -121,7 +168,7 @@ const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFin
 const isVec3 = (v: unknown): v is Vec3 => isObj(v) && isNum(v.x) && isNum(v.y) && isNum(v.z);
 const isText = (v: unknown, max: number): v is string => typeof v === "string" && v.trim().length > 0 && v.length <= max;
 const ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
-const THEMES: readonly InteriorTheme[] = ["cafe", "shop", "gallery", "hall"];
+const THEMES: readonly InteriorTheme[] = ["cafe", "shop", "gallery", "hall", "arcade"];
 const COLLIDERS: readonly ColliderKind[] = ["box", "trunk", "none"];
 /** Bulletin files: same-origin paths only (no javascript:/data: or other sites). */
 const FILE_RE = /^\/[A-Za-z0-9/_.\-%]+$/;
@@ -139,10 +186,13 @@ export function parseMapDocument(input: unknown): MapParseResult {
 
   const ids = new Set<string>();
   const enterable = new Set<string>();
+  const objectIds = new Set(input.objects.map((o) => (isObj(o) && typeof o.id === "string" ? o.id : "")));
   // First pass: ids and enterable buildings (parents may appear later in the list).
   for (const o of input.objects) {
     if (isObj(o) && o.type === "building" && isObj(o.props) && isObj(o.props.interior) && typeof o.id === "string") {
       enterable.add(o.id);
+      const rooms = o.props.interior.rooms;
+      if (Array.isArray(rooms)) for (const r of rooms) if (isObj(r) && typeof r.id === "string") enterable.add(r.id);
     }
   }
 
@@ -177,6 +227,26 @@ export function parseMapDocument(input: unknown): MapParseResult {
           if (!isObj(r) || !isNum(r.width) || !isNum(r.depth) || r.width < 6 || r.depth < 6 || r.width > 40 || r.depth > 40) {
             errors.push(`${at}: interior width/depth must be 6-40 m`);
           } else if (!THEMES.includes(r.theme as InteriorTheme)) errors.push(`${at}: unknown interior theme`);
+          else if (r.rooms !== undefined) {
+            if (!Array.isArray(r.rooms) || r.rooms.length > MAX_ROOMS) errors.push(`${at}: rooms must be a list of at most ${MAX_ROOMS}`);
+            else
+              r.rooms.forEach((room, j) => {
+                const rat = `${at} room #${j + 1}`;
+                if (!isObj(room)) return void errors.push(`${rat}: not an object`);
+                if (typeof room.id !== "string" || !ID_RE.test(room.id)) errors.push(`${rat}: id must be lowercase letters, digits, - or _`);
+                else if (ids.has(room.id) || objectIds.has(room.id)) errors.push(`${rat}: id "${room.id}" is already used`);
+                else ids.add(room.id);
+                if (!isText(room.name, 40)) errors.push(`${rat}: name missing`);
+                if (!isNum(room.width) || !isNum(room.depth) || room.width < 6 || room.depth < 6 || room.width > 40 || room.depth > 40) {
+                  errors.push(`${rat}: width/depth must be 6-40 m`);
+                }
+                if (!THEMES.includes(room.theme as InteriorTheme)) errors.push(`${rat}: unknown theme`);
+                if (room.capacity !== undefined && (!Number.isInteger(room.capacity) || (room.capacity as number) < 1 || (room.capacity as number) > 200)) {
+                  errors.push(`${rat}: capacity must be a whole number 1-200`);
+                }
+                if (room.door !== undefined && (!isObj(room.door) || !isNum(room.door.x) || !isNum(room.door.z))) errors.push(`${rat}: bad door`);
+              });
+          }
         }
         break;
       }
@@ -205,6 +275,18 @@ export function parseMapDocument(input: unknown): MapParseResult {
           errors.push(`${at}: screen width/height must be 0-30 / 0-20 m`);
         }
         break;
+      case "npc": {
+        if (!NPC_CHARACTERS.includes(p.character as NpcCharacter)) errors.push(`${at}: unknown character ${String(p.character)}`);
+        if (!isText(p.name, 30)) errors.push(`${at}: name missing (max 30 characters)`);
+        if (p.look !== undefined && !(NPC_CHARACTERS.includes(p.character as NpcCharacter) && npcLookIds(p.character as NpcCharacter).includes(p.look as string))) {
+          errors.push(`${at}: unknown look ${String(p.look)}`);
+        }
+        const lines = p.lines;
+        if (!Array.isArray(lines) || lines.length < 1 || lines.length > NPC_MAX_LINES || !lines.every((l) => isText(l, NPC_MAX_LINE_LENGTH))) {
+          errors.push(`${at}: lines must be 1-${NPC_MAX_LINES} texts of at most ${NPC_MAX_LINE_LENGTH} characters`);
+        }
+        break;
+      }
       case "spawn":
         if (!isNum(p.radius) || p.radius < 0 || p.radius > 20) errors.push(`${at}: radius must be 0-20`);
         if (o.parent !== undefined) errors.push(`${at}: spawn must be outdoors`);
@@ -237,8 +319,15 @@ export interface Rect {
 
 export const inRect = (r: Rect, x: number, z: number) => x >= r.minX && x <= r.maxX && z >= r.minZ && z <= r.maxZ;
 
-/** Distance from the city edge to the row of interior rooms (m). */
-export const INTERIOR_GAP = 50;
+/**
+ * Distance (m) from the island's furthest shore to the row of interior rooms, which sit out
+ * in the sea (hidden unless you are inside). Rooms are at most 40 m deep, so 35 keeps them
+ * clear of the beach.
+ */
+export const INTERIOR_GAP = 35;
+
+/** Z of the row of interior room centres. */
+export const interiorRowZ = (groundHalfSize: number) => islandHalfExtent(islandShape(groundHalfSize)) + INTERIOR_GAP;
 /** Spacing between interior room centres (m); rooms are at most 40 m wide. */
 export const INTERIOR_SPACING = 60;
 /** How close (m, on the ground plane) a player must get to a door to go through it. */
@@ -266,6 +355,10 @@ export interface InteriorLayout {
   doorInside: Vec3;
   /** Where a player appears when entering (world, indoors). */
   entrySpawn: Vec3;
+  /** For a room: the lobby space its door is in (leaving goes back there). Unset for buildings. */
+  parentId?: string;
+  /** For a room: most players allowed in at once. */
+  capacity?: number;
 }
 
 /**
@@ -275,8 +368,11 @@ export interface InteriorLayout {
 export function getInteriorLayouts(map: MapDocument): Map<string, InteriorLayout> {
   const buildings = map.objects.filter((o): o is BuildingObject => o.type === "building" && !!o.props.interior);
   const out = new Map<string, InteriorLayout>();
-  const rowZ = map.groundHalfSize + INTERIOR_GAP;
+  const rowZ = interiorRowZ(map.groundHalfSize);
   const startX = (-(buildings.length - 1) * INTERIOR_SPACING) / 2;
+  // Rooms go in a second row behind the buildings' interiors (so adding rooms never moves those).
+  const rooms = buildings.flatMap((b) => (b.props.interior!.rooms ?? []).map((room, i, all) => ({ b, room, i, n: all.length })));
+  const roomStartX = (-(rooms.length - 1) * INTERIOR_SPACING) / 2;
 
   buildings.forEach((b, i) => {
     const { width, depth, theme } = b.props.interior!;
@@ -303,8 +399,43 @@ export function getInteriorLayouts(map: MapDocument): Map<string, InteriorLayout
       entrySpawn: { x: origin.x, y: 0, z: origin.z + depth / 2 - INSIDE_SPAWN_INSET },
     });
   });
+  rooms.forEach(({ b, room, i, n }, k) => {
+    const lobby = out.get(b.id)!;
+    const { width, depth, theme } = room;
+    const origin = { x: roomStartX + k * INTERIOR_SPACING, y: 0, z: rowZ + INTERIOR_SPACING };
+    // Door in the lobby: given, or spread along the back wall. It faces +z (into the lobby).
+    const door = room.door ?? { x: -lobby.width / 2 + (lobby.width * (i + 0.5)) / n, z: -lobby.depth / 2 + 0.9 };
+    const doorOutside = { x: lobby.origin.x + door.x, y: 0, z: lobby.origin.z + door.z };
+    out.set(room.id, {
+      buildingId: room.id,
+      name: room.name,
+      theme,
+      origin,
+      width,
+      depth,
+      rect: { minX: origin.x - width / 2, maxX: origin.x + width / 2, minZ: origin.z - depth / 2, maxZ: origin.z + depth / 2 },
+      doorOutside,
+      exitSpawn: { x: doorOutside.x, y: 0, z: doorOutside.z + OUTSIDE_SPAWN_DISTANCE },
+      doorInside: { x: origin.x, y: 0, z: origin.z + depth / 2 - EXIT_MAT_INSET },
+      entrySpawn: { x: origin.x, y: 0, z: origin.z + depth / 2 - INSIDE_SPAWN_INSET },
+      parentId: b.id,
+      capacity: room.capacity,
+    });
+  });
   return out;
 }
+
+/**
+ * A player has just walked into `roomId`: is it already full? `others` = how many other
+ * players are in it now. Spaces without a capacity are never full.
+ */
+export function isRoomFull(layouts: Map<string, InteriorLayout>, roomId: string, others: number): boolean {
+  const cap = layouts.get(roomId)?.capacity;
+  return cap !== undefined && others >= cap;
+}
+
+/** Rooms whose doors are in space `id` (a lobby). */
+export const roomsIn = (layouts: Map<string, InteriorLayout>, id: string) => [...layouts.values()].filter((l) => l.parentId === id);
 
 /** World position of an object (resolves interior-relative positions). */
 export function worldPosition(o: MapObjectBase, layouts: Map<string, InteriorLayout>): Vec3 {
@@ -320,9 +451,9 @@ export function buildingAt(layouts: Map<string, InteriorLayout>, x: number, z: n
   return "";
 }
 
-/** Area players may be in: the outdoor ground plus every interior. Used to clamp moves. */
+/** Area players may be in: the island (ground + beach) plus every interior. Used to clamp moves. */
 export function getWorldBounds(map: MapDocument, layouts = getInteriorLayouts(map)): Rect {
-  const h = map.groundHalfSize;
+  const h = islandHalfExtent(islandShape(map.groundHalfSize));
   const r: Rect = { minX: -h, maxX: h, minZ: -h, maxZ: h };
   for (const l of layouts.values()) {
     r.minX = Math.min(r.minX, l.rect.minX);
@@ -336,7 +467,7 @@ export function getWorldBounds(map: MapDocument, layouts = getInteriorLayouts(ma
 const flatDist = (a: { x: number; z: number }, b: { x: number; z: number }) => Math.hypot(a.x - b.x, a.z - b.z);
 
 export interface DoorTransition {
-  /** Building entered, or "" when leaving to the street. */
+  /** Space entered (building or room), or "" when leaving to the street. */
   to: string;
   spawn: Vec3;
 }
@@ -344,11 +475,13 @@ export interface DoorTransition {
 /** If the player at (x, z) is standing in a door, where should they go? */
 export function findDoorTransition(layouts: Map<string, InteriorLayout>, x: number, z: number): DoorTransition | null {
   const here = buildingAt(layouts, x, z);
+  // Doors of the space we are in: its own exit, and (in a lobby) the doors into its rooms.
   if (here) {
     const l = layouts.get(here)!;
-    return flatDist({ x, z }, l.doorInside) <= DOOR_RADIUS ? { to: "", spawn: l.exitSpawn } : null;
+    if (flatDist({ x, z }, l.doorInside) <= DOOR_RADIUS) return { to: l.parentId ?? "", spawn: l.exitSpawn };
   }
   for (const l of layouts.values()) {
+    if ((l.parentId ?? "") !== here) continue;
     if (flatDist({ x, z }, l.doorOutside) <= DOOR_RADIUS) return { to: l.buildingId, spawn: l.entrySpawn };
   }
   return null;

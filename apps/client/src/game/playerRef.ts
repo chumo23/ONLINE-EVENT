@@ -1,4 +1,4 @@
-import type { AnimationState } from "@ves/shared";
+import type { AnimationState, EmoteAnimation } from "@ves/shared";
 import { Vector3 } from "three";
 
 /**
@@ -13,6 +13,8 @@ export const localPlayer = {
   speed: 0,
   sitting: false,
   anim: "idle" as AnimationState,
+  /** HUD action playing until `until` (Date.now ms); moving or sitting cancels it. */
+  emote: null as { anim: EmoteAnimation; until: number } | null,
   /** Set by the network layer (e.g. server spawn point); Player.tsx applies it on the next frame. */
   pendingTeleport: null as { x: number; z: number; y?: number } | null,
   /** Building the player is in ("" = outdoors). Set by building triggers from stage 5. */

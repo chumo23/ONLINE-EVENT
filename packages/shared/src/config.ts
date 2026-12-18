@@ -20,6 +20,12 @@ export interface MovementConfig {
   runSpeed: number;
   /** How fast the character turns to face its movement direction (higher = snappier). */
   turnSmoothing: number;
+  /** Minimum time between two teleports of the same player (ms), enforced by the server. */
+  teleportCooldownMs: number;
+  /** Minimum time between two emoji of the same player (ms), enforced by the server. */
+  emojiCooldownMs: number;
+  /** How long an emoji bubble stays above the head (ms). */
+  emojiShowMs: number;
 }
 
 export interface CameraConfig {
@@ -94,8 +100,83 @@ export interface GroundConfig {
   grassColors: [string, string, string];
 }
 
+/**
+ * The map is an island: the whole ground square is land, with a beach around it whose
+ * coastline wobbles, then sea. Players stop at the water's edge (see island.ts).
+ */
+/** Lighting for one kind of space (outdoors at dusk, or inside a building). */
+export interface LightingConfig {
+  /** Sky gradient (outdoors only): zenith, middle band, horizon glow. */
+  skyTop: string;
+  skyMid: string;
+  skyHorizon: string;
+  /** Background / fog colour; fog fades from `fogNear` to `fogFar` metres. */
+  fog: string;
+  fogNear: number;
+  fogFar: number;
+  hemiSky: string;
+  hemiGround: string;
+  hemiIntensity: number;
+  /** Directional light (low sun / afterglow); `sunOffset` is relative to the player. */
+  sunColor: string;
+  sunIntensity: number;
+  sunOffset: { x: number; y: number; z: number };
+}
+
+export interface AtmosphereConfig {
+  outdoors: LightingConfig;
+  indoors: LightingConfig;
+  /** Chimney smoke: puffs per chimney, seconds per puff, rise height (m). */
+  smokePuffs: number;
+  smokeSeconds: number;
+  smokeRise: number;
+}
+
+/** Background music and fire crackle (generated in the browser, see client audio/ambience.ts). */
+export interface AmbienceConfig {
+  /** Volumes 0-1 for each place. The hall mutes the music so speeches stay clear. */
+  outdoorsMusic: number;
+  outdoorsFire: number;
+  roomMusic: number;
+  roomFire: number;
+  hallMusic: number;
+  hallFire: number;
+  /** Seconds to fade between places. */
+  fadeSeconds: number;
+  /** Music tempo (beats per minute). */
+  bpm: number;
+}
+
+/** HUD minimap. */
+export interface MinimapConfig {
+  /** Share of the island's width the small minimap shows (centred on the player), 0–1. */
+  viewFraction: number;
+}
+
+export interface IslandConfig {
+  /** Average beach width beyond the ground square (m). */
+  beach: number;
+  /** How far the coastline wobbles in and out around `beach` (m). Must stay below `beach`. */
+  wobble: number;
+  /** Players stop this far (m) before the waterline. */
+  wallInset: number;
+  /** Beach colours (snowy sand), bright to dark. */
+  sandColors: [string, string, string];
+  /** Sea floor colour seen through the water. */
+  seabedColor: string;
+  /** Sea surface colour and opacity (0–1). */
+  waterColor: string;
+  waterOpacity: number;
+  /** Floating ice floes around the island. */
+  iceFloes: number;
+}
+
 export interface GameConfig {
   ground: GroundConfig;
+  island: IslandConfig;
+  minimap: MinimapConfig;
+  atmosphere: AtmosphereConfig;
+  ambience: AmbienceConfig;
   performance: PerformanceConfig;
   proximity: ProximityConfig;
   network: NetworkConfig;
@@ -109,6 +190,62 @@ export const defaultConfig: GameConfig = {
     grass: 0.18,
     snowColors: ["#f7fafe", "#ebf2fa", "#d9e5f2"],
     grassColors: ["#cfe3bd", "#b6d49e", "#9cc286"],
+  },
+  minimap: { viewFraction: 0.6 },
+  ambience: {
+    outdoorsMusic: 0.32,
+    outdoorsFire: 0,
+    roomMusic: 0.16,
+    roomFire: 0.1,
+    hallMusic: 0,
+    hallFire: 0.025,
+    fadeSeconds: 1.5,
+    bpm: 92,
+  },
+  atmosphere: {
+    // Blue hour: the sun has just set, the sky still glows at the horizon, lamps are on.
+    outdoors: {
+      skyTop: "#1c2a57",
+      skyMid: "#5f5b97",
+      skyHorizon: "#f2a37c",
+      fog: "#7d7aa8",
+      fogNear: 38,
+      fogFar: 100,
+      hemiSky: "#a7b4f2",
+      hemiGround: "#434a78",
+      hemiIntensity: 0.98,
+      sunColor: "#ffb08a",
+      sunIntensity: 0.85,
+      sunOffset: { x: -26, y: 16, z: 10 },
+    },
+    // Inside: warm, like lamplight and a fireplace.
+    indoors: {
+      skyTop: "#2a1c16",
+      skyMid: "#2a1c16",
+      skyHorizon: "#2a1c16",
+      fog: "#2a1c16",
+      fogNear: 200,
+      fogFar: 400,
+      hemiSky: "#ffe6c4",
+      hemiGround: "#7a5643",
+      hemiIntensity: 1.25,
+      sunColor: "#ffd7a3",
+      sunIntensity: 1.2,
+      sunOffset: { x: 10, y: 24, z: 14 },
+    },
+    smokePuffs: 7,
+    smokeSeconds: 6,
+    smokeRise: 7,
+  },
+  island: {
+    beach: 10,
+    wobble: 3.5,
+    wallInset: 0.4,
+    sandColors: ["#efe6d2", "#e3d5b8", "#d4c29f"],
+    seabedColor: "#7fa3b8",
+    waterColor: "#4f8fbf",
+    waterOpacity: 0.82,
+    iceFloes: 48,
   },
   performance: {
     instanceMinCount: 3,
@@ -141,6 +278,9 @@ export const defaultConfig: GameConfig = {
     walkSpeed: 4,
     runSpeed: 8,
     turnSmoothing: 12,
+    teleportCooldownMs: 3000,
+    emojiCooldownMs: 1200,
+    emojiShowMs: 3000,
   },
   camera: {
     offset: { x: 0, y: 9, z: 8.5 },

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<rect width="900" height="1200" fill="#2f5d46"/>
+<rect x="40" y="40" width="820" height="1120" rx="28" fill="none" stroke="#ffe3a3" stroke-width="10" stroke-dasharray="30 20"/>
+<text x="450" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="110" text-anchor="middle">❓</text>
+<text x="450" y="290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#fff" text-anchor="middle">Trivia Quiz</text>
+<text x="450" y="350" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="600" fill="#ffe3a3" text-anchor="middle">Any number of players</text>
+<text x="110" y="430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• The quiz master stands at the podium:</text>
+<text x="110" y="504" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   everyone in the room hears them.</text>
+<text x="110" y="578" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Questions show on the big screen</text>
+<text x="110" y="652" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   or are read out loud.</text>
+<text x="110" y="726" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Raise your hand with the 👋 emoji</text>
+<text x="110" y="800" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   to answer first.</text>
+<text x="110" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• One point per right answer;</text>
+<text x="110" y="948" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   the host keeps the score.</text>
+<text x="110" y="1022" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Highest score wins a prize!</text>
+<text x="450" y="1110" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#ffe3a3" text-anchor="middle">Press E or Esc to close</text>
+</svg>

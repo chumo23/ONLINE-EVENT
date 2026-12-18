@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<rect width="900" height="1200" fill="#2c3e6b"/>
+<rect x="40" y="40" width="820" height="1120" rx="28" fill="none" stroke="#e9b949" stroke-width="10" stroke-dasharray="30 20"/>
+<text x="450" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="110" text-anchor="middle">🎲</text>
+<text x="450" y="290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#fff" text-anchor="middle">Game House</text>
+<text x="450" y="350" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="600" fill="#e9b949" text-anchor="middle">Pick a room, play with your group</text>
+<text x="110" y="430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Walk onto a door mat at the back</text>
+<text x="110" y="504" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   to enter a game room.</text>
+<text x="110" y="578" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Each room has its own voice chat:</text>
+<text x="110" y="652" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   you only hear people in your room.</text>
+<text x="110" y="726" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Up to 12 people per room. If it is</text>
+<text x="110" y="800" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   full, try another one.</text>
+<text x="110" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• The blue mat in a room brings you</text>
+<text x="110" y="948" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   back to this lobby.</text>
+<text x="110" y="1022" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Musical chairs here: when the music</text>
+<text x="110" y="1096" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   stops, press E on a free chair!</text>
+<text x="450" y="1110" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#e9b949" text-anchor="middle">Press E or Esc to close</text>
+</svg>

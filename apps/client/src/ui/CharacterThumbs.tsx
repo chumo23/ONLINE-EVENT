@@ -62,10 +62,13 @@ export function ThumbnailBaker({ jobs }: { jobs: ThumbJob[] }) {
   const urls = useThumbStore((s) => s.urls);
   const todo = useMemo(() => jobs.filter((j) => !urls[j.key]), [jobs, urls]);
   const job = todo[0];
-  if (!job) return null; // no canvas (and no WebGL context) when nothing is left to draw
+  // One canvas for as long as the creator is open: creating a new WebGL context for every
+  // batch of pictures made browsers drop their oldest context (the turntable) -> "graphics
+  // card stopped responding". When idle it just stops drawing.
   return (
     <div className="thumb-baker" aria-hidden>
       <Canvas
+        frameloop={job ? "always" : "never"}
         gl={{ preserveDrawingBuffer: true, alpha: true, antialias: true }}
         dpr={1}
         style={{ width: SIZE, height: SIZE }}
@@ -74,7 +77,7 @@ export function ThumbnailBaker({ jobs }: { jobs: ThumbJob[] }) {
         <hemisphereLight args={["#eaf4ff", "#9fb3c8", 1.3]} />
         <directionalLight position={[3, 5, 4]} intensity={1.6} />
         <Suspense fallback={null}>
-          <Shot key={job.key} job={job} onDone={(url) => useThumbStore.setState((s) => ({ urls: { ...s.urls, [job.key]: url } }))} />
+          {job && <Shot key={job.key} job={job} onDone={(url) => useThumbStore.setState((s) => ({ urls: { ...s.urls, [job.key]: url } }))} />}
         </Suspense>
       </Canvas>
     </div>

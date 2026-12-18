@@ -511,7 +511,7 @@ body {
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #c4323a, #e8765b);
-  transition: width 0.3s ease;
+  transition: width 0.2s linear;
 }
 .loading-detail {
   font-size: 13px;
@@ -646,12 +646,12 @@ body {
 .pic-wait { font-size: 11px; color: #7a8899; padding: 4px; }
 
 /* ---------- Account menu (HUD, top right) ---------- */
-.account .hud-button { z-index: 20; }
+.account .hud-button { z-index: 23; }
 .account-menu {
   position: fixed;
   top: 58px;
   right: 16px;
-  z-index: 20;
+  z-index: 23;
   min-width: 230px;
   display: flex;
   flex-direction: column;
@@ -697,3 +697,747 @@ body {
 }
 .role-badge.admin { background: #fde3e4; color: #a5242b; }
 .role-badge.coadmin { background: #e0edff; color: #2457b3; }
+
+/* ---------- Quick dock (right edge): Go to / Actions / Emoji ---------- */
+.quick-dock {
+  position: fixed;
+  z-index: 15;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  user-select: none;
+}
+.dock-item { position: relative; }
+.dock-button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 6px 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(70, 80, 92, 0.62);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(15, 25, 40, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.dock-button svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
+.dock-label { font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: 0.02em; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.dock-button:hover { transform: scale(1.07); background: rgba(70, 80, 92, 0.72); }
+.dock-button.open { background: rgba(232, 118, 58, 0.92); }
+.dock-panel {
+  position: absolute;
+  right: 66px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 18px;
+  background: rgba(20, 32, 48, 0.72);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px rgba(20, 35, 60, 0.25);
+  animation: dock-pop 0.14s ease-out;
+}
+@keyframes dock-pop { from { opacity: 0; transform: translate(8px, -50%); } }
+.dock-title {
+  padding: 0 6px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+.dock-offline { max-width: 236px; padding: 2px 6px 4px; color: #ffd27a; font-size: 12px; line-height: 1.35; }
+.dock-offline .link-button { margin-left: 4px; color: #fff; }
+.dock-empty { padding: 4px 8px; color: #fff; font-size: 13px; }
+.emoji-grid { display: grid; grid-template-columns: repeat(5, 40px); gap: 6px; }
+.emoji-button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.emoji-button:hover:not(:disabled) { transform: scale(1.15); }
+.emoji-button:disabled { opacity: 0.5; cursor: default; }
+/* Emoji bubble above a player's head (game/social.ts). */
+.overhead { position: relative; }
+.emoji-bubble {
+  /* Floats above the video box / nameplate without taking space when hidden. */
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  font-size: 34px;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(6px) scale(0.4);
+  filter: drop-shadow(0 2px 3px rgba(20, 32, 48, 0.35));
+  transition: opacity 0.25s, transform 0.25s;
+}
+.emoji-bubble.show { opacity: 1; transform: none; animation: emoji-pop 0.35s ease-out; }
+@keyframes emoji-pop { 0% { transform: translateY(8px) scale(0.3); } 70% { transform: translateY(-4px) scale(1.2); } }
+
+.teleport-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 168px;
+  padding: 7px 14px 7px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d2a3a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.teleport-button:hover:not(:disabled) { background: #fff; transform: translateX(-3px); }
+.teleport-button:disabled { cursor: default; opacity: 0.6; }
+.teleport-button.here { background: #e8763a; color: #fff; opacity: 1; }
+.teleport-button.going { background: #ffd27a; opacity: 1; }
+.teleport-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(30, 50, 80, 0.08);
+  font-size: 16px;
+}
+.teleport-button.here .teleport-icon { background: rgba(255, 255, 255, 0.25); }
+.teleport-cooldown {
+  height: 3px;
+  margin: 2px 6px 0;
+  border-radius: 2px;
+  background: #ffd27a;
+  transform-origin: left;
+  animation: teleport-cooldown linear forwards;
+}
+@keyframes teleport-cooldown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (max-width: 720px) {
+  .dock-button { width: 48px; height: 48px; }
+  .dock-button svg { width: 19px; height: 19px; }
+  .dock-label { font-size: 9px; }
+  .dock-panel { right: 56px; }
+}
+
+/* ---------- Character creator: turn the preview yourself ---------- */
+.creator-preview { cursor: grab; touch-action: none; overscroll-behavior-x: none; }
+.creator-preview.dragging { cursor: grabbing; }
+.view-chips {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.spin-hint {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(20, 32, 48, 0.6);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.spin-hint.hidden { opacity: 0; }
+
+/* ---------- Minimap (top right, under the account button) ---------- */
+.minimap {
+  position: fixed;
+  z-index: 21; /* above drei nameplates (z up to 20) */
+  top: 62px;
+  right: 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 4px solid #1f2b38;
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 22px rgba(15, 25, 40, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  background: #3f7aa8;
+  user-select: none;
+}
+.minimap.expanded { z-index: 25; }
+.minimap-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.minimap-layer { position: absolute; left: 0; top: 0; display: block; }
+.minimap-hit { position: absolute; inset: 0; border: 0; background: none; cursor: zoom-in; }
+/* Soft vignette on the small map, like a lens. */
+.minimap:not(.expanded)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 18px rgba(15, 25, 40, 0.45);
+}
+.minimap-me { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.minimap-me span {
+  position: absolute;
+  left: -8px;
+  top: -10px;
+  width: 16px;
+  height: 20px;
+  background: #e01f2b;
+  clip-path: polygon(50% 0, 100% 100%, 50% 74%, 0 100%);
+}
+/* White outline + soft shadow around the red arrow (clip-path cuts off borders). */
+.minimap-me { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
+.minimap-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -9px 0 0 -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+.minimap-place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  padding: 3px 9px 3px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 6px rgba(20, 35, 60, 0.35);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d2a3a;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.minimap-place:hover:not(:disabled) { background: #fff; scale: 1.08; }
+.minimap-place:disabled { cursor: default; opacity: 0.75; }
+.minimap-place.here, .minimap-place.here:hover:not(:disabled) { background: #e8763a; color: #fff; }
+.minimap-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 7px 40px 7px 12px;
+  background: rgba(20, 32, 48, 0.72);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.minimap-close {
+  position: absolute;
+  z-index: 3;
+  top: 3px;
+  right: 3px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: #d6262f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.minimap-close:hover { background: #ee3a43; }
+.minimap-show {
+  position: fixed;
+  z-index: 21;
+  top: 62px;
+  right: 16px;
+  width: 46px;
+  height: 46px;
+  border: 3px solid #1f2b38;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(20, 35, 60, 0.3);
+}
+.minimap-inside {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 3px 6px;
+  background: rgba(232, 118, 58, 0.95);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+.minimap-backdrop { position: fixed; inset: 0; z-index: 24; background: rgba(20, 32, 48, 0.3); }
+
+/* ---------- NPCs: name tag + speech bubble (map/Npc.tsx) ---------- */
+.npc-overhead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translateY(-50%);
+}
+.map-label.npc { background: #fff4dc; color: #6a2f22; border: 1.5px solid #e9b949; font-size: 12px; }
+.npc-bubble {
+  position: relative;
+  max-width: 240px;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: #fffdf7;
+  color: #2a1c16;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 6px 18px rgba(40, 20, 10, 0.3);
+  animation: npc-pop 0.22s ease-out;
+}
+.npc-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-bottom: 0;
+  border-top-color: #fffdf7;
+}
+@keyframes npc-pop { from { opacity: 0; transform: translateY(6px) scale(0.9); } }
+.field-row.lines { align-items: flex-start; }
+.field-row.lines textarea { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid #c9d6e3; border-radius: 8px; resize: vertical; }
+
+/* ---------- Warm Christmas palette for the in-game HUD (overrides) ----------
+   cocoa #3b2418 · cream #fff7ea · gold #e9b949 · berry #a8322d · pine #2f5d46 */
+.hud,
+.net-status,
+.hud-button,
+.av-button {
+  background: rgba(255, 247, 234, 0.92);
+  color: #3b2418;
+  box-shadow: 0 4px 16px rgba(40, 20, 10, 0.28);
+}
+.hud { border: 1px solid rgba(233, 185, 73, 0.55); }
+.hud kbd { border-color: #d8b98a; background: #fffdf8; color: #5a3424; }
+.hud-button:hover, .av-button:hover:not(:disabled) { background: #fffaf2; }
+.av-button.on { background: #2f5d46; color: #fff; }
+.interact-prompt { background: rgba(59, 36, 24, 0.9); border: 1px solid rgba(233, 185, 73, 0.7); }
+.interact-prompt kbd { background: #e9b949; color: #3b2418; border-color: #c99a2e; }
+
+.dock-button { background: rgba(59, 36, 24, 0.62); box-shadow: 0 2px 10px rgba(30, 15, 8, 0.35), inset 0 0 0 1.5px rgba(233, 185, 73, 0.55); }
+.dock-button:hover { background: rgba(59, 36, 24, 0.78); }
+.dock-button.open { background: rgba(168, 50, 45, 0.92); }
+.dock-panel { background: rgba(43, 26, 18, 0.82); border: 1px solid rgba(233, 185, 73, 0.45); }
+.teleport-button { background: rgba(255, 247, 234, 0.95); color: #3b2418; }
+.teleport-button.here { background: #a8322d; }
+
+.minimap { border-color: #3b2418; outline-color: rgba(233, 185, 73, 0.7); }
+.minimap-head { background: rgba(43, 26, 18, 0.8); }
+.minimap-place.here, .minimap-place.here:hover:not(:disabled) { background: #a8322d; }
+.minimap-show { border-color: #3b2418; background: #fff7ea; }
+
+.map-label { background: rgba(255, 247, 234, 0.92); color: #3b2418; }
+.map-label.door { background: #e9b949; }
+
+.music-toggle {
+  position: fixed;
+  z-index: 15;
+  top: 58px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 247, 234, 0.92);
+  color: #3b2418;
+  box-shadow: 0 4px 14px rgba(40, 20, 10, 0.25);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.music-toggle.off { opacity: 0.75; }
+.music-toggle:hover { background: #fffaf2; }
+
+/* Minimap markers: dark, gold-rimmed badges so they stand out on the snow. */
+.minimap-icon {
+  margin: -11px 0 0 -11px;
+  width: 22px;
+  height: 22px;
+  line-height: 19px;
+  font-size: 12px;
+  background: #a8322d;
+  border: 1.5px solid #f2c14e;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 1.5px rgba(59, 36, 24, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+.minimap-icon.plaza { background: #2f5d46; }
+.minimap-place {
+  background: #a8322d;
+  color: #fff;
+  border: 1.5px solid #f2c14e;
+  box-shadow: 0 0 0 1.5px rgba(59, 36, 24, 0.85), 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+.minimap-place.plaza { background: #2f5d46; }
+.minimap-place:hover:not(:disabled) { background: #c0392b; }
+.minimap-place.plaza:hover:not(:disabled) { background: #3a7458; }
+.minimap-place.here, .minimap-place.here:hover:not(:disabled) { background: #f2c14e; color: #3b2418; }
+
+/* ---------- Character creator: blurred town behind, frosted glass panel ---------- */
+.creator {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #2a2340;
+}
+.creator::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  z-index: -2;
+  background: url("/assets/ui/creator-bg.jpg") center / cover no-repeat;
+  filter: blur(16px) saturate(1.15) brightness(0.92);
+}
+.creator::after {
+  /* dusk tint: deep blue at the top, warm glow at the bottom */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 35% 75%, rgba(255, 196, 120, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(28, 34, 80, 0.45), rgba(40, 24, 30, 0.25));
+}
+.creator-panel {
+  color: #2e1d14;
+  background: rgba(255, 248, 240, 0.46);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: -12px 0 40px rgba(20, 10, 30, 0.25), inset 1px 0 0 rgba(255, 255, 255, 0.35);
+}
+.creator-panel h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; color: #2e1d14; }
+.creator-panel .field legend, .creator-panel .field .legend { color: #5a3a2a; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.creator-panel .field input {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 3px rgba(60, 30, 20, 0.12);
+  color: #2e1d14;
+}
+.creator-panel .field input:focus { border-color: #e9b949; background: rgba(255, 255, 255, 0.85); }
+.creator-panel .pic {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 2px 8px rgba(60, 30, 20, 0.08);
+}
+.creator-panel .pic:hover { border-color: #e9b949; background: rgba(255, 255, 255, 0.7); }
+.creator-panel .pic.active { border-color: #a8322d; box-shadow: 0 0 0 2px #a8322d, 0 4px 12px rgba(168, 50, 45, 0.25); background: rgba(255, 255, 255, 0.78); }
+.creator-panel .swatch { border-color: rgba(255, 255, 255, 0.9); }
+.creator-panel .swatch.active { box-shadow: 0 0 0 3px #a8322d; }
+.creator-panel .event-banner {
+  background: linear-gradient(135deg, rgba(168, 50, 45, 0.92), rgba(110, 28, 40, 0.92));
+  border: 1px solid rgba(233, 185, 73, 0.6);
+  box-shadow: 0 6px 18px rgba(110, 28, 40, 0.3);
+}
+.creator-panel .mobile-hint { background: rgba(255, 255, 255, 0.55); }
+.creator-panel .actions button { border-radius: 14px; }
+.creator-panel .primary { background: linear-gradient(180deg, #c0392b, #9a2a24); box-shadow: 0 6px 16px rgba(154, 42, 36, 0.35); }
+.creator-panel .primary:hover { background: linear-gradient(180deg, #cc4234, #a82e27); }
+.creator-panel .secondary { background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.8); color: #2e1d14; }
+.creator-panel .secondary:hover { background: rgba(255, 255, 255, 0.75); }
+.creator-preview .chip {
+  background: rgba(255, 248, 240, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #2e1d14;
+}
+.creator-preview .chip.active { background: #a8322d; border-color: #e9b949; color: #fff; }
+.creator-preview .spin-hint { background: rgba(30, 20, 40, 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+/* ---------- Loading / error screens: same blurred dusk plaza as the character creator ---------- */
+.loading-screen {
+  isolation: isolate;
+  overflow: hidden;
+  background: #2a2340;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(20, 10, 30, 0.45);
+}
+.loading-screen::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  z-index: -2;
+  background: url("/assets/ui/creator-bg.jpg") center / cover no-repeat;
+  filter: blur(16px) saturate(1.15) brightness(0.85);
+}
+.loading-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 85%, rgba(255, 196, 120, 0.32), transparent 60%),
+    linear-gradient(180deg, rgba(28, 34, 80, 0.6), rgba(40, 24, 30, 0.3));
+}
+.loading-bar { background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.loading-bar > div { background: linear-gradient(90deg, #c0392b, #f2c14e); }
+.loading-detail { color: rgba(255, 244, 230, 0.85); }
+.loading-tip { color: #fff4e0; }
+.loading-screen .link-button { margin-top: 6px; padding: 8px 22px; font-size: 15px; font-weight: 700; background: linear-gradient(180deg, #c0392b, #9a2a24); border: 1px solid rgba(242, 193, 78, 0.7); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); text-shadow: none; }
+
+/* ---------- HUD edges: dark navy frosted glass (overrides the warm palette above) ----------
+   ink #1c2440 · glass rgba(24,32,58,.72) · line rgba(255,255,255,.16) · gold #f2c14e */
+.hud,
+.net-status,
+.hud-button,
+.music-toggle,
+.av-controls,
+.dock-button,
+.dock-panel,
+.minimap-head,
+.interact-prompt {
+  background: rgba(24, 32, 58, 0.72);
+  color: #f4f6fb;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 18px rgba(8, 12, 28, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hud-button:hover,
+.music-toggle:hover,
+.dock-button:hover { background: rgba(36, 48, 84, 0.86); }
+.music-toggle.off { opacity: 0.8; }
+.hud kbd,
+.interact-prompt kbd {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.event-title, .event-info, .event-time { color: inherit; }
+
+/* Go to / Actions / Emoji: rounded squares */
+.dock-button { border-radius: 14px; }
+.dock-button.open { background: rgba(168, 50, 45, 0.9); border-color: rgba(242, 193, 78, 0.6); }
+.teleport-button { background: rgba(255, 255, 255, 0.08); color: #f4f6fb; border: 1px solid rgba(255, 255, 255, 0.14); }
+.teleport-button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+.teleport-button.here { background: #a8322d; }
+.dock-title { color: rgba(244, 246, 251, 0.75); }
+
+/* Mic / camera: one glass card holding the buttons and the status line */
+.av-controls { padding: 10px 12px; border-radius: 14px; gap: 8px; }
+.av-button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f6fb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+.av-button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+.av-button.on { background: #2f8f5b; border-color: transparent; }
+.av-button.warn { background: #e9b949; color: #1c2440; }
+.av-note { color: rgba(244, 246, 251, 0.75); text-shadow: none; font-weight: 500; text-align: center; }
+
+/* Minimap frame */
+.minimap { border-color: rgba(24, 32, 58, 0.9); outline-color: rgba(255, 255, 255, 0.3); }
+.minimap-show { border-color: rgba(24, 32, 58, 0.9); background: rgba(24, 32, 58, 0.72); color: #fff; }
+
+/* Loading / error screen mascot: Noot Noot waddles while the town loads. */
+.loading-mascot {
+  width: 132px;
+  height: 132px;
+  filter: drop-shadow(0 6px 10px rgba(10, 12, 30, 0.45));
+  transform-origin: 50% 92%;
+  animation: noot-waddle 1.1s ease-in-out infinite;
+}
+.loading-screen.fatal .loading-mascot { animation: none; transform: rotate(-6deg); }
+@keyframes noot-waddle {
+  0%, 100% { transform: rotate(-7deg) translateY(0); }
+  25% { transform: rotate(0deg) translateY(-6px); }
+  50% { transform: rotate(7deg) translateY(0); }
+  75% { transform: rotate(0deg) translateY(-6px); }
+}
+
+/* ---------- HUD layout (matches the agreed mock-up) ----------
+   top-left: status · music · account in one row; top-right: minimap; right: dock;
+   bottom-left: controls guide; bottom-right: mic / camera card. */
+.top-bar {
+  position: fixed;
+  z-index: 23;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.top-bar .net-status,
+.top-bar .music-toggle,
+.top-bar .hud-button {
+  position: static;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.top-bar .account { position: relative; }
+.top-bar .account-menu { position: absolute; top: 42px; left: 0; right: auto; }
+.net-status .dot { box-shadow: 0 0 6px currentColor; }
+.net-status.connected .dot { background: #3ddc84; color: #3ddc84; }
+
+.minimap, .minimap-show { top: 16px; }
+.minimap:not(.expanded) { border-width: 3px; border-radius: 12px; }
+.minimap-north {
+  position: absolute;
+  z-index: 3;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f2c14e;
+  color: #1c2440;
+  font: 800 10px/18px system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.minimap-close {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(24, 32, 58, 0.8);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+}
+.minimap-close:hover { background: rgba(168, 50, 45, 0.95); }
+.minimap-inside { background: rgba(24, 32, 58, 0.85); }
+
+/* Dock: compact rounded squares, label clear of the edge */
+.dock-button {
+  width: 52px;
+  height: 58px;
+  padding: 8px 0 7px;
+  gap: 4px;
+  grid-template-rows: 1fr auto;
+}
+.dock-button svg { width: 20px; height: 20px; }
+.dock-label { font-size: 10.5px; text-shadow: none; }
+
+/* Panels stay above scene labels (drei Html uses z-index 0-20). */
+.hud { z-index: 22; padding: 12px 16px; border-radius: 14px; line-height: 1.75; }
+.av-controls { z-index: 55; display: grid; grid-template-columns: auto auto; justify-items: stretch; }
+.av-controls > .av-note, .av-controls > .av-button.warn { grid-column: 1 / -1; }
+.av-button { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 14px; font-size: 13px; }
+.av-icon { flex: none; }
+
+/* Loading: Noot Noot runs on the spot (side view, facing left), 2 frames, no bounce; snow kicked up behind */
+.loading-run {
+  position: relative;
+  width: 150px;
+  height: 112px;
+}
+.loading-run .loading-mascot {
+  /* a small hop per step, straight up and down: no rotation */
+  animation: noot-hop 0.25s ease-in-out infinite alternate;
+  position: absolute;
+  left: 18px;
+  bottom: 0;
+  width: 112px;
+  height: 112px;
+}
+.loading-run .run-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: noot-frame 0.5s steps(1, end) infinite;
+}
+.loading-run .f2 { animation-delay: -0.25s; }
+/* each frame is visible for half of the cycle */
+@keyframes noot-frame {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.loading-run .loading-mascot.done .run-frame { animation: none; }
+.loading-run .loading-mascot.done .f1 { opacity: 1; }
+.loading-run::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 104px;
+  width: 20px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  filter: blur(2px);
+  animation: snow-puff 0.25s ease-out infinite;
+}
+@keyframes snow-puff {
+  from { opacity: 0.85; transform: translateX(0) scale(0.6); }
+  to { opacity: 0; transform: translateX(18px) translateY(-4px) scale(1.4); }
+}
+
+@keyframes noot-hop {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+/* Lobby door to a game room: name + how many are inside */
+.map-label.room-door {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: rgba(24, 32, 58, 0.82);
+  border: 1px solid rgba(255, 207, 107, 0.7);
+  color: #fff3d6;
+  font-weight: 700;
+}
+.map-label.room-door .room-count { font-size: 11px; font-weight: 600; color: #ffd98a; }
+.map-label.room-door.full { border-color: #e2574c; }
+.map-label.room-door.full .room-count { color: #ff9c92; }
+
+/* Admin: rooms inside a building */
+.rooms-editor { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.rooms-editor h4 { margin: 4px 0 0; font-size: 13px; }
+.room-card { border: 1px solid rgba(120, 130, 160, 0.35); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.room-actions { display: flex; gap: 6px; justify-content: space-between; }

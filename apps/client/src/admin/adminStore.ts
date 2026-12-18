@@ -1,6 +1,7 @@
 import {
   ASSETS,
   History,
+  NPC_LOOKS,
   objectsInSpace,
   parseMapDocument,
   removeObjects,
@@ -11,6 +12,7 @@ import {
   type AssetInfo,
   type MapDocument,
   type MapObject,
+  type NpcCharacter,
 } from "@ves/shared";
 import { create } from "zustand";
 import { logOut } from "../auth/authStore";
@@ -263,10 +265,11 @@ export function addObjects(objs: MapObject[]) {
   set({ selection: objs.map((o) => o.id) });
 }
 
-export type NewKind = "model" | "building" | "bulletin" | "podium" | "seat" | "screen" | "stage" | "spawn";
+export type NewKind = "model" | "building" | "bulletin" | "podium" | "seat" | "screen" | "stage" | "spawn" | "npc";
 
 /** A new object of `kind` at `pos` (local to the current space), with sensible defaults. */
-export function createObject(kind: NewKind, pos: { x: number; z: number }, asset?: AssetId): MapObject {
+/** `npc`: which character and look a new NPC gets (default: gingerbread). */
+export function createObject(kind: NewKind, pos: { x: number; z: number }, asset?: AssetId, npc?: { character: NpcCharacter; look: string }): MapObject {
   const d = get().draft!;
   const space = get().space;
   const taken = new Set(d.objects.map((o) => o.id));
@@ -304,6 +307,17 @@ export function createObject(kind: NewKind, pos: { x: number; z: number }, asset
       return { ...base, id: uniqueId("stage", taken), type: "stage", props: { width: 10, depth: 5, height: 0.6 } };
     case "spawn":
       return { ...base, id: uniqueId("spawn", taken), type: "spawn", props: { radius: 3 } };
+    case "npc": {
+      const character = npc?.character ?? "gingerbread";
+      const look = NPC_LOOKS[character];
+      const variant = look.variants.find((v) => v.asset === npc?.look);
+      return {
+        ...base,
+        id: uniqueId("npc", taken),
+        type: "npc",
+        props: { character, name: look.defaultName, lines: [...look.defaultLines], ...(variant && look.variants.length > 1 ? { look: variant.asset } : {}) },
+      };
+    }
   }
 }
 

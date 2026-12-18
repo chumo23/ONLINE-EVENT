@@ -15,7 +15,7 @@ import {
   type NamedOption,
   type UsernameError,
 } from "@ves/shared";
-import { Suspense, useMemo, useRef, useState, type FormEvent } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Group } from "three";
 import { Character } from "../character/Character";
 import { ThumbnailBaker, thumbKey, useThumb, type Framing, type ThumbJob } from "./CharacterThumbs";
@@ -47,7 +47,7 @@ function EventBanner() {
   return (
     <div className="event-banner">
       <strong>{event.name}</strong>
-      {time && <span>🗓️ {time}</span>}
+      {time && <span>{time}</span>}
       {event.description && <p>{event.description}</p>}
     </div>
   );
@@ -59,16 +59,125 @@ function LookAt({ y }: { y: number }) {
   return null;
 }
 
-function Turntable({ appearance, animation }: { appearance: Appearance; animation: AnimationState }) {
+/**
+ * Turntable rotation, shared by the 3D preview and the pointer / wheel handlers on its
+ * container (mutated in place: never React state, it changes every frame).
+ */
+interface Spin {
+  angle: number;
+  /** rad/s */
+  velocity: number;
+  /** performance.now() of the last drag / swipe; auto-spin resumes a while after it. */
+  lastInput: number;
+  /** When set, ease to this angle (e.g. "Front") instead of spinning. */
+  snapTo: number | null;
+}
+
+/** Slow automatic spin (rad/s) while nobody touches the preview. */
+const AUTO_SPIN = 0.5;
+/** How long after the last drag / swipe the automatic spin comes back (ms). */
+const AUTO_SPIN_RESUME_MS = 4000;
+/** Radians per pixel of drag, and per pixel of trackpad / wheel scroll. */
+const DRAG_SPEED = 0.012;
+const WHEEL_SPEED = 0.006;
+
+/** Shortest signed difference between two angles. */
+function angleDiff(from: number, to: number) {
+  return Math.atan2(Math.sin(to - from), Math.cos(to - from));
+}
+
+function Turntable({ appearance, animation, spin }: { appearance: Appearance; animation: AnimationState; spin: Spin }) {
   const g = useRef<Group>(null);
-  useFrame((_, dt) => {
-    if (g.current) g.current.rotation.y += dt * 0.5;
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.1);
+    if (spin.snapTo !== null) {
+      const d = angleDiff(spin.angle, spin.snapTo);
+      spin.angle += d * (1 - Math.exp(-10 * dt));
+      spin.velocity = 0;
+      if (Math.abs(d) < 0.002) spin.snapTo = null;
+    } else if (performance.now() - spin.lastInput > AUTO_SPIN_RESUME_MS) {
+      // Ease back into the slow automatic spin.
+      spin.velocity += (AUTO_SPIN - spin.velocity) * (1 - Math.exp(-1.5 * dt));
+      spin.angle += spin.velocity * dt;
+    } else {
+      // Let a flick coast to a stop.
+      spin.velocity *= Math.exp(-4 * dt);
+      spin.angle += spin.velocity * dt;
+    }
+    if (g.current) g.current.rotation.y = spin.angle;
   });
   return (
     <group ref={g}>
       <Character appearance={appearance} animation={animation} />
     </group>
   );
+}
+
+/**
+ * Drag (mouse / touch / trackpad click-drag) or two-finger swipe / wheel over the preview to
+ * turn the character yourself; it stops auto-spinning while you do.
+ */
+function useSpinControls(spin: Spin, onInput: () => void) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let drag: { id: number; x: number; t: number } | null = null;
+    const touch = () => {
+      spin.lastInput = performance.now();
+      spin.snapTo = null;
+      onInput();
+    };
+    const down = (e: PointerEvent) => {
+      // Buttons on top of the preview (animation chips, Front) keep their own clicks.
+      if ((e.target as HTMLElement).closest("button")) return;
+      drag = { id: e.pointerId, x: e.clientX, t: performance.now() };
+      el.setPointerCapture(e.pointerId);
+      el.classList.add("dragging");
+      spin.velocity = 0;
+      touch();
+    };
+    const move = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const now = performance.now();
+      const d = (e.clientX - drag.x) * DRAG_SPEED;
+      spin.angle += d;
+      const dt = Math.max(1, now - drag.t) / 1000;
+      spin.velocity = spin.velocity * 0.5 + (d / dt) * 0.5;
+      drag = { id: drag.id, x: e.clientX, t: now };
+      touch();
+    };
+    const up = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      // A pause before letting go means no flick.
+      if (performance.now() - drag.t > 80) spin.velocity = 0;
+      drag = null;
+      el.classList.remove("dragging");
+    };
+    const wheel = (e: WheelEvent) => {
+      // Two-finger horizontal swipe on a trackpad arrives as deltaX; a plain wheel as deltaY.
+      const d = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (d === 0) return;
+      e.preventDefault(); // no page scroll / swipe-to-go-back
+      const px = e.deltaMode === 1 ? d * 16 : d; // lines → pixels
+      spin.angle -= px * WHEEL_SPEED;
+      spin.velocity = 0;
+      touch();
+    };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      el.removeEventListener("wheel", wheel);
+    };
+  }, [spin, onInput]);
+  return ref;
 }
 
 /** One picture option: the character wearing this option (falls back to the name while it renders). */
@@ -185,6 +294,13 @@ export function CharacterCreator() {
   const [appearance, setAppearance] = useState<Appearance>(saved.appearance);
   const [animation, setAnimation] = useState<AnimationState>("idle");
   const [touched, setTouched] = useState(false);
+  // Preview rotation: starts facing you, spins slowly until you turn it yourself.
+  const spin = useMemo<Spin>(() => ({ angle: 0, velocity: AUTO_SPIN, lastInput: -Infinity, snapTo: null }), []);
+  const [turned, setTurned] = useState(false);
+  const spinRef = useSpinControls(
+    spin,
+    useCallback(() => setTurned(true), []),
+  );
 
   const error = validateUsername(username);
   const set = (patch: Partial<Appearance>) => setAppearance((a) => ({ ...a, ...patch }));
@@ -221,21 +337,31 @@ export function CharacterCreator() {
 
   return (
     <div className="creator">
-      <div className="creator-preview">
-        <Canvas shadows camera={{ position: [0, 1.3, 5], fov: 30 }}>
+      <div className="creator-preview" ref={spinRef}>
+        <Canvas shadows gl={{ alpha: true }} camera={{ position: [0, 1.3, 5], fov: 30 }}>
           <LookAt y={0.65} />
-          <color attach="background" args={["#d9e8f3"]} />
           <hemisphereLight args={["#eaf4ff", "#9fb3c8", 1.3]} />
           <directionalLight position={[3, 5, 4]} intensity={1.6} castShadow />
           <Suspense fallback={null}>
-            <Turntable appearance={shown} animation={animation} />
+            <Turntable appearance={shown} animation={animation} spin={spin} />
           </Suspense>
           <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-            <circleGeometry args={[1.4, 24]} />
-            <meshToonMaterial color="#f4f8fc" />
+            <circleGeometry args={[1.4, 48]} />
+            <meshToonMaterial color="#fff6ea" transparent opacity={0.6} />
           </mesh>
           <ContactShadows position={[0, 0.01, 0]} opacity={0.35} scale={4} blur={2.4} far={2} />
         </Canvas>
+        <div className={`spin-hint${turned ? " hidden" : ""}`} aria-hidden>
+          ↔ Drag or swipe to turn
+        </div>
+        <div className="view-chips">
+          <button type="button" className="chip" onClick={() => (spin.snapTo = 0)} title="Turn the character to face you">
+            Front
+          </button>
+          <button type="button" className="chip" onClick={() => (spin.snapTo = Math.PI)} title="Turn the character around">
+            Back
+          </button>
+        </div>
         <div className="anim-chips">
           {PREVIEW_ANIMS.map((a) => (
             <button type="button" key={a.id} className={a.id === animation ? "chip active" : "chip"} onClick={() => setAnimation(a.id)}>
@@ -249,10 +375,10 @@ export function CharacterCreator() {
         <EventBanner />
         {isTouchDevice && (
           <div className="mobile-hint" role="note">
-            📱 Moving around needs a <strong>keyboard</strong> (WASD) for now, so phones and tablets can only watch. For the best experience, join from a computer with Chrome, Edge, Safari or Firefox.
+            Moving around needs a <strong>keyboard</strong> (WASD) for now, so phones and tablets can only watch. For the best experience, join from a computer with Chrome, Edge, Safari or Firefox.
           </div>
         )}
-        <h1>❄️ Create your character</h1>
+        <h1>Create your character</h1>
 
         <label className="field">
           <span className="legend">Name</span>
@@ -278,7 +404,7 @@ export function CharacterCreator() {
 
         <div className="actions">
           <button type="button" className="secondary" onClick={randomize}>
-            🎲 Random
+            Random
           </button>
           <button type="submit" className="primary">
             Enter Snow Town

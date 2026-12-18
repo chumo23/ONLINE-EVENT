@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<rect width="900" height="1200" fill="#3b2330"/>
+<rect x="40" y="40" width="820" height="1120" rx="28" fill="none" stroke="#ff9c6b" stroke-width="10" stroke-dasharray="30 20"/>
+<text x="450" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="110" text-anchor="middle">🐺</text>
+<text x="450" y="290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#fff" text-anchor="middle">Werewolf</text>
+<text x="450" y="350" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="600" fill="#ff9c6b" text-anchor="middle">6–12 players · about 15 min</text>
+<text x="110" y="430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• The host stands at the podium and</text>
+<text x="110" y="504" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   secretly sends each player a role.</text>
+<text x="110" y="578" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Night: werewolves pick a victim,</text>
+<text x="110" y="652" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   everyone else turns their mic off.</text>
+<text x="110" y="726" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Day: everyone talks and votes out</text>
+<text x="110" y="800" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   one suspect.</text>
+<text x="110" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Villagers win when all werewolves</text>
+<text x="110" y="948" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   are out; werewolves win when they</text>
+<text x="110" y="1022" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">   equal the villagers.</text>
+<text x="110" y="1096" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea">• Sit in the ring: press E on a seat.</text>
+<text x="450" y="1110" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#ff9c6b" text-anchor="middle">Press E or Esc to close</text>
+</svg>

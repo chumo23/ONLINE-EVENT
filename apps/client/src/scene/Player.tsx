@@ -5,7 +5,8 @@ import {
   buildingAt,
   defaultConfig,
   findDoorTransition,
-  getAnimationState,
+  isRoomFull,
+  pickAnimation,
   parseUsingComponent,
   pickSpawn,
   type AnimationState,
@@ -16,11 +17,12 @@ import { Character, CHARACTER_HEIGHT } from "../character/Character";
 import { SELF } from "../av/overhead";
 import { Nameplate } from "../character/Nameplate";
 import type { Control } from "../game/controls";
-import { requestRelease } from "../game/components";
+import { requestRelease, showNotice } from "../game/components";
 import { interact, useInteractStore } from "../game/interact";
 import { useMapStore } from "../map/mapStore";
 import { localPlayer } from "../game/playerRef";
 import { useGameStore } from "../game/store";
+import { useRemoteStore } from "../net/remoteStore";
 
 const { walkSpeed, runSpeed, turnSmoothing } = defaultConfig.movement;
 const BODY_HALF = { x: 0.3, y: 0.6, z: 0.3 };
@@ -28,6 +30,10 @@ const BODY_HALF = { x: 0.3, y: 0.6, z: 0.3 };
 const move = new Vector3();
 /** After going through a door, ignore doors for this long (s) so you don't bounce back. */
 const DOOR_COOLDOWN = 0.6;
+/** After "room is full", wait this long (s) before trying that door again. */
+const ROOM_FULL_COOLDOWN = 2.5;
+/** Other players in space `id` right now. */
+const countIn = (id: string) => Object.values(useRemoteStore.getState().players).filter((r) => r.buildingId === id).length;
 /** Below this height the player fell out of the world: respawn. */
 const FALL_LIMIT = -10;
 
@@ -120,7 +126,8 @@ export function Player() {
       localPlayer.buildingId = buildingAt(useMapStore.getState().layouts, q.x, q.z);
       localPlayer.speed = 0;
       localPlayer.rotY = vis.rotation.y;
-      const anim = getAnimationState(0, localPlayer.sitting, walkSpeed);
+      if (localPlayer.sitting) localPlayer.emote = null;
+      const anim = pickAnimation(0, localPlayer.sitting, walkSpeed, localPlayer.emote, Date.now());
       localPlayer.anim = anim;
       if (anim !== animRef.current) {
         animRef.current = anim;
@@ -154,7 +161,11 @@ export function Player() {
     doorCooldown.current = Math.max(0, doorCooldown.current - dt);
     if (doorCooldown.current === 0 && !localPlayer.pendingTeleport) {
       const door = findDoorTransition(layouts, p.x, p.z);
-      if (door) {
+      if (door && door.to && layouts.get(door.to)?.parentId && isRoomFull(layouts, door.to, countIn(door.to))) {
+        // A full game room: stay in the lobby (the server would send us back anyway).
+        showNotice(`${layouts.get(door.to)!.name} is full`);
+        doorCooldown.current = ROOM_FULL_COOLDOWN;
+      } else if (door) {
         localPlayer.pendingTeleport = { x: door.spawn.x, z: door.spawn.z };
         doorCooldown.current = DOOR_COOLDOWN;
       }
@@ -166,7 +177,9 @@ export function Player() {
     localPlayer.speed = speed;
     localPlayer.rotY = vis.rotation.y;
 
-    const next = getAnimationState(speed, localPlayer.sitting, walkSpeed);
+    // Moving or sitting down ends a HUD action (it doesn't resume afterwards).
+    if (speed > 0 || localPlayer.sitting) localPlayer.emote = null;
+    const next = pickAnimation(speed, localPlayer.sitting, walkSpeed, localPlayer.emote, Date.now());
     localPlayer.anim = next;
     if (next !== animRef.current) {
       animRef.current = next;

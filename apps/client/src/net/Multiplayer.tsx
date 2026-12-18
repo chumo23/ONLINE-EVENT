@@ -11,18 +11,24 @@ import {
   type LiveKitGrantMessage,
   type MoveMessage,
   type NetPlayer,
+  type EmojiShownMessage,
+  type TeleportDeniedMessage,
+  type RoomFullMessage,
+  type TeleportedMessage,
   type UseDeniedMessage,
 } from "@ves/shared";
 import { useEffect } from "react";
 import { getAuthToken, logOut } from "../auth/authStore";
 import { connectVoice, disconnectVoice } from "../av/voice";
-import { applySelfUsing, onUseDenied, resetSelfUsing } from "../game/components";
+import { applySelfUsing, onUseDenied, resetSelfUsing, showNotice } from "../game/components";
 import { localPlayer } from "../game/playerRef";
+import { onEmojiShown } from "../game/social";
+import { onTeleportDenied, onTeleported } from "../game/teleport";
 import { setRoom } from "./roomRef";
 import { reloadMap } from "../map/mapStore";
 import { loadSettings } from "../settings/settingsStore";
 import { useGameStore } from "../game/store";
-import { remoteBuffers, useRemoteStore } from "./remoteStore";
+import { reconnect, remoteBuffers, useRemoteStore } from "./remoteStore";
 
 const { clientSendHz, teleportDistance } = defaultConfig.network;
 
@@ -51,6 +57,21 @@ function changed(a: MoveMessage | null, b: MoveMessage) {
     Math.abs(a.z - b.z) > 0.01 ||
     Math.abs(a.rotY - b.rotY) > 0.01
   );
+}
+
+/**
+ * Automatic reconnect after an unexpected drop (server restart, network blip):
+ * retried with back-off. Not after being replaced by another tab (4001) or a login problem.
+ */
+const AUTO_RETRY_MAX = 12;
+let autoRetries = 0;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+function scheduleRetry() {
+  clearTimeout(retryTimer);
+  if (autoRetries >= AUTO_RETRY_MAX) return;
+  const wait = Math.min(1500 * 2 ** autoRetries, 15000);
+  autoRetries++;
+  retryTimer = setTimeout(reconnect, wait);
 }
 
 /**
@@ -89,6 +110,7 @@ export function Multiplayer() {
         setRoom(joined);
         const selfId = joined.sessionId;
         set({ status: "connected", selfId });
+        autoRetries = 0;
 
         const cb = Callbacks.get(joined);
 
@@ -143,6 +165,10 @@ export function Multiplayer() {
         });
 
         joined.onMessage(MessageType.useDenied, (msg: UseDeniedMessage) => onUseDenied(msg));
+        joined.onMessage(MessageType.teleported, (msg: TeleportedMessage) => onTeleported(msg));
+        joined.onMessage(MessageType.teleportDenied, (msg: TeleportDeniedMessage) => onTeleportDenied(msg));
+        joined.onMessage(MessageType.roomFull, (msg: RoomFullMessage) => showNotice(`${String(msg?.name ?? "That room")} is full`));
+        joined.onMessage(MessageType.emojiShown, (msg: EmojiShownMessage) => onEmojiShown(msg));
         // Admin published something: apply it live (no page reload).
         joined.onMessage(MessageType.mapUpdated, () => void reloadMap());
         joined.onMessage(MessageType.settingsUpdated, () => void loadSettings());
@@ -152,7 +178,10 @@ export function Multiplayer() {
           resetSelfUsing();
           disconnectVoice();
           // 4001: the same account joined from another tab or device.
-          if (!cancelled) set({ status: "disconnected", error: code === 4001 ? "You joined from another tab or device" : null });
+          if (!cancelled) {
+            set({ status: "disconnected", error: code === 4001 ? "You joined from another tab or device" : null });
+            if (code !== 4001) scheduleRetry();
+          }
           clearInterval(sendTimer);
           reset();
         });
@@ -173,10 +202,12 @@ export function Multiplayer() {
         const message = err instanceof Error ? err.message : String(err);
         if (/log in/i.test(message)) logOut("Please log in again");
         set({ status: "error", error: message });
+        if (!/log in|another tab/i.test(message)) scheduleRetry();
       });
 
     return () => {
       cancelled = true;
+      clearTimeout(retryTimer);
       clearInterval(sendTimer);
       setRoom(null);
       resetSelfUsing();

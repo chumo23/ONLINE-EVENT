@@ -1,17 +1,31 @@
 import {
   ASSETS,
   type AssetId,
+  ASSET_CATEGORIES,
+  ASSET_CATEGORY_LABEL,
+  assetCategory,
+  assetTags,
   type AssetInfo,
   type ColliderKind,
+  type BuildingObject,
   type InteriorTheme,
+  type RoomProps,
+  MAX_ROOMS,
+  uniqueId,
   type MapObject,
+  type NpcCharacter,
   type UploadResult,
+  NPC_CHARACTERS,
+  NPC_LOOKS,
+  NPC_MAX_LINES,
+  NPC_MAX_LINE_LENGTH,
 } from "@ves/shared";
 import { useMemo, useState } from "react";
 import { ApiError, api } from "./api";
 import { clearPreview, commit, deleteSelection, duplicateSelection, previewObjects, rotateSelection, updateObject, useAdminStore } from "./adminStore";
 import { Dropdown } from "./Dropdown";
-import { NumberField, Section, TextField } from "./fields";
+import { askConfirm } from "./ConfirmDialog";
+import { LinesField, NumberField, Section, TextField } from "./fields";
 
 const TYPE_LABEL: Record<MapObject["type"], string> = {
   model: "Decoration",
@@ -22,20 +36,20 @@ const TYPE_LABEL: Record<MapObject["type"], string> = {
   seat: "Seat",
   screen: "Screen",
   stage: "Stage",
+  npc: "Character (NPC)",
 };
 
-const KIT_LABEL: Record<string, string> = { plants: "Grass & plants", ground: "Ground & paths", holiday: "Christmas", roads: "Roads & lights", commercial: "Commercial", suburban: "Houses & fences" };
-const kitOf = (id: AssetId): string => (ASSETS[id] as AssetInfo).group ?? ASSETS[id].file.split("/")[1] ?? "other";
 const ASSET_IDS = Object.keys(ASSETS) as AssetId[];
-const BUILDING_ASSETS = ASSET_IDS.filter((a) => /^(building-|house-)/.test(a));
+const BUILDING_ASSETS = ASSET_IDS.filter((a) => assetCategory(a) === "buildings");
 const THEMES: { id: InteriorTheme; label: string }[] = [
   { id: "cafe", label: "Café" },
   { id: "shop", label: "Shop" },
   { id: "gallery", label: "Gallery" },
+  { id: "arcade", label: "Arcade (game room)" },
   { id: "hall", label: "Hall (tall walls)" },
 ];
 
-/** Model picker grouped by kit; `onPreview` gets the hovered model (null when the mouse leaves). */
+/** Model picker grouped by category (search also matches tags); `onPreview` gets the hovered model (null when the mouse leaves). */
 export function AssetSelect({
   value,
   onChange,
@@ -49,8 +63,11 @@ export function AssetSelect({
 }) {
   const options = useMemo(() => {
     const ids = only ?? ASSET_IDS;
-    const kits = [...new Set(ids.map(kitOf))];
-    return kits.flatMap((k) => ids.filter((a) => kitOf(a) === k).map((a) => ({ value: a, label: a, group: KIT_LABEL[k] ?? k })));
+    return ASSET_CATEGORIES.flatMap((c) =>
+      ids
+        .filter((a) => assetCategory(a) === c)
+        .map((a) => ({ value: a, label: a, group: ASSET_CATEGORY_LABEL[c], keywords: assetTags(a).join(" ") })),
+    );
   }, [only]);
   return <Dropdown value={value} options={options} onChange={onChange} onPreview={onPreview} />;
 }
@@ -181,6 +198,7 @@ function TypeProps({ o }: { o: MapObject }) {
               <button className="btn" onClick={() => useAdminStore.setState({ space: o.id, selection: [] })}>
                 Edit the interior →
               </button>
+              <RoomsEditor building={o} />
             </>
           )}
         </>
@@ -213,6 +231,34 @@ function TypeProps({ o }: { o: MapObject }) {
           <NumberField label="Width" value={o.props.width} min={2} max={40} suffix="m" onCommit={(width) => set({ width })} />
           <NumberField label="Depth" value={o.props.depth} min={1} max={30} suffix="m" onCommit={(depth) => set({ depth })} />
           <NumberField label="Height" value={o.props.height} min={0.1} max={2} step={0.1} suffix="m" onCommit={(height) => set({ height })} />
+        </>
+      );
+    case "npc":
+      return (
+        <>
+          <label className="field-row">
+            <span>Character</span>
+            <Dropdown<NpcCharacter>
+              value={o.props.character}
+              options={NPC_CHARACTERS.map((c) => ({ value: c, label: `${NPC_LOOKS[c].icon} ${NPC_LOOKS[c].label}` }))}
+              onChange={(character) => set({ character, look: undefined })}
+              onPreview={hoverObject<NpcCharacter>(o.id, (x, character) => ({ ...x, props: { ...x.props, character, look: undefined } }) as MapObject)}
+            />
+          </label>
+          {NPC_LOOKS[o.props.character].variants.length > 1 && (
+            <label className="field-row">
+              <span>Look</span>
+              <Dropdown<string>
+                value={o.props.look ?? ""}
+                options={[{ value: "", label: "Random (from its id)" }, ...NPC_LOOKS[o.props.character].variants.map((v) => ({ value: v.asset, label: v.label }))]}
+                onChange={(look) => set({ look: look || undefined })}
+                onPreview={hoverObject<string>(o.id, (x, look) => ({ ...x, props: { ...x.props, look: look || undefined } }) as MapObject)}
+              />
+            </label>
+          )}
+          <TextField label="Name" value={o.props.name} maxLength={30} onCommit={(name) => name.trim() && set({ name: name.trim() })} />
+          <LinesField label="Lines" value={o.props.lines} maxLines={NPC_MAX_LINES} maxLength={NPC_MAX_LINE_LENGTH} onCommit={(lines) => set({ lines })} />
+          <small className="hint">One line per row. Players press E next to the character to see the next line. Only they see it.</small>
         </>
       );
     case "spawn":
@@ -356,5 +402,73 @@ export function PropertiesPanel() {
         <TypeProps o={o} />
       </Section>
     </>
+  );
+}
+
+/**
+ * Rooms inside an enterable building ("room in a room"): each is its own space with its own
+ * voice, entered from a door in the building's lobby, with an optional player limit.
+ */
+function RoomsEditor({ building }: { building: BuildingObject }) {
+  const rooms = building.props.interior?.rooms ?? [];
+  const setRooms = (next: RoomProps[], removed?: string) => {
+    const draft = useAdminStore.getState().draft!;
+    commit({
+      ...draft,
+      objects: draft.objects
+        // Removing a room removes what was placed inside it.
+        .filter((x) => !removed || x.parent !== removed)
+        .map((x) =>
+          x.id === building.id && x.type === "building"
+            ? ({ ...x, props: { ...x.props, interior: { ...x.props.interior!, rooms: next.length ? next : undefined } } } as MapObject)
+            : x,
+        ),
+    });
+  };
+  const edit = (i: number, patch: Partial<RoomProps>) => setRooms(rooms.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+  const addRoom = () => {
+    const draft = useAdminStore.getState().draft!;
+    const taken = new Set<string>(draft.objects.map((x) => x.id));
+    for (const x of draft.objects) if (x.type === "building") for (const r of x.props.interior?.rooms ?? []) taken.add(r.id);
+    const id = uniqueId(`${building.id}-room`, taken);
+    setRooms([...rooms, { id, name: `Room ${rooms.length + 1}`, width: 14, depth: 12, theme: "cafe", capacity: 12 }]);
+  };
+  return (
+    <div className="rooms-editor">
+      <h4>Rooms inside ({rooms.length})</h4>
+      <p className="hint">Each room has its own voice chat. Doors to the rooms are on the lobby's back wall.</p>
+      {rooms.map((r, i) => (
+        <div key={r.id} className="room-card">
+          <TextField label="Room name" value={r.name} maxLength={40} onCommit={(name) => edit(i, { name })} />
+          <NumberField label="Max people" value={r.capacity ?? 0} min={0} max={200} step={1} onCommit={(c) => edit(i, { capacity: c > 0 ? Math.round(c) : undefined })} />
+          <NumberField label="Room W" value={r.width} min={6} max={40} step={1} suffix="m" onCommit={(width) => edit(i, { width })} />
+          <NumberField label="Room D" value={r.depth} min={6} max={40} step={1} suffix="m" onCommit={(depth) => edit(i, { depth })} />
+          <label className="field-row">
+            <span>Style</span>
+            <Dropdown<InteriorTheme> value={r.theme} options={THEMES.map((t) => ({ value: t.id, label: t.label }))} onChange={(theme) => edit(i, { theme })} />
+          </label>
+          <div className="room-actions">
+            <button className="btn" onClick={() => useAdminStore.setState({ space: r.id, selection: [] })}>
+              Edit room →
+            </button>
+            <button
+              className="btn danger"
+              onClick={async () => {
+                const ok = await askConfirm({ title: `Delete "${r.name}"?`, message: "The room and everything placed inside it will be removed. Ctrl+Z undoes it.", confirmLabel: "Delete" });
+                if (ok) setRooms(rooms.filter((_, j) => j !== i), r.id);
+              }}
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      ))}
+      {rooms.length < MAX_ROOMS && (
+        <button className="btn" onClick={addRoom}>
+          + Add room
+        </button>
+      )}
+      <p className="hint">"Max people" 0 = no limit.</p>
+    </div>
   );
 }

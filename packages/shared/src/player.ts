@@ -141,7 +141,46 @@ export function colorHex(list: readonly ColorOption[], id: string): string {
 
 // ---------- Animation ----------
 
-export type AnimationState = "idle" | "walk" | "run" | "sit";
+/** Movement states plus the one-off actions from the HUD (see EMOTES). */
+export type AnimationState = "idle" | "walk" | "run" | "sit" | "wave" | "dance" | "jump";
+
+export type EmoteAnimation = "wave" | "dance" | "jump";
+
+export interface EmoteInfo {
+  anim: EmoteAnimation;
+  label: string;
+  icon: string;
+  /** How long the action plays before going back to idle (ms). */
+  durationMs: number;
+}
+
+/**
+ * HUD actions. They travel as the player's normal `anim` value (already sent whenever it
+ * changes), so showing them to everyone costs no extra network messages.
+ */
+export const EMOTES: readonly EmoteInfo[] = [
+  { anim: "wave", label: "Hi", icon: "👋", durationMs: 2400 },
+  { anim: "dance", label: "Dance", icon: "💃", durationMs: 4000 },
+  { anim: "jump", label: "Jump", icon: "⬆️", durationMs: 1100 },
+];
+
+export const isEmoteAnimation = (a: string): a is EmoteAnimation => EMOTES.some((e) => e.anim === a);
+
+/**
+ * Animation to show: sitting and moving win; otherwise a running action (until `emoteUntil`),
+ * otherwise the usual idle / walk / run.
+ */
+export function pickAnimation(
+  speed: number,
+  sitting: boolean,
+  walkSpeed: number,
+  emote: { anim: EmoteAnimation; until: number } | null,
+  now: number,
+): AnimationState {
+  const base = getAnimationState(speed, sitting, walkSpeed);
+  if (base !== "idle" || !emote || now >= emote.until) return base;
+  return emote.anim;
+}
 
 /** Picks the animation from what the character is doing. Sitting wins over movement. */
 export function getAnimationState(speed: number, sitting: boolean, walkSpeed: number): AnimationState {

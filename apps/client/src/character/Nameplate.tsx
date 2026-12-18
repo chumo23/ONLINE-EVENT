@@ -22,6 +22,7 @@ export function Nameplate({ name, height, avKey, mirror = false }: { name: strin
     <Html position={[0, height, 0]} zIndexRange={[20, 0]} pointerEvents="none">
       {/* Anchored at its bottom centre, so the video grows upwards from the nameplate. */}
       <div className="overhead">
+        {avKey && <div className="emoji-bubble" ref={(el) => void (els.emoji = el)} />}
         {avKey && (
           <div className="video-box" ref={(el) => void (els.videoBox = el)} style={{ display: "none" }}>
             <video ref={(el) => void (els.video = el)} className={mirror ? "mirror" : undefined} muted playsInline autoPlay />

@@ -28,7 +28,51 @@ export const MessageType = {
   mapUpdated: "mapUpdated",
   /** Server → client: event info / distance parameters changed; refetch /api/settings. */
   settingsUpdated: "settingsUpdated",
+  /** Client → server: quick travel to the plaza or a building ({ target }). */
+  teleport: "teleport",
+  /** Server → client: you were moved ({ x, y, z }); apply it locally. */
+  teleported: "teleported",
+  /** Server → client: a teleport was refused ({ reason }). */
+  teleportDenied: "teleportDenied",
+  /** Client → server: show an emoji above my head ({ emoji }, one of EMOJIS). */
+  emoji: "emoji",
+  /** Server → every client: someone showed an emoji ({ id: sessionId, emoji }). */
+  emojiShown: "emojiShown",
+  /** Server → client: that room is full ({ name }); you are also sent back out with `teleported`. */
+  roomFull: "roomFull",
 } as const;
+
+/** The fixed emoji choices (HUD emoji button); anything else is ignored by the server. */
+export const EMOJIS = ["👋", "😄", "😂", "😮", "❤️", "👏", "🎉", "🎄", "❄️", "👍"] as const;
+export type Emoji = (typeof EMOJIS)[number];
+export const isEmoji = (v: unknown): v is Emoji => typeof v === "string" && (EMOJIS as readonly string[]).includes(v);
+
+export interface EmojiMessage {
+  emoji: Emoji;
+}
+
+export interface EmojiShownMessage {
+  /** Colyseus sessionId of the player showing it. */
+  id: string;
+  emoji: Emoji;
+}
+
+export interface TeleportMessage {
+  /** "plaza" or a building id (see getTeleportTargets). */
+  target: string;
+}
+
+export interface TeleportedMessage {
+  x: number;
+  y: number;
+  z: number;
+}
+
+export interface TeleportDeniedMessage {
+  reason: "unknown" | "cooldown";
+  /** For "cooldown": ms until the next teleport is allowed. */
+  retryInMs?: number;
+}
 
 export interface UseDeniedMessage {
   id: string;
@@ -73,7 +117,7 @@ export interface NetPlayer extends MoveMessage {
   usingComponent: string;
 }
 
-const ANIMS: readonly AnimationState[] = ["idle", "walk", "run", "sit"];
+const ANIMS: readonly AnimationState[] = ["idle", "walk", "run", "sit", "wave", "dance", "jump"];
 const MIN_Y = -5;
 const MAX_Y = 50;
 
@@ -93,4 +137,9 @@ export function sanitizeMove(input: unknown, bounds: Rect): MoveMessage | null {
     rotY: Math.atan2(Math.sin(m.rotY), Math.cos(m.rotY)), // normalise to (-π, π]
     anim: m.anim as AnimationState,
   };
+}
+
+/** Server → client: the room you walked into is full (you were sent back to its door). */
+export interface RoomFullMessage {
+  name: string;
 }

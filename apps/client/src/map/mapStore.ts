@@ -1,5 +1,6 @@
 import {
   relocateAfterMapChange,
+  mapModelAssets,
   getComponents,
   getInteriorLayouts,
   getWorldBounds,
@@ -85,7 +86,7 @@ export async function loadMap() {
     if (!map) throw new Error(errors.slice(0, 3).join("; "));
     setMap(map);
     // Start downloading the models now (usually while the player is on the character creator).
-    preloadAssets(map.objects.flatMap((o) => (o.type === "model" || o.type === "building" ? [o.props.asset] : [])));
+    preloadAssets(mapModelAssets(map));
   } catch (err) {
     console.error("[map] could not load", err);
     useMapStore.setState({ status: "error", error: err instanceof Error ? err.message : String(err) });

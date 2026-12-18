@@ -5,7 +5,9 @@ import {
   getComponents,
   getInteriorLayouts,
   getWorldBounds,
+  islandShape,
   parseMapDocument,
+  type IslandShape,
   type ComponentInfo,
   type InteriorLayout,
   type MapDocument,
@@ -24,6 +26,8 @@ export interface LoadedMap {
   publishedAt: Date | null;
   layouts: Map<string, InteriorLayout>;
   bounds: Rect;
+  /** Outdoor walkable area (moves into the sea are pulled back to the shore). */
+  island: IslandShape;
   /** Podiums and seats with their world poses. */
   components: Map<string, ComponentInfo>;
 }
@@ -35,7 +39,15 @@ const SEED_FILE = process.env.MAP_FILE || fileURLToPath(new URL("../data/map.jso
 
 function prepare(doc: MapDocument, version: number, publishedAt: Date | null): LoadedMap {
   const layouts = getInteriorLayouts(doc);
-  return { doc, version, publishedAt, layouts, bounds: getWorldBounds(doc, layouts), components: getComponents(doc, layouts) };
+  return {
+    doc,
+    version,
+    publishedAt,
+    layouts,
+    bounds: getWorldBounds(doc, layouts),
+    island: islandShape(doc.groundHalfSize),
+    components: getComponents(doc, layouts),
+  };
 }
 
 function parseOrThrow(input: unknown, where: string): MapDocument {

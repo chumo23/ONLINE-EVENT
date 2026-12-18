@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   DOOR_RADIUS,
   INTERIOR_GAP,
+  interiorRowZ,
   INTERIOR_SPACING,
   buildingAt,
   findDoorTransition,
   getInteriorLayouts,
   getWorldBounds,
   isDoorJump,
+  isRoomFull,
+  roomsIn,
   parseMapDocument,
   pickSpawn,
   rotateXZ,
@@ -16,6 +19,8 @@ import {
   type MapObject,
 } from "./map";
 import { sanitizeMove } from "./net";
+import { removeObjects } from "./admin";
+import { islandHalfExtent, islandShape } from "./island";
 
 const v = (x = 0, y = 0, z = 0) => ({ x, y, z });
 const one = v(1, 1, 1);
@@ -126,7 +131,8 @@ describe("interior layout", () => {
     expect([...layouts.keys()]).toEqual(["cafe", "shop"]);
     const a = layouts.get("cafe")!;
     const b = layouts.get("shop")!;
-    expect(a.origin.z).toBe(60 + INTERIOR_GAP);
+    expect(a.origin.z).toBe(interiorRowZ(60));
+    expect(a.origin.z).toBeGreaterThan(60 + INTERIOR_GAP);
     expect(b.origin.x - a.origin.x).toBe(INTERIOR_SPACING);
     expect(a.origin.x + b.origin.x).toBe(0); // centred
   });
@@ -214,8 +220,9 @@ describe("world bounds and spawn", () => {
     const map = baseMap([cafe(), shop]);
     const layouts = getInteriorLayouts(map);
     const b = getWorldBounds(map, layouts);
-    expect(b.minX).toBe(-60);
-    expect(b.minZ).toBe(-60);
+    const e = islandHalfExtent(islandShape(60));
+    expect(b.minX).toBe(-e);
+    expect(b.minZ).toBe(-e);
     for (const l of layouts.values()) {
       expect(b.maxZ).toBeGreaterThanOrEqual(l.rect.maxZ);
       const m = sanitizeMove({ x: l.entrySpawn.x, y: 0, z: l.entrySpawn.z, rotY: 0, anim: "idle" }, b)!;
@@ -223,8 +230,10 @@ describe("world bounds and spawn", () => {
     }
   });
 
-  it("without interiors the bounds are just the ground", () => {
-    expect(getWorldBounds(baseMap())).toEqual({ minX: -60, maxX: 60, minZ: -60, maxZ: 60 });
+  it("without interiors the bounds are just the island (ground + beach)", () => {
+    const e = islandHalfExtent(islandShape(60));
+    expect(e).toBeGreaterThan(60);
+    expect(getWorldBounds(baseMap())).toEqual({ minX: -e, maxX: e, minZ: -e, maxZ: e });
   });
 
   it("pickSpawn stays within the spawn radius", () => {
@@ -234,5 +243,85 @@ describe("world bounds and spawn", () => {
       expect(Math.hypot(p.x - 5, p.z - 7)).toBeLessThanOrEqual(3);
     }
     expect(pickSpawn(baseMap())).toEqual({ x: 0, y: 0, z: 0 });
+  });
+});
+
+describe("rooms inside a building", () => {
+  const base = {
+    version: 1,
+    name: "t",
+    groundHalfSize: 40,
+    objects: [
+      { id: "spawn", type: "spawn", position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, props: { radius: 3 } },
+      {
+        id: "games",
+        type: "building",
+        position: { x: 10, y: 0, z: 0 },
+        rotation: { x: 0, y: 0, z: 0 },
+        scale: { x: 6, y: 6, z: 6 },
+        props: {
+          name: "Games",
+          asset: "cabin-game",
+          door: { x: 0, z: 3.4 },
+          interior: {
+            width: 24,
+            depth: 14,
+            theme: "shop",
+            rooms: [
+              { id: "room-a", name: "A", width: 14, depth: 12, theme: "cafe", capacity: 2 },
+              { id: "room-b", name: "B", width: 14, depth: 12, theme: "gallery" },
+            ],
+          },
+        },
+      },
+      { id: "seat-a", type: "seat", parent: "room-a", position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, props: {} },
+    ],
+  };
+  const parsed = () => parseMapDocument(JSON.parse(JSON.stringify(base)));
+
+  it("accepts rooms and objects placed in them", () => {
+    expect(parsed().errors).toEqual([]);
+  });
+
+  it("rejects a room id that is already used", () => {
+    const doc = JSON.parse(JSON.stringify(base));
+    doc.objects[1].props.interior.rooms[1].id = "seat-a";
+    expect(parseMapDocument(doc).errors.join()).toMatch(/already used/);
+  });
+
+  it("lays rooms out as their own spaces with doors in the lobby", () => {
+    const layouts = getInteriorLayouts(parsed().map!);
+    const lobby = layouts.get("games")!;
+    const a = layouts.get("room-a")!;
+    expect(a.parentId).toBe("games");
+    expect(a.capacity).toBe(2);
+    expect(buildingAt(layouts, a.origin.x, a.origin.z)).toBe("room-a");
+    expect(buildingAt(layouts, a.doorOutside.x, a.doorOutside.z)).toBe("games");
+    expect(roomsIn(layouts, "games").map((l) => l.buildingId)).toEqual(["room-a", "room-b"]);
+    // Rooms never overlap the lobby or each other.
+    const b = layouts.get("room-b")!;
+    expect(Math.abs(a.origin.x - b.origin.x)).toBeGreaterThanOrEqual(40);
+    expect(Math.abs(a.origin.z - lobby.origin.z)).toBeGreaterThanOrEqual(40);
+  });
+
+  it("doors: lobby → room, room → lobby, and room doors only work from the lobby", () => {
+    const layouts = getInteriorLayouts(parsed().map!);
+    const a = layouts.get("room-a")!;
+    expect(findDoorTransition(layouts, a.doorOutside.x, a.doorOutside.z)).toEqual({ to: "room-a", spawn: a.entrySpawn });
+    expect(findDoorTransition(layouts, a.doorInside.x, a.doorInside.z)).toEqual({ to: "games", spawn: a.exitSpawn });
+    expect(buildingAt(layouts, a.exitSpawn.x, a.exitSpawn.z)).toBe("games");
+    expect(isDoorJump(layouts, a.doorOutside, a.entrySpawn)).toBe(true);
+    expect(isDoorJump(layouts, a.doorInside, a.exitSpawn)).toBe(true);
+  });
+
+  it("capacity: full when the others already fill it; no capacity = never full", () => {
+    const layouts = getInteriorLayouts(parsed().map!);
+    expect(isRoomFull(layouts, "room-a", 1)).toBe(false);
+    expect(isRoomFull(layouts, "room-a", 2)).toBe(true);
+    expect(isRoomFull(layouts, "room-b", 500)).toBe(false);
+  });
+
+  it("deleting the building removes its rooms' objects too", () => {
+    expect(removeObjects(parsed().map!, ["games"]).objects.map((o) => o.id)).toEqual(["spawn"]);
   });
 });

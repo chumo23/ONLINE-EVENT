@@ -9,6 +9,8 @@ export interface OverheadEls {
   videoBox?: HTMLDivElement | null;
   video?: HTMLVideoElement | null;
   plate?: HTMLDivElement | null;
+  /** Emoji bubble above the nameplate (written by game/social.ts). */
+  emoji?: HTMLDivElement | null;
   /** Last applied values, to skip redundant DOM writes. */
   lastOpacity?: string;
   lastShown?: boolean;

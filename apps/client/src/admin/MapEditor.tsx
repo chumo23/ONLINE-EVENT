@@ -1,4 +1,4 @@
-import { findFreeSpot, scatterSpots, uniqueId, type AssetId, type BuildingObject, type MapObject } from "@ves/shared";
+import { ASSETS, assetCategory, NPC_CHARACTERS, NPC_LOOKS, findFreeSpot, scatterSpots, uniqueId, type AssetId, type AssetInfo, type BuildingObject, type MapObject, type NpcCharacter } from "@ves/shared";
 import { useEffect, useState } from "react";
 import {
   addObjects,
@@ -30,6 +30,17 @@ const ADD: { kind: NewKind; label: string; where: "outdoor" | "indoor" | "any" }
   { kind: "stage", label: "🎭 Stage", where: "any" },
   { kind: "spawn", label: "🟢 Spawn", where: "outdoor" },
 ];
+
+/** Every NPC look, grouped by character, for the NPC picker ("<character>|<look asset>"). */
+const NPC_OPTIONS = NPC_CHARACTERS.flatMap((c) =>
+  NPC_LOOKS[c].variants.map((v) => ({ value: `${c}|${v.asset}`, label: `${NPC_LOOKS[c].icon} ${v.label}`, group: NPC_LOOKS[c].label })),
+);
+const parseNpcPick = (v: string) => {
+  const [character, look] = v.split("|") as [NpcCharacter, string];
+  return { character, look };
+};
+/** Decorations exclude the NPC figures: those are added from the NPC group so they can talk. */
+const DECOR_ASSETS = (Object.keys(ASSETS) as AssetId[]).filter((a) => assetCategory(a) !== "characters");
 
 /** "Scatter" presets: a mix of models sprinkled around the view centre. */
 const SCATTER: { id: string; label: string; assets: AssetId[]; count: number; radius: number; gap: number }[] = [
@@ -120,6 +131,9 @@ function Toolbar({ onSeats }: { onSeats: () => void }) {
   const canUndo = useAdminStore((s) => s.canUndo);
   const canRedo = useAdminStore((s) => s.canRedo);
   const [asset, setAsset] = useState<AssetId>("tree-snow-a");
+  const [npcPick, setNpcPick] = useState(NPC_OPTIONS[0]!.value);
+  const previewNpc = (v: string | null) =>
+    v ? previewExtra([{ ...createObject("npc", getViewCenter(), undefined, parseNpcPick(v)), id: "__preview-add" }]) : clearPreview();
   const [preset, setPreset] = useState(SCATTER[0]!.id);
   const [seed, setSeed] = useState(newSeed);
   const previewScatter = (id: string | null) => (id ? previewExtra(buildScatter(id, seed)) : clearPreview());
@@ -149,7 +163,13 @@ function Toolbar({ onSeats }: { onSeats: () => void }) {
         <span>Editing</span>
         <Dropdown<string>
           value={space}
-          options={[{ value: "", label: "🌨️ Outdoors (city)" }, ...buildings.map((b) => ({ value: b.id, label: `🏠 ${b.props.name} (inside)` }))]}
+          options={[
+            { value: "", label: "🌨️ Outdoors (city)" },
+            ...buildings.flatMap((b) => [
+              { value: b.id, label: `🏠 ${b.props.name} (inside)` },
+              ...(b.props.interior!.rooms ?? []).map((r) => ({ value: r.id, label: `   ↳ 🚪 ${r.name}` })),
+            ]),
+          ]}
           onChange={(v) => useAdminStore.setState({ space: v, selection: [] })}
         />
       </label>
@@ -166,8 +186,17 @@ function Toolbar({ onSeats }: { onSeats: () => void }) {
               {a.label}
             </button>
           ))}
-          <AssetSelect value={asset} onChange={setAsset} onPreview={previewAdd} />
+          <AssetSelect value={asset} onChange={setAsset} onPreview={previewAdd} only={DECOR_ASSETS} />
           <button className="btn small" onClick={onSeats}>💺 Seat rows…</button>
+        </div>
+      </div>
+      <div className="tool-group">
+        <span>NPC</span>
+        <div className="add-buttons">
+          <Dropdown<string> value={npcPick} options={NPC_OPTIONS} onChange={setNpcPick} onPreview={previewNpc} />
+          <button className="btn small" onClick={() => addObjects([createObject("npc", getViewCenter(), undefined, parseNpcPick(npcPick))])} title="Adds a character people can talk to, at the centre of the view">
+            🐧 Add NPC
+          </button>
         </div>
       </div>
       <div className="tool-group">

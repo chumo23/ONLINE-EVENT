@@ -166,6 +166,10 @@ const round3 = (n: number) => Math.round(n * 1000) / 1000;
 /** Removes an object; removing an enterable building also removes everything inside it. */
 export function removeObjects(map: MapDocument, ids: Iterable<string>): MapDocument {
   const gone = new Set(ids);
+  // A building takes its rooms (and what is in them) along.
+  for (const o of map.objects) {
+    if (o.type === "building" && gone.has(o.id)) for (const r of o.props.interior?.rooms ?? []) gone.add(r.id);
+  }
   return { ...map, objects: map.objects.filter((o) => !gone.has(o.id) && !(o.parent && gone.has(o.parent))) };
 }
 
