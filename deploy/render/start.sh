@@ -7,7 +7,7 @@ export CLIENT_ORIGIN="${CLIENT_ORIGIN:-${RENDER_EXTERNAL_URL:-http://localhost:$
 cd /app/apps/server
 # Call the binaries directly (no pnpm wrapper process): free hosts have ~512 MB RAM.
 ./node_modules/.bin/prisma migrate deploy
-./node_modules/.bin/tsx src/index.ts &
+env -u PORT ./node_modules/.bin/tsx src/index.ts &
 server=$!
 caddy run --config /etc/caddy/Caddyfile --adapter caddyfile &
 proxy=$!
