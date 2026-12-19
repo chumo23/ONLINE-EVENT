@@ -20,6 +20,8 @@ export interface AudioParticipant {
   buildingId: string;
   /** Component the player is currently using, or null. */
   component: ComponentKind | null;
+  /** Seated at a game table: that table's id (its team talks together). */
+  table?: string | null;
 }
 
 export interface AudioWorld {
@@ -59,10 +61,11 @@ export function proximityGain(dist: number, p: ProximityConfig): number {
  *
  * Priority (SPEC.md):
  *   1. Speaker on the podium → everyone in the same building hears/sees them at 100%.
- *   2. Listener sitting in a seat → hears only the podium, everyone else 0.
- *   3. Speaker sitting in a seat → nobody hears them.
- *   4. Not in the same building (one inside, one outside, or different buildings) → 0.
- *   5. Otherwise → distance falloff (full within fullVolumeDistance, linear to 0 at
+ *   2. Both seated at the same game table → they hear and see each other at 100% (a team).
+ *   3. Listener sitting in a seat → hears only the podium, everyone else 0.
+ *   4. Speaker sitting in a seat → nobody hears them.
+ *   5. Not in the same building (one inside, one outside, or different buildings) → 0.
+ *   6. Otherwise → distance falloff (full within fullVolumeDistance, linear to 0 at
  *      silentDistance, unsubscribed beyond unsubscribeDistance).
  */
 export function getAudibility(listener: AudioParticipant, speaker: AudioParticipant, world: AudioWorld): Audibility {
@@ -70,14 +73,16 @@ export function getAudibility(listener: AudioParticipant, speaker: AudioParticip
 
   // 1. Podium broadcasts to the whole building, no falloff.
   if (speaker.component === "podium" && sameBuilding) return { ...FULL };
-  // 2. A seated listener is in a private bubble: only the podium gets through (handled above).
+  // 2. A team at a game table talks together (and nobody else hears them, see 3–4).
+  if (listener.component === "seat" && speaker.component === "seat" && listener.table && listener.table === speaker.table && sameBuilding) return { ...FULL };
+  // 3. A seated listener is in a private bubble: only the podium gets through (handled above).
   if (listener.component === "seat") return { ...SILENT };
-  // 3. A seated speaker cannot be heard by anyone.
+  // 4. A seated speaker cannot be heard by anyone.
   if (speaker.component === "seat") return { ...SILENT };
-  // 4. Walls: different spaces never hear each other.
+  // 5. Walls: different spaces never hear each other.
   if (!sameBuilding) return { ...SILENT };
 
-  // 5. Distance falloff.
+  // 6. Distance falloff.
   const p = world.proximity;
   const dist = distance(listener.position, speaker.position);
   if (!(dist <= p.unsubscribeDistance)) return { ...SILENT }; // also catches NaN

@@ -6,3 +6,7 @@ uploads/
 .DS_Store
 apps/server/src/generated/
 deploy/.env.production
+
+# Firebase service account keys
+*firebase-key*.json
+*-firebase-adminsdk-*.json

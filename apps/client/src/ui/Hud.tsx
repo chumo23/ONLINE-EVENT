@@ -17,6 +17,7 @@ import { playEmote, sendEmoji } from "../game/social";
 import { Minimap } from "./Minimap";
 import { Ambience, MusicToggle } from "../audio/Ambience";
 import { PLACE_ICON } from "./placeIcons";
+import { ShareScreenButton, SharedScreen } from "./ScreenShare";
 
 const STATUS_TEXT: Record<ConnectionStatus, string> = {
   idle: "Offline",
@@ -85,6 +86,7 @@ function AvControls() {
         <DeviceIcon kind="cam" off={!camOn} />
         {camOn ? "Cam On" : blocked("cam") ? "Cam Blocked" : "Cam Off"}
       </button>
+      <ShareScreenButton ready={ready} />
       {status !== "connected" && (
         // Friendly status for players; the technical reason stays in the tooltip.
         <div className="av-note" title={error ?? undefined}>
@@ -186,7 +188,7 @@ function ComponentStatus() {
         <div className={`component-status ${kind}`}>
           {kind === "podium" ? (
             <>
-              🎤 You're on the podium: everyone in this building can hear and see you (your camera is on the big screen)
+              🎤 You're on the podium: everyone in this building can hear and see you (your camera, or your shared screen, is on the big screen)
               <span>
                 Press <kbd>E</kbd> or move to step down
               </span>
@@ -489,6 +491,7 @@ export function Hud() {
       <QuickDock />
       <InteractPrompt />
       <ComponentStatus />
+      <SharedScreen />
       <MapUpdatedToast />
     </>
   );

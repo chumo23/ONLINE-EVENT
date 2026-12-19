@@ -1,26 +1,39 @@
 import { useFrame } from "@react-three/fiber";
-import { getOccupants, podiumSpeaker, type ScreenObject, type Vec3 } from "@ves/shared";
-import { ConnectionState, Track, type VideoTrack } from "livekit-client";
+import type { ScreenObject, Vec3 } from "@ves/shared";
+import type { VideoTrack } from "livekit-client";
 import { useEffect, useRef } from "react";
-import { CanvasTexture, SRGBColorSpace, VideoTexture, type MeshBasicMaterial, type Texture } from "three";
-import { getVoiceRoom } from "../av/voice";
+import { CanvasTexture, SRGBColorSpace, VideoTexture, type Mesh, type MeshBasicMaterial, type Texture } from "three";
+import { getStageMedia } from "../av/stageMedia";
 import { localPlayer } from "../game/playerRef";
-import { useGameStore } from "../game/store";
-import { useRemoteStore } from "../net/remoteStore";
-import { useMapStore } from "./mapStore";
 import { getToonGradient } from "../scene/toon";
 
-const SELF_KEY = "\0self";
-
-/** Hidden (but "visible" to LiveKit's adaptive stream) element that feeds the video texture. */
-function makeVideoElement() {
+/**
+ * Hidden (but "visible" to LiveKit's adaptive stream) element that feeds a video texture.
+ * Its size is the resolution LiveKit sends, so the shared-screen one is large.
+ */
+function makeVideoElement(width: number, height: number) {
   const v = document.createElement("video");
   v.muted = true;
   v.playsInline = true;
   v.autoplay = true;
-  Object.assign(v.style, { position: "fixed", left: "0", bottom: "0", width: "320px", height: "180px", opacity: "0", pointerEvents: "none", zIndex: "-1" });
+  Object.assign(v.style, { position: "fixed", left: "0", bottom: "0", width: `${width}px`, height: `${height}px`, opacity: "0", pointerEvents: "none", zIndex: "-1" });
   document.body.appendChild(v);
   return v;
+}
+
+function videoTexture(v: HTMLVideoElement) {
+  const t = new VideoTexture(v);
+  t.colorSpace = SRGBColorSpace;
+  return t;
+}
+
+const hasFrame = (v: HTMLVideoElement) => v.readyState >= 2 && v.videoWidth > 0;
+
+/** Crop the texture so the image covers a box of `boxAspect` (no stretching). */
+function cover(t: Texture, aspect: number, boxAspect: number) {
+  if (aspect < boxAspect) t.repeat.set(1, aspect / boxAspect);
+  else t.repeat.set(boxAspect / aspect, 1);
+  t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2);
 }
 
 function drawCard(canvas: HTMLCanvasElement, title: string, subtitle: string) {
@@ -49,81 +62,119 @@ function drawCard(canvas: HTMLCanvasElement, title: string, subtitle: string) {
   g.fillText(subtitle, W / 2, H * 0.62);
 }
 
+/** Camera picture-in-picture while the speaker shares a screen (fraction of the screen width). */
+const PIP_WIDTH = 0.22;
+const PIP_ASPECT = 4 / 3;
+
+interface Resources {
+  main: HTMLVideoElement;
+  mainTex: VideoTexture;
+  pip: HTMLVideoElement;
+  pipTex: VideoTexture;
+  canvas: HTMLCanvasElement;
+  cardTex: CanvasTexture;
+}
+
 /**
- * Big screen showing the camera of whoever is on the podium of the same building.
- * Everything happens in useFrame with direct texture swaps (no React state per frame).
+ * Big screen of a building: the podium speaker's shared screen (with their camera in a corner),
+ * else their camera, else a name card. Everything happens in useFrame with direct texture swaps
+ * (no React state per frame).
  */
 export function StageScreen({ screen, position }: { screen: ScreenObject; position: Vec3 }) {
   const { width: w, height: h } = screen.props;
   const buildingId = screen.parent ?? "";
-  const material = useRef<MeshBasicMaterial>(null);
+  const mainMesh = useRef<Mesh>(null);
+  const mainMat = useRef<MeshBasicMaterial>(null);
+  const pipMesh = useRef<Mesh>(null);
+  const pipMat = useRef<MeshBasicMaterial>(null);
 
   // Created and destroyed in pairs (StrictMode-safe); read by useFrame through the ref.
-  const resRef = useRef<{ video: HTMLVideoElement; videoTex: VideoTexture; canvas: HTMLCanvasElement; cardTex: CanvasTexture } | null>(null);
-  const state = useRef({ track: null as VideoTrack | null, card: "", map: null as Texture | null, aspect: 0 });
+  const resRef = useRef<Resources | null>(null);
+  const state = useRef({
+    main: null as VideoTrack | null,
+    pip: null as VideoTrack | null,
+    card: "",
+    map: null as Texture | null,
+    /** "<screen|camera>:<aspect>" last applied to the main image. */
+    fit: "",
+    pipAspect: 0,
+  });
 
   useEffect(() => {
-    const video = makeVideoElement();
-    const videoTex = new VideoTexture(video);
-    videoTex.colorSpace = SRGBColorSpace;
+    const main = makeVideoElement(1280, 720);
+    const pip = makeVideoElement(320, 240);
     const canvas = document.createElement("canvas");
     canvas.width = 1024;
     canvas.height = Math.round((1024 * h) / w);
     const cardTex = new CanvasTexture(canvas);
     cardTex.colorSpace = SRGBColorSpace;
-    resRef.current = { video, videoTex, canvas, cardTex };
+    const res: Resources = { main, mainTex: videoTexture(main), pip, pipTex: videoTexture(pip), canvas, cardTex };
+    resRef.current = res;
+    if (pipMat.current) pipMat.current.map = res.pipTex;
     const s = state.current;
     return () => {
-      s.track?.detach(video);
-      Object.assign(s, { track: null, card: "", map: null, aspect: 0 });
-      if (material.current) material.current.map = null;
-      video.remove();
-      videoTex.dispose();
+      s.main?.detach(main);
+      s.pip?.detach(pip);
+      Object.assign(s, { main: null, pip: null, card: "", map: null, fit: "", pipAspect: 0 });
+      if (mainMat.current) mainMat.current.map = null;
+      if (pipMat.current) pipMat.current.map = null;
+      main.remove();
+      pip.remove();
+      res.mainTex.dispose();
+      res.pipTex.dispose();
       cardTex.dispose();
       resRef.current = null;
     };
   }, [w, h]);
 
   useFrame(() => {
-    const mat = material.current;
+    const mat = mainMat.current;
+    const mesh = mainMesh.current;
     const res = resRef.current;
-    if (!mat || !res || localPlayer.buildingId !== buildingId) return; // only work while someone can see it
+    if (!mat || !mesh || !res || localPlayer.buildingId !== buildingId) return; // only work while someone can see it
     const s = state.current;
 
-    // Who is on this building's podium? (same occupancy rule the server uses)
-    const players = useRemoteStore.getState().players;
-    const occupants = getOccupants([[SELF_KEY, localPlayer], ...Object.entries(players)]);
-    const speaker = podiumSpeaker(useMapStore.getState().components, occupants, buildingId);
-    const name = speaker === SELF_KEY ? useGameStore.getState().username : speaker ? (players[speaker]?.username ?? "") : "";
-
-    // Their camera track, if published and (for remote speakers) subscribed by ProximityAV.
-    const room = getVoiceRoom();
-    let track: VideoTrack | null = null;
-    if (speaker && room?.state === ConnectionState.Connected) {
-      const participant = speaker === SELF_KEY ? room.localParticipant : room.remoteParticipants.get(speaker);
-      const pub = participant?.getTrackPublication(Track.Source.Camera);
-      if (pub && !pub.isMuted && pub.videoTrack) track = pub.videoTrack as VideoTrack;
+    const media = getStageMedia(buildingId);
+    // A shared screen wins the big screen; the camera then moves to the corner.
+    const mainTrack = media.screen ?? media.camera;
+    const pipTrack = media.screen ? media.camera : null;
+    if (mainTrack !== s.main) {
+      s.main?.detach(res.main);
+      mainTrack?.attach(res.main);
+      s.main = mainTrack;
     }
-    if (track !== s.track) {
-      s.track?.detach(res.video);
-      if (track) track.attach(res.video);
-      s.track = track;
+    if (pipTrack !== s.pip) {
+      s.pip?.detach(res.pip);
+      pipTrack?.attach(res.pip);
+      s.pip = pipTrack;
     }
 
-    const showVideo = !!track && res.video.readyState >= 2 && res.video.videoWidth > 0;
+    const showVideo = !!mainTrack && hasFrame(res.main);
     if (showVideo) {
-      // "Cover" the screen: crop the camera image instead of stretching it.
-      const aspect = res.video.videoWidth / res.video.videoHeight;
-      if (aspect !== s.aspect) {
-        s.aspect = aspect;
+      const aspect = res.main.videoWidth / res.main.videoHeight;
+      const fit = `${media.screen ? "screen" : "camera"}:${aspect}`;
+      if (fit !== s.fit) {
+        s.fit = fit;
         const screenAspect = w / h;
-        const t = res.videoTex;
-        if (aspect < screenAspect) t.repeat.set(1, aspect / screenAspect);
-        else t.repeat.set(screenAspect / aspect, 1);
-        t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2);
+        if (media.screen) {
+          // Slides must not be cropped: letterbox inside the frame instead.
+          res.mainTex.repeat.set(1, 1);
+          res.mainTex.offset.set(0, 0);
+          if (aspect > screenAspect) mesh.scale.set(1, screenAspect / aspect, 1);
+          else mesh.scale.set(aspect / screenAspect, 1, 1);
+        } else {
+          cover(res.mainTex, aspect, screenAspect);
+          mesh.scale.set(1, 1, 1);
+        }
       }
     } else {
-      const card = speaker ? `🎤 ${name}|is on the podium${track ? "" : " (camera off)"}` : "🎄 Christmas Stage|Nobody is on the podium — step up and press E to speak";
+      if (s.fit) {
+        s.fit = "";
+        mesh.scale.set(1, 1, 1);
+      }
+      const card = media.speaker
+        ? `🎤 ${media.name}|is on the podium${media.camera ? "" : " (camera off)"}`
+        : "🎄 Christmas Stage|Nobody is on the podium — step up and press E to speak";
       if (card !== s.card) {
         s.card = card;
         const [title, subtitle] = card.split("|");
@@ -131,14 +182,26 @@ export function StageScreen({ screen, position }: { screen: ScreenObject; positi
         res.cardTex.needsUpdate = true;
       }
     }
-    const map = showVideo ? res.videoTex : res.cardTex;
+    const map = showVideo ? res.mainTex : res.cardTex;
     if (s.map !== map) {
       s.map = map;
       mat.map = map;
       mat.needsUpdate = true;
     }
+
+    const pipVisible = showVideo && !!pipTrack && hasFrame(res.pip);
+    if (pipMesh.current && pipMesh.current.visible !== pipVisible) pipMesh.current.visible = pipVisible;
+    if (pipVisible) {
+      const aspect = res.pip.videoWidth / res.pip.videoHeight;
+      if (aspect !== s.pipAspect) {
+        s.pipAspect = aspect;
+        cover(res.pipTex, aspect, PIP_ASPECT);
+      }
+    }
   });
 
+  const pipW = w * PIP_WIDTH;
+  const pipH = pipW / PIP_ASPECT;
   return (
     <group position={[position.x, position.y, position.z]} rotation={[0, screen.rotation.y, 0]}>
       {/* Frame */}
@@ -150,9 +213,19 @@ export function StageScreen({ screen, position }: { screen: ScreenObject; positi
         <boxGeometry args={[w + 0.2, h + 0.2, 0.04]} />
         <meshToonMaterial color="#d8ad48" gradientMap={getToonGradient()} />
       </mesh>
-      <mesh>
+      {/* Black behind a letterboxed shared screen */}
+      <mesh position={[0, 0, -0.005]}>
         <planeGeometry args={[w, h]} />
-        <meshBasicMaterial ref={material} toneMapped={false} />
+        <meshBasicMaterial color="#05070c" toneMapped={false} />
+      </mesh>
+      <mesh ref={mainMesh}>
+        <planeGeometry args={[w, h]} />
+        <meshBasicMaterial ref={mainMat} toneMapped={false} />
+      </mesh>
+      {/* Speaker's camera in the corner while sharing */}
+      <mesh ref={pipMesh} position={[w / 2 - pipW / 2 - 0.12, -h / 2 + pipH / 2 + 0.12, 0.01]} visible={false}>
+        <planeGeometry args={[pipW, pipH]} />
+        <meshBasicMaterial ref={pipMat} toneMapped={false} />
       </mesh>
     </group>
   );

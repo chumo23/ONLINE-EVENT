@@ -9,7 +9,7 @@ import {
   type UploadResult,
 } from "@ves/shared";
 import type { FastifyInstance, FastifyReply } from "fastify";
-import { db } from "../db";
+import { data } from "../data";
 import { getDraft, getMap, isSameMap, publishDraft, saveDraft } from "../map";
 import { getSettings, setEvent, setProximity } from "../settings";
 import { sniffUpload, storage } from "../storage";
@@ -118,13 +118,13 @@ export async function adminRoutes(app: FastifyInstance) {
       if (!kind) return fail(reply, 415, "Only PNG, JPG, GIF, WebP images or PDF files are accepted");
       const { key, url } = await storage.save(bytes, kind.ext);
       const name = (file.filename || key).slice(0, 200);
-      await db.upload.create({ data: { id: key, originalName: name, mime: kind.mime, size: bytes.length, url } });
+      await data.uploads.add({ id: key, originalName: name, mime: kind.mime, size: bytes.length, url });
       const res: UploadResult = { url, fileType: kind.fileType, name, size: bytes.length };
       return res;
     });
 
     secured.get("/uploads", async () =>
-      (await db.upload.findMany({ orderBy: { createdAt: "desc" }, take: 200 })).map((u) => ({
+      (await data.uploads.list(200)).map((u) => ({
         url: u.url,
         name: u.originalName,
         size: u.size,

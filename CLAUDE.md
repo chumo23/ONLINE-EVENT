@@ -9,6 +9,7 @@
 - `packages/shared`（包名 `@ves/shared`）：共用 types、config、音频规则引擎
 - 语音视频：LiveKit（开发用 `livekit-server --dev`，key/secret = `devkey`/`secret`；Windows 没有 Docker 时用官方 exe，放在 `%USERPROFILE%\.local\bin`）
 - 数据库：PostgreSQL 16 + Prisma 7（`prisma-client` generator，输出 `apps/server/src/generated/prisma`，用 `@prisma/adapter-pg`）。Windows 没 Docker 时用官方 binaries，放在 `%USERPROFILE%\.local\pgsql`，资料在 `%USERPROFILE%\.local\pgsql-data`（用户/密码/库 = ves/ves/ves，只绑 127.0.0.1）
+- **资料存储可切换**：`DATA_BACKEND=postgres`（默认）或 `firebase`。服务器只经 `apps/server/src/data`（`DataStore` 接口：users / codes / maps / settings / uploads）读写；`postgres.ts` 用 Prisma，`firebase.ts` 用 Cloud Firestore，透过 `firestoreRest.ts`（REST + 服务账号 JWT 自己签，无 SDK；`FIRESTORE_EMULATOR_HOST` 可接模拟器）。地图存成 gzip bytes（避开 Firestore 索引上限）。只载入选中的后端。不要在其他地方直接用 `db`。设定步骤和集合说明见 `docs/firebase.md`；`pnpm --filter @ves/server data:copy-to-firebase` 把 Postgres 资料一次搬过去（保留 user id 和地图版本号）。测试在 `data/firebase.test.ts`（内存假 Firestore + REST 格式）；2026-12-19 用官方 Firestore 模拟器跑过完整流程（注册/登录/重设/角色/设定/上传/发布地图）和搬家脚本。
 - 上传：storage adapter（`apps/server/src/storage.ts`）：没设 `S3_*` 存本地 `/uploads`，设了存 S3 相容存储（Cloudflare R2），SigV4 自己签（`s3.ts`，无 SDK）
 
 ## 常用命令（在项目根目录）
@@ -57,7 +58,7 @@
   - **礼堂 / 互动组件（阶段 6）**：地图类型多了 `stage`（舞台平台 + 两侧坡道）、`podium`（讲台，必须在建筑内、每栋最多一个）、`seat`（座位）、`screen`（大屏幕，显示同栋讲台上的人的镜头）。讲台/座位的规则在 `@ves/shared/components.ts`：`getComponents`（世界座标、讲者站位/离开位置）、`checkUse`（一次一人、要够近、同一栋）、`shouldRelease`（走远自动释放）、`podiumSpeaker`。
   - 流程：client 按 E 送 `use {id}` → **server 决定**（`checkUse`，被拒回 `useDenied`）→ 设 `player.usingComponent = "podium:<id>" / "seat:<id>"` 并把位置吸到组件上 → client 透过自己的 schema 变化（`applySelfUsing`）定住位置/坐下。按 E、C 或移动 → `release`；离开讲台会被放到舞台前面。
   - **声音/视频效果全部由 `getAudibility()` 依 `usingComponent` 决定**（讲台 = 同栋 100%；坐着 = 只听讲台、别人听不到你），client 不另外写规则。整合测试在 `components.test.ts` 的 "hall audio scenario"。
-  - 坐在有大屏幕的建筑里，镜头切到观众视角（`CameraRig` 的 audience 模式）。`StageScreen` 用一个隐藏 `<video>` + VideoTexture 播讲者的 LiveKit 镜头，没镜头时显示名字卡片。
+  - 坐在有大屏幕的建筑里，镜头切到观众视角（`CameraRig` 的 audience 模式）。观众（同栋、不是讲者本人）在有人上讲台时 HUD 有「Watch full screen」（`ui/ScreenShare.tsx` 的 `SharedScreen`）：分享画面 + 讲者镜头小窗，没分享时讲者镜头全屏，没镜头时名字卡；标题显示讲者麦克风状态（`getStageMedia` 的 `mic` / `speaking`）。`StageScreen` 用一个隐藏 `<video>` + VideoTexture 播讲者的 LiveKit 镜头，没镜头时显示名字卡片。
   - drei `<Html>` 不跟 group 的 `visible`，地图标签用 `SpaceHtml`（只在玩家所在空间挂载）；其他空间的远端玩家也不画（`useSpaceStore`）。
   - dev 模式 `window.__config` 可即时调参数（例如 `__config.camera.offset.y = 32` 拉高镜头看全景），`window.__map` 是地图 store。
 - **角色（阶段 2）**：Kenney Mini Characters，13 个变体共用同一副 7 骨骼骨架 → 头部网格 = 发型、身体网格 = 服装款式，可任意混搭（`Character.tsx` 克隆骨架后换 geometry）。
@@ -115,3 +116,13 @@
 - `ALLOWED_EMAIL_DOMAINS` (default `gmail.com`, `*` = any). SMTP in `mail.ts` (no dependency; Gmail = smtp.gmail.com:465 + App Password in `SMTP_PASS`). Without SMTP in dev, codes are printed in the server log; in production sign-up is refused.
 - Client: `src/auth/` (`authStore` persisted as `ves.auth`, `AuthScreen`); the Colyseus room's `onAuth` requires the token; one game tab per account (older one gets code 4001). `pnpm bot` signs a dev-only `bot:` token with `JWT_SECRET`.
 - Flat tiles (`AssetInfo.tile`: lawns, floors) show Width/Depth in metres in the editor instead of Scale.
+
+## Party games (game rooms)
+- A map room with `game` (`RoomGameKind`: `"draw-guess" | "two-truths" | "story-relay" | "would-you-rather"`, set in the room editor → Game) is a game room: everyone inside plays together. Game House rooms 5–8 (`game-sketch`, `game-truths`, `game-story`, `game-rather`) are the defaults.
+- Would You Rather: no points; `RATHER_BANK` (light questions first, then deeper ones; `ratherSet`), 15 s vote (auto-closes when everyone voted), results with faces, host "spotlight" invites someone to share why, manual Next, end summary.
+- Rules engine (pure, tested): `@ves/shared/minigames.ts` — `createSession`, `syncMembers`, `tick`, `handleAction`, `viewFor` (per-player view: the host's list, other people's lies, the next keyword and other drawings stay on the server until revealed), `drawingsFor`. Timings in `defaultConfig.minigames`.
+- Server: `apps/server/src/rooms/minigames.ts` (`MiniGames`, one session per room, membership from `buildingId` every 250 ms; messages `game` / `gameState` / `gameDrawings` / `gameError`). Drawings are image data URLs (≤ 48 KB), so the Colyseus transport `maxPayload` is 64 KB.
+- Client: `game/minigame.ts` (store, `gameAction`), `ui/minigames/*` (panel opens on entering; Esc minimises; walking is paused while it's open). Host = first one in, or "Become host" when nobody hosts. Penguin mascot is an SVG in `ui/minigames/common.tsx`.
+- Dev preview without a server or login: `http://localhost:5173/?debug=minigames` (`debug/MiniGameDebug.tsx`).
+- **Table games** (team games, `TableGameKind`, now only `"connect-clues"`): a `model` with `props.game` (editor → Table game) is a game table. Seats within `minigames.connectClues.tableRadius` (2.4 m) of it get `ComponentInfo.table` (`getComponents`); whoever sits in them is that table's team (server `placeOf()`: table if seated at one, else the room). The session id / message `room` is the table's object id. `getAudibility` rule 2: two people seated at the same table hear each other at 100% (other seats stay private). Game House lobby (26 m deep) has 6 tables: `gh-cards-1/2` (4 seats) and `gh-clue-table-3..6` (6 seats).
+- Connect the Clues: cases in `@ves/shared/clueCases.ts` (6 cases; each 4 suspects, 4 motives, 6 key + 4 misleading/alibi cards, 3 hints, timeline). Key cards are dealt first round-robin so everyone holds one; a player who stands up mid-case leaves their cards on the board. Only `publicCard()` fields reach clients before the reveal. Scoring in `defaultConfig.minigames.connectClues.points`.

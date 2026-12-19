@@ -13,6 +13,7 @@ import {
 import { ConnectionState, Track, type TrackPublication } from "livekit-client";
 import { localPlayer } from "../game/playerRef";
 import { useRemoteStore } from "../net/remoteStore";
+import { useMapStore } from "../map/mapStore";
 import { useSettingsStore } from "../settings/settingsStore";
 import { SELF, overheads, remotePositions, type OverheadEls } from "./overhead";
 import { getVoiceRoom } from "./voice";
@@ -67,10 +68,17 @@ export function ProximityAV() {
 
     // Distances are admin-editable (/admin → Distances) and can change while playing.
     const world: AudioWorld = { proximity: useSettingsStore.getState().proximity };
+    const components = useMapStore.getState().components;
+    // Seated at a game table: that table's team talks together (getAudibility rule 2).
+    const tableOf = (using: string) => {
+      const use = parseUsingComponent(using);
+      return use?.kind === "seat" ? (components.get(use.id)?.table ?? null) : null;
+    };
     const listener: AudioParticipant = {
       position: localPlayer.position,
       buildingId: localPlayer.buildingId,
       component: parseUsingComponent(localPlayer.usingComponent)?.kind ?? null,
+      table: tableOf(localPlayer.usingComponent),
     };
     const players = useRemoteStore.getState().players;
 
@@ -85,7 +93,7 @@ export function ProximityAV() {
         const pos = remotePositions.get(id);
         if (!participant || !info || !pos) continue;
         const kind = parseUsingComponent(info.usingComponent)?.kind ?? null;
-        const aud = getAudibility(listener, { position: pos, buildingId: info.buildingId, component: kind }, world);
+        const aud = getAudibility(listener, { position: pos, buildingId: info.buildingId, component: kind, table: tableOf(info.usingComponent) }, world);
         frameAud.set(id, aud);
         const cam = participant.getTrackPublication(Track.Source.Camera);
         if (cam && !cam.isMuted && aud.subscribed && aud.videoOpacity >= MIN_VISIBLE) {
@@ -112,15 +120,19 @@ export function ProximityAV() {
       const videoAllowed = shownVideos.has(id);
 
       // Subscribe only to people we can (almost) hear: saves bandwidth beyond unsubscribeDistance.
-      // Camera tracks additionally need a slot in the video limit.
+      // Camera tracks additionally need a slot in the video limit; a shared screen is only
+      // received from someone on a podium (getAudibility already limits that to the same building).
+      const onPodium = parseUsingComponent(players[id]?.usingComponent ?? "")?.kind === "podium";
       for (const pub of participant.trackPublications.values()) {
-        const want = aud.subscribed && (pub.source !== Track.Source.Camera || videoAllowed);
+        const screen = pub.source === Track.Source.ScreenShare || pub.source === Track.Source.ScreenShareAudio;
+        const want = aud.subscribed && (screen ? onPodium : pub.source !== Track.Source.Camera || videoAllowed);
         if (pub.isDesired !== want) pub.setSubscribed(want);
       }
       // Stored by LiveKit per participant, so it also applies to tracks subscribed later.
       const last = appliedVolume.get(id);
       if (last === undefined || Math.abs(last - aud.volume) > 0.005 || (aud.volume === 0 && last !== 0)) {
         participant.setVolume(aud.volume);
+        participant.setVolume(aud.volume, Track.Source.ScreenShareAudio);
         appliedVolume.set(id, aud.volume);
       }
       const cam = participant.getTrackPublication(Track.Source.Camera);

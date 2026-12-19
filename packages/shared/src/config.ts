@@ -26,6 +26,11 @@ export interface MovementConfig {
   emojiCooldownMs: number;
   /** How long an emoji bubble stays above the head (ms). */
   emojiShowMs: number;
+  /**
+   * If a client reports a spot this far (m) from where the server has it (moves too fast,
+   * a missed door jump, past the shore), the server snaps the client back to its own position.
+   */
+  desyncDistance: number;
 }
 
 export interface CameraConfig {
@@ -85,6 +90,8 @@ export interface PerformanceConfig {
   nameplateDistance: number;
   /** At most this many remote camera videos are received/shown at the same time (closest first). */
   maxVisibleVideos: number;
+  /** Podium screen sharing: capture size/frame rate (slides want detail, not motion). */
+  screenShare: { width: number; height: number; frameRate: number };
   quality: Record<"high" | "medium" | "low", QualityConfig>;
 }
 
@@ -171,7 +178,54 @@ export interface IslandConfig {
   iceFloes: number;
 }
 
+/** Party games in game rooms (`minigames.ts`); all times in seconds. */
+export interface MiniGameConfig {
+  drawGuess: {
+    /** Numbered drawing boxes (and items the host reads out). */
+    items: number;
+    /** Whole drawing phase. */
+    drawSeconds: number;
+    /** Time to answer one "What was item No. N?" question. */
+    answerSeconds: number;
+  };
+  twoTruths: {
+    prepareSeconds: number;
+    voteSeconds: number;
+    /** Points for spotting the lie. */
+    pointsCorrect: number;
+    /** Points to the storyteller per player fooled. */
+    pointsPerFooled: number;
+  };
+  wouldYouRather: {
+    /** Time to pick an option. */
+    voteSeconds: number;
+    /** Questions in a fresh set: light ones first, then deeper ones. */
+    funQuestions: number;
+    deepQuestions: number;
+  };
+  /** "Connect the Clues": team mystery game at the Game House tables. */
+  connectClues: {
+    /** Investigation time the host can pick (minutes). */
+    minutesMin: number;
+    minutesMax: number;
+    minutesDefault: number;
+    /** Time to agree on the final answer. */
+    concludeSeconds: number;
+    /** Players needed at a table to start (the cases are written for 4–6). */
+    minPlayers: number;
+    /** A seat this close (m) to a game table belongs to that table's team. */
+    tableRadius: number;
+    points: { suspect: number; motive: number; perKeyEvidence: number; perWrongEvidence: number; perHint: number };
+  };
+  storyRelay: {
+    turnSecondsMin: number;
+    turnSecondsMax: number;
+    turnSecondsDefault: number;
+  };
+}
+
 export interface GameConfig {
+  minigames: MiniGameConfig;
   ground: GroundConfig;
   island: IslandConfig;
   minimap: MinimapConfig;
@@ -185,6 +239,21 @@ export interface GameConfig {
 }
 
 export const defaultConfig: GameConfig = {
+  minigames: {
+    drawGuess: { items: 20, drawSeconds: 60, answerSeconds: 10 },
+    twoTruths: { prepareSeconds: 90, voteSeconds: 30, pointsCorrect: 100, pointsPerFooled: 50 },
+    storyRelay: { turnSecondsMin: 15, turnSecondsMax: 30, turnSecondsDefault: 25 },
+    wouldYouRather: { voteSeconds: 15, funQuestions: 4, deepQuestions: 8 },
+    connectClues: {
+      minutesMin: 5,
+      minutesMax: 10,
+      minutesDefault: 8,
+      concludeSeconds: 180,
+      minPlayers: 2,
+      tableRadius: 2.4,
+      points: { suspect: 40, motive: 30, perKeyEvidence: 5, perWrongEvidence: 5, perHint: 5 },
+    },
+  },
   ground: {
     patchSize: 11,
     grass: 0.18,
@@ -255,6 +324,7 @@ export const defaultConfig: GameConfig = {
     playerHideDistance: 45,
     nameplateDistance: 28,
     maxVisibleVideos: 6,
+    screenShare: { width: 1920, height: 1080, frameRate: 15 },
     quality: {
       high: { dpr: 2, shadows: true, shadowMapSize: 2048, snow: 1 },
       medium: { dpr: 1.25, shadows: true, shadowMapSize: 1024, snow: 0.6 },
@@ -281,6 +351,7 @@ export const defaultConfig: GameConfig = {
     teleportCooldownMs: 3000,
     emojiCooldownMs: 1200,
     emojiShowMs: 3000,
+    desyncDistance: 5,
   },
   camera: {
     offset: { x: 0, y: 9, z: 8.5 },

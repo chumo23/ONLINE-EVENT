@@ -1,4 +1,9 @@
 import {
+  MINIGAME_INFO,
+  ROOM_GAME_KINDS,
+  TABLE_GAME_KINDS,
+  isRoomGameKind,
+  isTableGameKind,
   ASSETS,
   type AssetId,
   ASSET_CATEGORIES,
@@ -147,6 +152,14 @@ function TypeProps({ o }: { o: MapObject }) {
                   return { ...x, props } as MapObject;
                 })
               }
+            />
+          </label>
+          <label className="field-row" title="People sitting in the seats around this table (within 2.4 m) play this team game together">
+            <span>Table game</span>
+            <Dropdown<string>
+              value={o.props.game ?? ""}
+              options={[{ value: "", label: "None" }, ...TABLE_GAME_KINDS.map((k) => ({ value: k, label: MINIGAME_INFO[k].title }))]}
+              onChange={(g) => set({ game: isTableGameKind(g) ? g : undefined })}
             />
           </label>
         </>
@@ -446,6 +459,14 @@ function RoomsEditor({ building }: { building: BuildingObject }) {
           <label className="field-row">
             <span>Style</span>
             <Dropdown<InteriorTheme> value={r.theme} options={THEMES.map((t) => ({ value: t.id, label: t.label }))} onChange={(theme) => edit(i, { theme })} />
+          </label>
+          <label className="field-row">
+            <span>Game</span>
+            <Dropdown<string>
+              value={r.game ?? ""}
+              options={[{ value: "", label: "None (normal room)" }, ...ROOM_GAME_KINDS.map((k) => ({ value: k, label: MINIGAME_INFO[k].title }))]}
+              onChange={(g) => edit(i, { game: isRoomGameKind(g) ? g : undefined })}
+            />
           </label>
           <div className="room-actions">
             <button className="btn" onClick={() => useAdminStore.setState({ space: r.id, selection: [] })}>

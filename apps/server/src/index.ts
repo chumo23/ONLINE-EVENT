@@ -9,6 +9,7 @@ import { adminRoutes } from "./admin/routes";
 import { getMap, loadMap } from "./map";
 import { EventRoom } from "./rooms/EventRoom";
 import { getSettings, loadSettings } from "./settings";
+import { backendName } from "./data";
 import { MIME_BY_EXT, storage } from "./storage";
 
 /**
@@ -28,13 +29,17 @@ const api = Fastify({ logger: false });
 await api.register(cors, { origin: clientOrigin });
 api.get("/health", async () => ({ ok: true, time: new Date().toISOString() }));
 api.get("/api/health", async () => ({ ok: true, time: new Date().toISOString() }));
-// Map and admin settings come from PostgreSQL (fail fast if it is not reachable).
+// Map and admin settings come from the data store (fail fast if it is not reachable).
 try {
   const map = await loadMap();
   await loadSettings();
-  console.log(`[map]  "${map.doc.name}" v${map.version}: ${map.doc.objects.length} objects, ${map.layouts.size} enterable buildings`);
+  console.log(`[map]  "${map.doc.name}" v${map.version} (${backendName}): ${map.doc.objects.length} objects, ${map.layouts.size} enterable buildings`);
 } catch (err) {
-  console.error("[db]   could not load the map from PostgreSQL. Is it running? (pnpm db, or docker compose up -d postgres)");
+  console.error(
+    backendName === "firebase"
+      ? "[db]   could not load the map from Firebase. Check FIREBASE_SERVICE_ACCOUNT in .env and that Firestore is enabled in the Firebase console."
+      : "[db]   could not load the map from PostgreSQL. Is it running? (pnpm db, or docker compose up -d postgres)",
+  );
   console.error(err);
   process.exit(1);
 }
@@ -73,7 +78,7 @@ api.get("/uploads/:key", async (req, reply) => {
 });
 
 // ---------- Realtime ----------
-const game = new Server({ transport: new WebSocketTransport(), greet: false });
+const game = new Server({ transport: new WebSocketTransport({ maxPayload: 64 * 1024 }), greet: false });
 game.define(ROOM_NAME, EventRoom);
 
 try {

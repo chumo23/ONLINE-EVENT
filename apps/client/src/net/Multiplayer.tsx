@@ -15,6 +15,9 @@ import {
   type TeleportDeniedMessage,
   type RoomFullMessage,
   type TeleportedMessage,
+  type GameDrawingsMessage,
+  type GameErrorMessage,
+  type GameStateMessage,
   type UseDeniedMessage,
 } from "@ves/shared";
 import { useEffect } from "react";
@@ -23,6 +26,7 @@ import { connectVoice, disconnectVoice } from "../av/voice";
 import { applySelfUsing, onUseDenied, resetSelfUsing, showNotice } from "../game/components";
 import { localPlayer } from "../game/playerRef";
 import { onEmojiShown } from "../game/social";
+import { onGameDrawings, onGameError, onGameState, resetMiniGame } from "../game/minigame";
 import { onTeleportDenied, onTeleported } from "../game/teleport";
 import { setRoom } from "./roomRef";
 import { reloadMap } from "../map/mapStore";
@@ -169,6 +173,9 @@ export function Multiplayer() {
         joined.onMessage(MessageType.teleportDenied, (msg: TeleportDeniedMessage) => onTeleportDenied(msg));
         joined.onMessage(MessageType.roomFull, (msg: RoomFullMessage) => showNotice(`${String(msg?.name ?? "That room")} is full`));
         joined.onMessage(MessageType.emojiShown, (msg: EmojiShownMessage) => onEmojiShown(msg));
+        joined.onMessage(MessageType.gameState, (msg: GameStateMessage) => onGameState(msg));
+        joined.onMessage(MessageType.gameDrawings, (msg: GameDrawingsMessage) => onGameDrawings(msg));
+        joined.onMessage(MessageType.gameError, (msg: GameErrorMessage) => onGameError(msg));
         // Admin published something: apply it live (no page reload).
         joined.onMessage(MessageType.mapUpdated, () => void reloadMap());
         joined.onMessage(MessageType.settingsUpdated, () => void loadSettings());
@@ -176,6 +183,7 @@ export function Multiplayer() {
         joined.onLeave((code: number) => {
           setRoom(null);
           resetSelfUsing();
+          resetMiniGame();
           disconnectVoice();
           // 4001: the same account joined from another tab or device.
           if (!cancelled) {

@@ -40,6 +40,14 @@ export const MessageType = {
   emojiShown: "emojiShown",
   /** Server → client: that room is full ({ name }); you are also sent back out with `teleported`. */
   roomFull: "roomFull",
+  /** Client → server: an action in the party game of the room I'm in (GameActionMessage). */
+  game: "game",
+  /** Server → client: my view of the party game in my room (GameStateMessage). */
+  gameState: "gameState",
+  /** Server → client: drawings for "I Draw, I Guess" (GameDrawingsMessage). */
+  gameDrawings: "gameDrawings",
+  /** Server → client: a game action was refused (GameErrorMessage). */
+  gameError: "gameError",
 } as const;
 
 /** The fixed emoji choices (HUD emoji button); anything else is ignored by the server. */
@@ -66,6 +74,8 @@ export interface TeleportedMessage {
   x: number;
   y: number;
   z: number;
+  /** Not a requested teleport: the server snapped a client that drifted out of sync back to where it really is. */
+  resync?: boolean;
 }
 
 export interface TeleportDeniedMessage {

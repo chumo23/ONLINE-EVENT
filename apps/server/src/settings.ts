@@ -8,7 +8,7 @@ import {
   type ProximityConfig,
   type PublicSettings,
 } from "@ves/shared";
-import { db } from "./db";
+import { data } from "./data";
 
 /** Admin settings (event info, distance falloff), cached in memory, stored in the Setting table. */
 let current: PublicSettings = { event: DEFAULT_EVENT, proximity: defaultConfig.proximity };
@@ -19,8 +19,7 @@ export const settingsEvents = new EventEmitter();
 export const getSettings = () => current;
 
 export async function loadSettings() {
-  const rows = await db.setting.findMany({ where: { key: { in: ["event", "proximity"] } } });
-  const byKey = new Map(rows.map((r) => [r.key, r.value]));
+  const byKey = await data.settings.get(["event", "proximity"]);
   // Stored values are re-validated, so a bad row never breaks the game; it falls back to defaults.
   const event = sanitizeEventInfo(byKey.get("event")).value ?? DEFAULT_EVENT;
   const proximity = sanitizeProximity(byKey.get("proximity")).value ?? defaultConfig.proximity;
@@ -28,8 +27,7 @@ export async function loadSettings() {
 }
 
 async function save(key: string, value: EventInfo | ProximityConfig) {
-  const json = value as unknown as object;
-  await db.setting.upsert({ where: { key }, create: { key, value: json }, update: { value: json } });
+  await data.settings.set(key, value);
 }
 
 export async function setEvent(event: EventInfo) {

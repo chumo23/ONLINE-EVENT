@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { localPlayer } from "./playerRef";
 import { requestRelease, requestUse } from "./components";
 import { talkTo } from "./npc";
+import { gamePanelOpen } from "./minigame";
 
 /**
  * Interaction state: which bulletin board is in reach (for the "Press E" prompt) and which
@@ -16,16 +17,23 @@ interface InteractState {
   /** NPC in reach (only the closest of board / component / NPC is set). */
   npc: NpcObject | null;
   viewing: BulletinObject | null;
+  /** The podium speaker's shared screen is open full-screen. */
+  watchingScreen: boolean;
 }
 
-export const useInteractStore = create<InteractState>()(() => ({ nearby: null, component: null, npc: null, viewing: null }));
+export const useInteractStore = create<InteractState>()(() => ({ nearby: null, component: null, npc: null, viewing: null, watchingScreen: false }));
 
-export const closeViewer = () => useInteractStore.setState({ viewing: null });
+export const closeViewer = () => useInteractStore.setState({ viewing: null, watchingScreen: false });
+/** The keyboard belongs to a full-screen viewer (bulletin or shared screen). */
+export const viewerOpen = () => {
+  const s = useInteractStore.getState();
+  return !!s.viewing || s.watchingScreen || gamePanelOpen();
+};
 
 /** E: close the viewer / leave the podium or seat / use the nearby podium or seat / open the nearby board. */
 export function interact() {
-  const { nearby, component, npc, viewing } = useInteractStore.getState();
-  if (viewing) closeViewer();
+  const { nearby, component, npc } = useInteractStore.getState();
+  if (viewerOpen()) closeViewer();
   else if (localPlayer.usingComponent) requestRelease();
   else if (npc) talkTo(npc);
   else if (component) requestUse(component.id);

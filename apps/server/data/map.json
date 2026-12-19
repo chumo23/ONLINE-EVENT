@@ -14422,7 +14422,7 @@
         },
         "interior": {
           "width": 32,
-          "depth": 18,
+          "depth": 26,
           "theme": "arcade",
           "rooms": [
             {
@@ -14456,6 +14456,42 @@
               "depth": 15,
               "theme": "shop",
               "capacity": 16
+            },
+            {
+              "id": "game-sketch",
+              "name": "Room 5 · I Draw, I Guess",
+              "width": 18,
+              "depth": 15,
+              "theme": "gallery",
+              "capacity": 16,
+              "game": "draw-guess"
+            },
+            {
+              "id": "game-truths",
+              "name": "Room 6 · Two Truths, One Lie",
+              "width": 18,
+              "depth": 15,
+              "theme": "cafe",
+              "capacity": 16,
+              "game": "two-truths"
+            },
+            {
+              "id": "game-story",
+              "name": "Room 7 · Story Relay",
+              "width": 18,
+              "depth": 15,
+              "theme": "shop",
+              "capacity": 16,
+              "game": "story-relay"
+            },
+            {
+              "id": "game-rather",
+              "name": "Room 8 · Would You Rather",
+              "width": 18,
+              "depth": 15,
+              "theme": "hall",
+              "capacity": 30,
+              "game": "would-you-rather"
             }
           ]
         }
@@ -15014,7 +15050,7 @@
       "position": {
         "x": -8,
         "y": 0,
-        "z": -8
+        "z": -12
       },
       "rotation": {
         "x": 0,
@@ -15037,7 +15073,7 @@
       "position": {
         "x": 0,
         "y": 0,
-        "z": -8.5
+        "z": -12.5
       },
       "rotation": {
         "x": 0,
@@ -15060,7 +15096,7 @@
       "position": {
         "x": 8,
         "y": 0,
-        "z": -7.9
+        "z": -11.9
       },
       "rotation": {
         "x": 0,
@@ -15081,9 +15117,9 @@
       "type": "model",
       "parent": "game-house",
       "position": {
-        "x": 14.6,
+        "x": 15,
         "y": 0,
-        "z": -7.5
+        "z": -9.6
       },
       "rotation": {
         "x": 0,
@@ -15104,9 +15140,9 @@
       "type": "model",
       "parent": "game-house",
       "position": {
-        "x": -14.6,
+        "x": -15,
         "y": 0,
-        "z": -7.5
+        "z": -9.6
       },
       "rotation": {
         "x": 0,
@@ -15129,7 +15165,7 @@
       "position": {
         "x": -10.5,
         "y": 0,
-        "z": 7
+        "z": 11
       },
       "rotation": {
         "x": 0,
@@ -15152,7 +15188,7 @@
       "position": {
         "x": 10.5,
         "y": 0,
-        "z": 7
+        "z": 11
       },
       "rotation": {
         "x": 0,
@@ -15175,7 +15211,7 @@
       "position": {
         "x": -14.4,
         "y": 0,
-        "z": 7.2
+        "z": 11.2
       },
       "rotation": {
         "x": 0,
@@ -15198,7 +15234,7 @@
       "position": {
         "x": 14.4,
         "y": 0,
-        "z": 7.2
+        "z": 11.2
       },
       "rotation": {
         "x": 0,
@@ -15559,7 +15595,8 @@
         "z": 1
       },
       "props": {
-        "asset": "card-table"
+        "asset": "card-table",
+        "game": "connect-clues"
       }
     },
     {
@@ -15666,7 +15703,8 @@
         "z": 1
       },
       "props": {
-        "asset": "card-table"
+        "asset": "card-table",
+        "game": "connect-clues"
       }
     },
     {
@@ -15760,7 +15798,7 @@
       "position": {
         "x": -4.6,
         "y": 0,
-        "z": 6
+        "z": 10
       },
       "rotation": {
         "x": 0,
@@ -18436,6 +18474,2312 @@
         "file": "/samples/game-board.svg",
         "fileType": "image"
       }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-sconce-l1",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": -3.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-sconce-l2",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": 0.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-sconce-l3",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": 4.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-sconce-r1",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": -3.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-sconce-r2",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": 0.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-sconce-r3",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": 4.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.1,
+        "y": 1.1,
+        "z": 1.1
+      },
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-tree",
+      "type": "model",
+      "position": {
+        "x": 7.4,
+        "y": 0,
+        "z": 5.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.1,
+        "y": 1.1,
+        "z": 1.1
+      },
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-tree-2",
+      "type": "model",
+      "position": {
+        "x": -7.4,
+        "y": 0,
+        "z": 5.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-sketch",
+      "id": "game-sketch-podium",
+      "type": "podium",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -5.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "width": 6.4,
+        "height": 3.6
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-screen",
+      "type": "screen",
+      "position": {
+        "x": 0,
+        "y": 1.75,
+        "z": -7.4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "title": "How to play I Draw, I Guess",
+        "file": "/samples/game-sketch.svg",
+        "fileType": "image"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-rules",
+      "type": "bulletin",
+      "position": {
+        "x": -8.85,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "pedestal-crystal"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-pedestal-crystal-1",
+      "type": "model",
+      "position": {
+        "x": -6.5,
+        "y": 0,
+        "z": -6.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "pedestal-crystal"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-pedestal-crystal-2",
+      "type": "model",
+      "position": {
+        "x": 6.5,
+        "y": 0,
+        "z": -6.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -0.5,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "toy-blocks"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-toy-blocks-3",
+      "type": "model",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 3.4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "balloon-bunch"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-balloon-bunch-4",
+      "type": "model",
+      "position": {
+        "x": -7.4,
+        "y": 0,
+        "z": 3.4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 2.6,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "beanbag-teal"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-beanbag-teal-5",
+      "type": "model",
+      "position": {
+        "x": 6.8,
+        "y": 0,
+        "z": 1.2
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -2.4,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "beanbag-purple"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-beanbag-purple-6",
+      "type": "model",
+      "position": {
+        "x": -6.6,
+        "y": 0,
+        "z": 1.4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 2.2,
+        "y": 2.2,
+        "z": 2.2
+      },
+      "props": {
+        "asset": "rug-round"
+      },
+      "parent": "game-sketch",
+      "id": "game-sketch-rug-round-7",
+      "type": "model",
+      "position": {
+        "x": 0,
+        "y": 0.02,
+        "z": 0.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-sconce-l1",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": -3.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-sconce-l2",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": 0.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-sconce-l3",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": 4.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-sconce-r1",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": -3.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-sconce-r2",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": 0.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-sconce-r3",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": 4.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.1,
+        "y": 1.1,
+        "z": 1.1
+      },
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-tree",
+      "type": "model",
+      "position": {
+        "x": 7.4,
+        "y": 0,
+        "z": 5.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.1,
+        "y": 1.1,
+        "z": 1.1
+      },
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-tree-2",
+      "type": "model",
+      "position": {
+        "x": -7.4,
+        "y": 0,
+        "z": 5.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-truths",
+      "id": "game-truths-podium",
+      "type": "podium",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -5.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "width": 6.4,
+        "height": 3.6
+      },
+      "parent": "game-truths",
+      "id": "game-truths-screen",
+      "type": "screen",
+      "position": {
+        "x": 0,
+        "y": 1.75,
+        "z": -7.4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "title": "How to play Two Truths, One Lie",
+        "file": "/samples/game-truths.svg",
+        "fileType": "image"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-rules",
+      "type": "bulletin",
+      "position": {
+        "x": -8.85,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "fireplace"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-fireplace-1",
+      "type": "model",
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": -7.15
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0.6,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "armchair"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-armchair-2",
+      "type": "model",
+      "position": {
+        "x": -6.8,
+        "y": 0,
+        "z": -4.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -0.6,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "armchair"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-armchair-3",
+      "type": "model",
+      "position": {
+        "x": 6.8,
+        "y": 0,
+        "z": -3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "bookshelf"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-bookshelf-4",
+      "type": "model",
+      "position": {
+        "x": 8.79,
+        "y": 0,
+        "z": 1.8
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "props": {
+        "asset": "rug-noot-snow"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-rug-noot-snow-5",
+      "type": "model",
+      "position": {
+        "x": 0,
+        "y": 0.02,
+        "z": 0.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.2,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "beanbag-purple"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-beanbag-purple-6",
+      "type": "model",
+      "position": {
+        "x": -6.8,
+        "y": 0,
+        "z": 2.2
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "planter"
+      },
+      "parent": "game-truths",
+      "id": "game-truths-planter-7",
+      "type": "model",
+      "position": {
+        "x": -7.6,
+        "y": 0,
+        "z": -6.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-story",
+      "id": "game-story-sconce-l1",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": -3.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-story",
+      "id": "game-story-sconce-l2",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": 0.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-story",
+      "id": "game-story-sconce-l3",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": 4.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-story",
+      "id": "game-story-sconce-r1",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": -3.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-story",
+      "id": "game-story-sconce-r2",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": 0.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-story",
+      "id": "game-story-sconce-r3",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": 4.5
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.1,
+        "y": 1.1,
+        "z": 1.1
+      },
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "parent": "game-story",
+      "id": "game-story-tree",
+      "type": "model",
+      "position": {
+        "x": 7.4,
+        "y": 0,
+        "z": 5.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.1,
+        "y": 1.1,
+        "z": 1.1
+      },
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "parent": "game-story",
+      "id": "game-story-tree-2",
+      "type": "model",
+      "position": {
+        "x": -7.4,
+        "y": 0,
+        "z": 5.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-story",
+      "id": "game-story-podium",
+      "type": "podium",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -5.3
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "width": 6.4,
+        "height": 3.6
+      },
+      "parent": "game-story",
+      "id": "game-story-screen",
+      "type": "screen",
+      "position": {
+        "x": 0,
+        "y": 1.75,
+        "z": -7.4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "title": "How to play Story Relay",
+        "file": "/samples/game-story.svg",
+        "fileType": "image"
+      },
+      "parent": "game-story",
+      "id": "game-story-rules",
+      "type": "bulletin",
+      "position": {
+        "x": -8.85,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "bookshelf"
+      },
+      "parent": "game-story",
+      "id": "game-story-bookshelf-1",
+      "type": "model",
+      "position": {
+        "x": -8.79,
+        "y": 0,
+        "z": -4.2
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "bookshelf"
+      },
+      "parent": "game-story",
+      "id": "game-story-bookshelf-2",
+      "type": "model",
+      "position": {
+        "x": 8.79,
+        "y": 0,
+        "z": -4.2
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "bookshelf"
+      },
+      "parent": "game-story",
+      "id": "game-story-bookshelf-3",
+      "type": "model",
+      "position": {
+        "x": 8.79,
+        "y": 0,
+        "z": 1.8
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 1.2,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "armchair"
+      },
+      "parent": "game-story",
+      "id": "game-story-armchair-4",
+      "type": "model",
+      "position": {
+        "x": -6.6,
+        "y": 0,
+        "z": 2.4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "props": {
+        "asset": "rug-round"
+      },
+      "parent": "game-story",
+      "id": "game-story-rug-5",
+      "type": "model",
+      "position": {
+        "x": 0,
+        "y": 0.02,
+        "z": 0.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "planter"
+      },
+      "parent": "game-story",
+      "id": "game-story-planter-6",
+      "type": "model",
+      "position": {
+        "x": 6.9,
+        "y": 0,
+        "z": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0.4,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "giant-card"
+      },
+      "parent": "game-story",
+      "id": "game-story-giant-card-7",
+      "type": "model",
+      "position": {
+        "x": -6.6,
+        "y": 0,
+        "z": -6.7
+      }
+    },
+    {
+      "id": "gh-clue-table-3",
+      "type": "model",
+      "position": {
+        "x": -11,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.15,
+        "y": 1,
+        "z": 1.15
+      },
+      "props": {
+        "asset": "card-table",
+        "game": "connect-clues"
+      },
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-3-seat-1",
+      "type": "seat",
+      "position": {
+        "x": -10.25,
+        "y": 0,
+        "z": -6.701
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.618,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-3-seat-2",
+      "type": "seat",
+      "position": {
+        "x": -9.5,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-3-seat-3",
+      "type": "seat",
+      "position": {
+        "x": -10.25,
+        "y": 0,
+        "z": -9.299
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.524,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-3-seat-4",
+      "type": "seat",
+      "position": {
+        "x": -11.75,
+        "y": 0,
+        "z": -9.299
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.524,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-3-seat-5",
+      "type": "seat",
+      "position": {
+        "x": -12.5,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-3-seat-6",
+      "type": "seat",
+      "position": {
+        "x": -11.75,
+        "y": 0,
+        "z": -6.701
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.618,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-4",
+      "type": "model",
+      "position": {
+        "x": -4,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.15,
+        "y": 1,
+        "z": 1.15
+      },
+      "props": {
+        "asset": "card-table",
+        "game": "connect-clues"
+      },
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-4-seat-1",
+      "type": "seat",
+      "position": {
+        "x": -3.25,
+        "y": 0,
+        "z": -6.701
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.618,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-4-seat-2",
+      "type": "seat",
+      "position": {
+        "x": -2.5,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-4-seat-3",
+      "type": "seat",
+      "position": {
+        "x": -3.25,
+        "y": 0,
+        "z": -9.299
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.524,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-4-seat-4",
+      "type": "seat",
+      "position": {
+        "x": -4.75,
+        "y": 0,
+        "z": -9.299
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.524,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-4-seat-5",
+      "type": "seat",
+      "position": {
+        "x": -5.5,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-4-seat-6",
+      "type": "seat",
+      "position": {
+        "x": -4.75,
+        "y": 0,
+        "z": -6.701
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.618,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-5",
+      "type": "model",
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.15,
+        "y": 1,
+        "z": 1.15
+      },
+      "props": {
+        "asset": "card-table",
+        "game": "connect-clues"
+      },
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-5-seat-1",
+      "type": "seat",
+      "position": {
+        "x": 4.75,
+        "y": 0,
+        "z": -6.701
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.618,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-5-seat-2",
+      "type": "seat",
+      "position": {
+        "x": 5.5,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-5-seat-3",
+      "type": "seat",
+      "position": {
+        "x": 4.75,
+        "y": 0,
+        "z": -9.299
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.524,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-5-seat-4",
+      "type": "seat",
+      "position": {
+        "x": 3.25,
+        "y": 0,
+        "z": -9.299
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.524,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-5-seat-5",
+      "type": "seat",
+      "position": {
+        "x": 2.5,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-5-seat-6",
+      "type": "seat",
+      "position": {
+        "x": 3.25,
+        "y": 0,
+        "z": -6.701
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.618,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-6",
+      "type": "model",
+      "position": {
+        "x": 11,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.15,
+        "y": 1,
+        "z": 1.15
+      },
+      "props": {
+        "asset": "card-table",
+        "game": "connect-clues"
+      },
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-6-seat-1",
+      "type": "seat",
+      "position": {
+        "x": 11.75,
+        "y": 0,
+        "z": -6.701
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.618,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-6-seat-2",
+      "type": "seat",
+      "position": {
+        "x": 12.5,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-6-seat-3",
+      "type": "seat",
+      "position": {
+        "x": 11.75,
+        "y": 0,
+        "z": -9.299
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.524,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-6-seat-4",
+      "type": "seat",
+      "position": {
+        "x": 10.25,
+        "y": 0,
+        "z": -9.299
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.524,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-6-seat-5",
+      "type": "seat",
+      "position": {
+        "x": 9.5,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "gh-clue-table-6-seat-6",
+      "type": "seat",
+      "position": {
+        "x": 10.25,
+        "y": 0,
+        "z": -6.701
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.618,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-house"
+    },
+    {
+      "id": "game-rather-sconce-l1",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": -3.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-sconce-r1",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": -3.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-sconce-l2",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": 0.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-sconce-r2",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": 0.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-sconce-l3",
+      "type": "model",
+      "position": {
+        "x": -9,
+        "y": 2,
+        "z": 4.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-sconce-r3",
+      "type": "model",
+      "position": {
+        "x": 9,
+        "y": 2,
+        "z": 4.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.2,
+        "y": 1.2,
+        "z": 1.2
+      },
+      "props": {
+        "asset": "wall-sconce"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-tree",
+      "type": "model",
+      "position": {
+        "x": 7.4,
+        "y": 0,
+        "z": 5.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.1,
+        "y": 1.1,
+        "z": 1.1
+      },
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-tree-2",
+      "type": "model",
+      "position": {
+        "x": -7.4,
+        "y": 0,
+        "z": 5.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.1,
+        "y": 1.1,
+        "z": 1.1
+      },
+      "props": {
+        "asset": "tree-decorated-snow"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-podium",
+      "type": "podium",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -5.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {},
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-screen",
+      "type": "screen",
+      "position": {
+        "x": 0,
+        "y": 1.75,
+        "z": -7.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "width": 6.4,
+        "height": 3.6
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-rules",
+      "type": "bulletin",
+      "position": {
+        "x": -8.85,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "title": "How to play Would You Rather",
+        "file": "/samples/game-rather.svg",
+        "fileType": "image"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-rug-a",
+      "type": "model",
+      "position": {
+        "x": -4,
+        "y": 0.02,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "props": {
+        "asset": "rug-noot"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-rug-b",
+      "type": "model",
+      "position": {
+        "x": 4,
+        "y": 0.02,
+        "z": 0.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 1.6
+      },
+      "props": {
+        "asset": "rug-noot-snow"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-bean-a1",
+      "type": "model",
+      "position": {
+        "x": -5.6,
+        "y": 0,
+        "z": -1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.5,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "beanbag-purple"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-bean-a2",
+      "type": "model",
+      "position": {
+        "x": -3,
+        "y": 0,
+        "z": 2.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.6,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "beanbag-purple"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-bean-b1",
+      "type": "model",
+      "position": {
+        "x": 5.6,
+        "y": 0,
+        "z": -1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.5,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "beanbag-teal"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-bean-b2",
+      "type": "model",
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 2.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.6,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "beanbag-teal"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-bookshelf",
+      "type": "model",
+      "position": {
+        "x": 8.79,
+        "y": 0,
+        "z": 1.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.571,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "bookshelf"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-planter",
+      "type": "model",
+      "position": {
+        "x": -7.6,
+        "y": 0,
+        "z": -6.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "planter"
+      },
+      "parent": "game-rather"
+    },
+    {
+      "id": "game-rather-planter-2",
+      "type": "model",
+      "position": {
+        "x": 7.6,
+        "y": 0,
+        "z": -6.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "props": {
+        "asset": "planter"
+      },
+      "parent": "game-rather"
     }
   ],
   "version": 1,

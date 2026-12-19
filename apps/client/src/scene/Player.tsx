@@ -18,7 +18,7 @@ import { SELF } from "../av/overhead";
 import { Nameplate } from "../character/Nameplate";
 import type { Control } from "../game/controls";
 import { requestRelease, showNotice } from "../game/components";
-import { interact, useInteractStore } from "../game/interact";
+import { interact, viewerOpen } from "../game/interact";
 import { useMapStore } from "../map/mapStore";
 import { localPlayer } from "../game/playerRef";
 import { useGameStore } from "../game/store";
@@ -70,7 +70,7 @@ export function Player() {
     const offSit = subscribeKeys(
       (s) => s.sit,
       (pressed) => {
-        if (!pressed || useInteractStore.getState().viewing) return;
+        if (!pressed || viewerOpen()) return;
         // On a podium / seat, C stands up (leaves it) like E does.
         if (localPlayer.usingComponent) requestRelease();
         else localPlayer.sitting = !localPlayer.sitting;
@@ -103,7 +103,7 @@ export function Player() {
     }
 
     // While a bulletin is open, the keyboard belongs to the viewer.
-    const k = useInteractStore.getState().viewing ? NO_KEYS : getKeys();
+    const k = viewerOpen() ? NO_KEYS : getKeys();
     // Camera looks from +Z toward -Z with no yaw, so "forward" is world -Z.
     move.set(Number(k.right) - Number(k.left), 0, Number(k.backward) - Number(k.forward));
     const wantsMove = move.lengthSq() > 0;

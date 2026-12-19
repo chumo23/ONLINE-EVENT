@@ -32,6 +32,7 @@ import { isDevBotToken, roleOf, userFromToken } from "../accounts";
 import { LIVEKIT_ROOM, createLiveKitToken, livekitPublicUrl } from "../livekit";
 import { getMap, mapEvents, type LoadedMap } from "../map";
 import { settingsEvents } from "../settings";
+import { GAME_TICK_MS, MiniGames } from "./minigames";
 import { AppearanceState, EventRoomState, PlayerState } from "./schema";
 
 const { network, movement } = defaultConfig;
@@ -52,6 +53,8 @@ const RELOCATE_RANDOM = () => 0.5;
 export class EventRoom extends Room {
   maxClients = network.maxPlayersPerRoom;
   state = new EventRoomState();
+  /** Party games in game rooms (membership comes from players' buildingId). */
+  private games = new MiniGames({ clients: this.clients, players: this.state.players });
 
   /** Server time of each player's last accepted move (ms). */
   private lastMoveAt = new Map<string, number>();
@@ -85,6 +88,8 @@ export class EventRoom extends Room {
     this.setPatchRate(1000 / network.serverPatchHz);
     mapEvents.on("published", this.onPublished);
     settingsEvents.on("changed", this.onSettings);
+    this.onMessage(MessageType.game, (client, message: unknown) => this.games.onAction(client, message));
+    this.clock.setInterval(() => this.games.update(), GAME_TICK_MS);
 
     this.onMessage(MessageType.move, (client, message: unknown) => {
       const player = this.state.players.get(client.sessionId);
@@ -144,6 +149,15 @@ export class EventRoom extends Room {
           client.send(MessageType.roomFull, full);
           return;
         }
+      }
+      // The client is somewhere the server didn't accept (e.g. inside a room it never walked into):
+      // put it back where the server has it, otherwise the two stay apart for good and podiums /
+      // seats / voice all follow the server's idea of where the player is.
+      if (Math.hypot(move.x - player.x, move.z - player.z) > movement.desyncDistance) {
+        const msg: TeleportedMessage = { x: player.x, y: player.y, z: player.z, resync: true };
+        client.send(MessageType.teleported, msg);
+        this.relocatedUntil.set(client.sessionId, now + RELOCATE_GRACE_MS);
+        console.log(`[room] ${player.username} was out of sync; moved back to the server's position`);
       }
       // Walked / teleported away from the podium or seat → no longer using it.
       if (shouldRelease(map.components, player.usingComponent, player)) player.usingComponent = "";

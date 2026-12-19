@@ -43,6 +43,8 @@ export function onTeleported(msg: TeleportedMessage) {
   // "step off the stage" move, which would otherwise override the teleport.
   resetSelfUsing();
   localPlayer.pendingTeleport = { x: msg.x, y: msg.y, z: msg.z };
+  // A resync is not a teleport the player asked for: it doesn't start the "Go to" cooldown.
+  if (msg.resync) return;
   useTeleportStore.setState({ pending: null, readyAt: Date.now() + defaultConfig.movement.teleportCooldownMs });
 }
 

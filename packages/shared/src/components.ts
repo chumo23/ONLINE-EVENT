@@ -6,6 +6,8 @@
  */
 import { formatUsingComponent, parseUsingComponent, type ComponentKind } from "./audio";
 import { rotateXZ, worldPosition, type InteriorLayout, type MapDocument } from "./map";
+import { defaultConfig } from "./config";
+import type { TableGameKind } from "./minigames";
 import type { Vec3 } from "./types";
 
 /** How close (m, ground plane) a player must be to start using a component. */
@@ -34,18 +36,46 @@ export interface ComponentInfo {
   useRotY: number;
   /** Where the user ends up after leaving (world). */
   exitPosition: Vec3;
+  /** Seats: the game table this seat belongs to (its team), if any. */
+  table?: string;
+}
+
+export interface GameTable {
+  id: string;
+  game: TableGameKind;
+  buildingId: string;
+  position: Vec3;
+}
+
+/** Map models marked as game tables (`props.game`), with world positions. */
+export function getGameTables(map: MapDocument, layouts: Map<string, InteriorLayout>): Map<string, GameTable> {
+  const out = new Map<string, GameTable>();
+  for (const o of map.objects) {
+    if (o.type !== "model" || !o.props.game) continue;
+    out.set(o.id, { id: o.id, game: o.props.game, buildingId: o.parent ?? "", position: worldPosition(o, layouts) });
+  }
+  return out;
 }
 
 /** All podiums and seats of the map with their world poses. */
 export function getComponents(map: MapDocument, layouts: Map<string, InteriorLayout>): Map<string, ComponentInfo> {
   const out = new Map<string, ComponentInfo>();
+  const tables = [...getGameTables(map, layouts).values()];
+  const radius = defaultConfig.minigames.connectClues.tableRadius;
   for (const o of map.objects) {
     if (o.type !== "podium" && o.type !== "seat") continue;
     const anchor = worldPosition(o, layouts);
     const rotY = o.rotation.y;
     const buildingId = o.parent ?? "";
     if (o.type === "seat") {
-      out.set(o.id, { id: o.id, kind: "seat", buildingId, anchor, usePosition: anchor, useRotY: rotY, exitPosition: anchor });
+      // The nearest game table in the same space within reach makes this seat part of its team.
+      let table: string | undefined;
+      let best = radius;
+      for (const t of tables) {
+        const d = Math.hypot(t.position.x - anchor.x, t.position.z - anchor.z);
+        if (t.buildingId === buildingId && d <= best) [table, best] = [t.id, d];
+      }
+      out.set(o.id, { id: o.id, kind: "seat", buildingId, anchor, usePosition: anchor, useRotY: rotY, exitPosition: anchor, ...(table ? { table } : {}) });
     } else {
       const back = rotateXZ(0, -PODIUM_STAND_BACK, rotY);
       const fwd = rotateXZ(0, PODIUM_EXIT_FORWARD, rotY);

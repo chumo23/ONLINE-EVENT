@@ -2,6 +2,7 @@ import { InstancedModels, InstancedSeats } from "./InstancedObjects";
 import type { InstanceTransform } from "./instancing";
 import { useFrame } from "@react-three/fiber";
 import {
+  MINIGAME_INFO,
   NPC_TALK_DISTANCE,
   USE_DISTANCE,
   mapModelAssets,
@@ -31,6 +32,7 @@ import { Interior, themeWallHeight } from "./Interior";
 import { MapModel } from "./MapModel";
 import { Podium } from "./Podium";
 import { Seat } from "./Seat";
+import { SpaceHtml } from "./SpaceHtml";
 import { Stage } from "./Stage";
 import { StageScreen } from "./StageScreen";
 import { preloadAssets } from "./modelCache";
@@ -104,7 +106,16 @@ export function MapObjectView({ o, layouts, instanced = false }: { o: MapObject;
   const pos = worldPosition(o, layouts);
   switch (o.type) {
     case "model":
-      return <MapModel asset={o.props.asset} collider={o.props.collider} position={pos} rotationY={o.rotation.y} scale={o.scale} visual={!instanced} />;
+      return (
+        <>
+          <MapModel asset={o.props.asset} collider={o.props.collider} position={pos} rotationY={o.rotation.y} scale={o.scale} visual={!instanced} />
+          {o.props.game && (
+            <SpaceHtml position={[pos.x, pos.y + 1.45, pos.z]} center zIndexRange={[10, 0]} pointerEvents="none">
+              <div className="map-label clue-table">🔍 {MINIGAME_INFO[o.props.game].title} · sit to play</div>
+            </SpaceHtml>
+          )}
+        </>
+      );
     case "building": {
       const layout = layouts.get(o.id);
       return (

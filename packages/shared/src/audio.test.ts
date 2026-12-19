@@ -238,3 +238,19 @@ describe("helpers", () => {
     expect(p.silentDistance).toBeLessThanOrEqual(p.unsubscribeDistance);
   });
 });
+
+describe("game table team (rule 2)", () => {
+  const seated = (x: number, table: string | null) => ({ ...at(x, { building: HALL, component: "seat" }), table });
+  it("people at the same table hear each other at 100%", () => {
+    expect(getAudibility(seated(0, "t1"), seated(1.5, "t1"), world)).toEqual(full);
+  });
+  it("other tables and ordinary seats stay silent", () => {
+    expect(getAudibility(seated(0, "t1"), seated(1.5, "t2"), world)).toEqual(silent);
+    expect(getAudibility(seated(0, null), seated(1.5, null), world)).toEqual(silent);
+    expect(getAudibility(at(1, { building: HALL }), seated(0, "t1"), world)).toEqual(silent);
+    expect(getAudibility(seated(0, "t1"), at(1, { building: HALL }), world)).toEqual(silent);
+  });
+  it("a podium speaker still reaches a seated team", () => {
+    expect(getAudibility(seated(0, "t1"), at(10, { building: HALL, component: "podium" }), world)).toEqual(full);
+  });
+});
