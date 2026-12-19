@@ -1,0 +1,39 @@
+# Render Blueprint: New → Blueprint → pick this repo. Free web service, no credit card.
+# Render asks for every "sync: false" value when you create it. See docs/deploy-render.md.
+services:
+  - type: web
+    name: snowtown
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/settings
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL # Neon connection string, ends with ?sslmode=require
+        sync: false
+      - key: ADMIN_EMAILS # admin Gmail address(es), comma separated
+        sync: false
+      - key: ALLOWED_EMAIL_DOMAINS
+        value: gmail.com
+      # Render's free plan blocks SMTP ports 25/465/587, so codes go through Brevo on port 2525.
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: "2525"
+      - key: SMTP_USER # Brevo → SMTP & API → SMTP login
+        sync: false
+      - key: SMTP_PASS # Brevo → SMTP & API → SMTP key
+        sync: false
+      - key: SMTP_FROM # a sender verified in Brevo, e.g. Snow Town <you@gmail.com>
+        sync: false
+      - key: LIVEKIT_URL # wss://<project>.livekit.cloud
+        sync: false
+      - key: LIVEKIT_PUBLIC_URL # same as LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false

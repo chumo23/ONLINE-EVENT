@@ -1,0 +1,42 @@
+# The host terminates HTTPS and forwards plain HTTP to $PORT (Render sets PORT, default 10000).
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:{$PORT:10000} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:{$API_PORT:2568}
+	}
+	handle /uploads/* {
+		reverse_proxy 127.0.0.1:{$API_PORT:2568}
+	}
+	# Colyseus (WebSocket), without the /colyseus prefix.
+	handle_path /colyseus/* {
+		reverse_proxy 127.0.0.1:{$SERVER_PORT:2567}
+	}
+
+	handle {
+		root * {$CLIENT_DIST:/app/apps/client/dist}
+		@hashed path_regexp ^/assets/[^/]+-[A-Za-z0-9_-]{8}\.(js|css)$
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		@models {
+			path /assets/*
+			not path_regexp ^/assets/[^/]+-[A-Za-z0-9_-]{8}\.(js|css)$
+		}
+		header @models Cache-Control "public, max-age=86400"
+		@doc not path /assets/*
+		header @doc Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(self), microphone=(self)"
+	}
+}
