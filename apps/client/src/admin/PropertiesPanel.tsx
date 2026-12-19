@@ -1,4 +1,9 @@
 import {
+  MINIGAME_INFO,
+  ROOM_GAME_KINDS,
+  TABLE_GAME_KINDS,
+  isRoomGameKind,
+  isTableGameKind,
   ASSETS,
   type AssetId,
   ASSET_CATEGORIES,
@@ -26,6 +31,7 @@ import { clearPreview, commit, deleteSelection, duplicateSelection, previewObjec
 import { Dropdown } from "./Dropdown";
 import { askConfirm } from "./ConfirmDialog";
 import { LinesField, NumberField, Section, TextField } from "./fields";
+import { fileUrl } from "../net/server";
 
 const TYPE_LABEL: Record<MapObject["type"], string> = {
   model: "Decoration",
@@ -149,6 +155,14 @@ function TypeProps({ o }: { o: MapObject }) {
               }
             />
           </label>
+          <label className="field-row" title="People sitting in the seats around this table (within 2.4 m) play this team game together">
+            <span>Table game</span>
+            <Dropdown<string>
+              value={o.props.game ?? ""}
+              options={[{ value: "", label: "None" }, ...TABLE_GAME_KINDS.map((k) => ({ value: k, label: MINIGAME_INFO[k].title }))]}
+              onChange={(g) => set({ game: isTableGameKind(g) ? g : undefined })}
+            />
+          </label>
         </>
       );
     case "building": {
@@ -210,7 +224,7 @@ function TypeProps({ o }: { o: MapObject }) {
           <TextField label="Title" value={o.props.title} maxLength={60} onCommit={(title) => set({ title })} />
           <label className="field-row">
             <span>File</span>
-            <a href={o.props.file} target="_blank" rel="noreferrer" className="file-link">
+            <a href={fileUrl(o.props.file)} target="_blank" rel="noreferrer" className="file-link">
               {o.props.fileType === "pdf" ? "📄" : "🖼️"} {o.props.file.split("/").pop()}
             </a>
           </label>
@@ -446,6 +460,14 @@ function RoomsEditor({ building }: { building: BuildingObject }) {
           <label className="field-row">
             <span>Style</span>
             <Dropdown<InteriorTheme> value={r.theme} options={THEMES.map((t) => ({ value: t.id, label: t.label }))} onChange={(theme) => edit(i, { theme })} />
+          </label>
+          <label className="field-row">
+            <span>Game</span>
+            <Dropdown<string>
+              value={r.game ?? ""}
+              options={[{ value: "", label: "None (normal room)" }, ...ROOM_GAME_KINDS.map((k) => ({ value: k, label: MINIGAME_INFO[k].title }))]}
+              onChange={(g) => edit(i, { game: isRoomGameKind(g) ? g : undefined })}
+            />
           </label>
           <div className="room-actions">
             <button className="btn" onClick={() => useAdminStore.setState({ space: r.id, selection: [] })}>

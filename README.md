@@ -37,6 +37,12 @@
 
 ---
 
+## 一键启动（Windows）
+
+装好 Node 和 PostgreSQL、填好 `.env` 后，**双击 `run.bat`**：它会自动安装套件、启动数据库和 LiveKit（最小化的视窗）、更新资料表、打包网站，然后打开 http://localhost:4173 。关掉 run.bat 的视窗（和 "Snow Town - …" 视窗）就停止。
+
+`git pull` 拿到别人改过的 `apps/server/data/map.json` 后，下次启动会自动把它发布成新版本（地图没变就不会动你在编辑器发布的版本）。
+
 ## 在自己电脑跑起来（写代码的队友）
 
 需要：Node ≥ 22、pnpm（`corepack enable`）、PostgreSQL 16、（要语音视频的话）LiveKit server。

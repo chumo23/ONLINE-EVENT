@@ -1,19 +1,22 @@
 import { EventEmitter } from "node:events";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   getComponents,
+  getGameTables,
   getInteriorLayouts,
   getWorldBounds,
   islandShape,
   parseMapDocument,
   type IslandShape,
   type ComponentInfo,
+  type GameTable,
   type InteriorLayout,
   type MapDocument,
   type Rect,
 } from "@ves/shared";
-import { db } from "./db";
+import { data } from "./data";
 
 /**
  * The published map players see. Stored in PostgreSQL (MapRelease, newest wins);
@@ -30,6 +33,8 @@ export interface LoadedMap {
   island: IslandShape;
   /** Podiums and seats with their world poses. */
   components: Map<string, ComponentInfo>;
+  /** Game tables (team games for whoever sits around them). */
+  tables: Map<string, GameTable>;
 }
 
 /** Emits "published" (next: LoadedMap, prev: LoadedMap) after an admin publishes. */
@@ -47,6 +52,7 @@ function prepare(doc: MapDocument, version: number, publishedAt: Date | null): L
     bounds: getWorldBounds(doc, layouts),
     island: islandShape(doc.groundHalfSize),
     components: getComponents(doc, layouts),
+    tables: getGameTables(doc, layouts),
   };
 }
 
@@ -63,13 +69,28 @@ export function getMap(): LoadedMap {
   return current;
 }
 
-/** Loads the newest release; on an empty database, imports the seed file first. */
+const SEED_HASH_KEY = "mapSeedHash";
+
+/**
+ * Loads the newest release. The seed file (data/map.json, shared through git) is imported as a
+ * new release when the database is empty or when the file changed since it was last imported
+ * (e.g. after a `git pull` brought a teammate's map). Maps published in the editor are kept
+ * as long as the file stays the same.
+ */
 export async function loadMap(): Promise<LoadedMap> {
-  let latest = await db.mapRelease.findFirst({ orderBy: { version: "desc" } });
-  if (!latest) {
-    const doc = parseOrThrow(JSON.parse(readFileSync(SEED_FILE, "utf8")), SEED_FILE);
-    latest = await db.mapRelease.create({ data: { doc: doc as unknown as object } });
-    console.log(`[map]  imported ${SEED_FILE} as version ${latest.version}`);
+  let latest = await data.maps.latest();
+  const raw = readFileSync(SEED_FILE, "utf8");
+  const hash = createHash("sha256").update(raw).digest("hex");
+  const seen = (await data.settings.get([SEED_HASH_KEY])).get(SEED_HASH_KEY);
+  if (!latest || seen !== hash) {
+    const doc = parseOrThrow(JSON.parse(raw), SEED_FILE);
+    if (!latest || !isSameMap(doc, latest.doc as unknown as MapDocument)) {
+      latest = await data.maps.release(doc);
+      // The editor starts from the imported map (an unpublished draft is replaced).
+      await saveDraft(doc);
+      console.log(`[map]  imported ${SEED_FILE} as version ${latest.version} (the file changed)`);
+    }
+    await data.settings.set(SEED_HASH_KEY, hash);
   }
   current = prepare(parseOrThrow(latest.doc, `release ${latest.version}`), latest.version, latest.createdAt);
   return current;
@@ -77,14 +98,12 @@ export async function loadMap(): Promise<LoadedMap> {
 
 /** The editor's draft (falls back to the published map). */
 export async function getDraft(): Promise<MapDocument> {
-  const row = await db.mapDraft.findUnique({ where: { id: "main" } });
-  return (row?.doc as unknown as MapDocument | undefined) ?? getMap().doc;
+  return ((await data.maps.draft()) as MapDocument | null) ?? getMap().doc;
 }
 
 /** Drafts may be work in progress, so only the overall shape is checked here. */
 export async function saveDraft(doc: MapDocument) {
-  const json = doc as unknown as object;
-  await db.mapDraft.upsert({ where: { id: "main" }, create: { id: "main", doc: json }, update: { doc: json } });
+  await data.maps.saveDraft(doc);
 }
 
 /** Validates the draft, stores it as a new release and switches every player to it. */
@@ -92,7 +111,7 @@ export async function publishDraft(): Promise<{ map: LoadedMap | null; errors: s
   const draft = await getDraft();
   const { map, errors } = parseMapDocument(draft);
   if (!map) return { map: null, errors };
-  const row = await db.mapRelease.create({ data: { doc: map as unknown as object } });
+  const row = await data.maps.release(map);
   const prev = getMap();
   current = prepare(map, row.version, row.createdAt);
   mapEvents.emit("published", current, prev);

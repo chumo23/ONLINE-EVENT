@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { closeViewer, useInteractStore } from "../game/interact";
 import type { LoadedPdf } from "./pdfRenderer";
+import { fileUrl } from "../net/server";
 
 function PdfView({ url }: { url: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -83,7 +84,8 @@ export function BulletinViewer() {
   }, [board]);
 
   if (!board) return null;
-  const { title, file, fileType } = board.props;
+  const { title, fileType } = board.props;
+  const file = fileUrl(board.props.file);
   return (
     <div className="viewer" role="dialog" aria-label={title} onClick={(e) => e.target === e.currentTarget && closeViewer()}>
       <div className="viewer-header">

@@ -33,6 +33,12 @@ async function startGame() {
   // Dev-only: tweak tunables live from the console (e.g. __config.camera.offset.y = 40).
   if (import.meta.env.DEV) (window as unknown as { __config: unknown }).__config = defaultConfig;
 
-  const debug = import.meta.env.DEV && new URLSearchParams(location.search).get("debug") === "characters";
-  root.render(<StrictMode>{debug ? <CharacterDebug /> : <App />}</StrictMode>);
+  const debug = import.meta.env.DEV ? new URLSearchParams(location.search).get("debug") : null;
+  if (debug === "minigames") {
+    // Dev-only preview of the party game panels with pretend players.
+    const { MiniGameDebug } = await import("./debug/MiniGameDebug");
+    root.render(<StrictMode><MiniGameDebug /></StrictMode>);
+    return;
+  }
+  root.render(<StrictMode>{debug === "characters" ? <CharacterDebug /> : <App />}</StrictMode>);
 }

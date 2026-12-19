@@ -24,7 +24,8 @@ export function createLiveKitToken(identity: string, name: string): Promise<stri
     roomJoin: true,
     canSubscribe: true,
     canPublish: true,
-    canPublishSources: [TrackSource.MICROPHONE, TrackSource.CAMERA],
+    // Anyone may publish a screen, but other clients only subscribe to the podium speaker's.
+    canPublishSources: [TrackSource.MICROPHONE, TrackSource.CAMERA, TrackSource.SCREEN_SHARE, TrackSource.SCREEN_SHARE_AUDIO],
     canPublishData: false,
     canUpdateOwnMetadata: false,
   });

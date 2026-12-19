@@ -9,32 +9,46 @@ import { adminRoutes } from "./admin/routes";
 import { getMap, loadMap } from "./map";
 import { EventRoom } from "./rooms/EventRoom";
 import { getSettings, loadSettings } from "./settings";
+import { backendName } from "./data";
+import { colyseusAwareServer } from "./colyseusProxy";
 import { MIME_BY_EXT, storage } from "./storage";
 
 /**
  * Two listeners in one process:
  * - Colyseus (realtime rooms) on SERVER_PORT. Colyseus takes over every HTTP request
  *   of the server it is attached to, so it gets its own port instead of sharing Fastify's.
- * - Fastify (REST API) on API_PORT.
- * In development the Vite dev server proxies /colyseus and /api to these, so the
- * browser (and a cloudflared tunnel) only ever talks to one origin.
+ * - Fastify (REST API) on API_PORT, which also passes /colyseus/* on to Colyseus
+ *   (colyseusProxy.ts), so the whole server works behind one port.
+ * Locally the Vite server proxies /colyseus and /api, so the browser only talks to one origin.
+ * On a host that gives one port in PORT (Railway, Render), the API listens there and Colyseus
+ * stays private on 127.0.0.1.
  */
+const hostedPort = process.env.PORT ? Number(process.env.PORT) : null;
 const gamePort = Number(process.env.SERVER_PORT ?? 2567);
-const apiPort = Number(process.env.API_PORT ?? 2568);
-const clientOrigin = process.env.CLIENT_ORIGIN ?? "http://localhost:5173";
+const apiPort = hostedPort ?? Number(process.env.API_PORT ?? 2568);
+const gameHost = hostedPort ? "127.0.0.1" : "0.0.0.0";
+/** Sites allowed to call the API from the browser (comma separated, e.g. the Vercel address). */
+const clientOrigins = (process.env.CLIENT_ORIGIN ?? "http://localhost:5173")
+  .split(",")
+  .map((o) => o.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
 
 // ---------- REST API ----------
-const api = Fastify({ logger: false });
-await api.register(cors, { origin: clientOrigin });
+const api = Fastify({ logger: false, serverFactory: colyseusAwareServer(gamePort) });
+await api.register(cors, { origin: clientOrigins.includes("*") ? true : clientOrigins });
 api.get("/health", async () => ({ ok: true, time: new Date().toISOString() }));
 api.get("/api/health", async () => ({ ok: true, time: new Date().toISOString() }));
-// Map and admin settings come from PostgreSQL (fail fast if it is not reachable).
+// Map and admin settings come from the data store (fail fast if it is not reachable).
 try {
   const map = await loadMap();
   await loadSettings();
-  console.log(`[map]  "${map.doc.name}" v${map.version}: ${map.doc.objects.length} objects, ${map.layouts.size} enterable buildings`);
+  console.log(`[map]  "${map.doc.name}" v${map.version} (${backendName}): ${map.doc.objects.length} objects, ${map.layouts.size} enterable buildings`);
 } catch (err) {
-  console.error("[db]   could not load the map from PostgreSQL. Is it running? (pnpm db, or docker compose up -d postgres)");
+  console.error(
+    backendName === "firebase"
+      ? "[db]   could not load the map from Firebase. Check FIREBASE_SERVICE_ACCOUNT in .env and that Firestore is enabled in the Firebase console."
+      : "[db]   could not load the map from PostgreSQL. Is it running? (pnpm db, or docker compose up -d postgres)",
+  );
   console.error(err);
   process.exit(1);
 }
@@ -73,14 +87,14 @@ api.get("/uploads/:key", async (req, reply) => {
 });
 
 // ---------- Realtime ----------
-const game = new Server({ transport: new WebSocketTransport(), greet: false });
+const game = new Server({ transport: new WebSocketTransport({ maxPayload: 64 * 1024 }), greet: false });
 game.define(ROOM_NAME, EventRoom);
 
 try {
   await api.listen({ port: apiPort, host: "0.0.0.0" });
   console.log(`[api]  Fastify listening on :${apiPort}`);
   console.log(`[api]  uploads: ${storage.describe()}`);
-  await game.listen(gamePort, "0.0.0.0");
+  await game.listen(gamePort, gameHost);
   console.log(`[game] Colyseus listening on :${gamePort}, room "${ROOM_NAME}"`);
 } catch (err) {
   console.error(err);

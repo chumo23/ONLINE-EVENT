@@ -15,3 +15,5 @@ export * from "./auth";
 export * from "./minimap";
 export * from "./npc";
 export * from "./ambience";
+export * from "./minigames";
+export * from "./clueCases";

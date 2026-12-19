@@ -8,6 +8,7 @@
  * the player into the room. Which building a player is in is derived from their
  * position (buildingAt), on both client and server, so it cannot be spoofed.
  */
+import { isRoomGameKind, isTableGameKind, type RoomGameKind, type TableGameKind } from "./minigames";
 import { npcLookIds } from "./npc";
 import { isAssetId, type AssetId, type ColliderKind } from "./assets";
 import { islandHalfExtent, islandShape } from "./island";
@@ -30,7 +31,12 @@ export interface MapObjectBase {
 
 export interface ModelObject extends MapObjectBase {
   type: "model";
-  props: { asset: AssetId; collider?: ColliderKind };
+  props: {
+    asset: AssetId;
+    collider?: ColliderKind;
+    /** A game table: whoever sits in the seats around it plays this team game (`minigames.ts`). */
+    game?: TableGameKind;
+  };
 }
 
 export type InteriorTheme = "cafe" | "shop" | "gallery" | "hall" | "arcade";
@@ -50,6 +56,8 @@ export interface RoomProps {
   capacity?: number;
   /** Door position in the lobby (relative to the lobby floor centre). Default: spread along the back wall. */
   door?: { x: number; z: number };
+  /** Party game everyone in this room plays together (`minigames.ts`). */
+  game?: RoomGameKind;
 }
 
 export interface InteriorProps {
@@ -216,6 +224,7 @@ export function parseMapDocument(input: unknown): MapParseResult {
       case "model":
         if (!isAssetId(p.asset)) errors.push(`${at}: unknown asset ${String(p.asset)}`);
         if (p.collider !== undefined && !COLLIDERS.includes(p.collider as ColliderKind)) errors.push(`${at}: bad collider`);
+        if (p.game !== undefined && !isTableGameKind(p.game)) errors.push(`${at}: unknown table game`);
         break;
       case "building": {
         if (!isText(p.name, 40)) errors.push(`${at}: name missing`);
@@ -244,6 +253,7 @@ export function parseMapDocument(input: unknown): MapParseResult {
                 if (room.capacity !== undefined && (!Number.isInteger(room.capacity) || (room.capacity as number) < 1 || (room.capacity as number) > 200)) {
                   errors.push(`${rat}: capacity must be a whole number 1-200`);
                 }
+                if (room.game !== undefined && !isRoomGameKind(room.game)) errors.push(`${rat}: unknown game`);
                 if (room.door !== undefined && (!isObj(room.door) || !isNum(room.door.x) || !isNum(room.door.z))) errors.push(`${rat}: bad door`);
               });
           }
@@ -359,6 +369,8 @@ export interface InteriorLayout {
   parentId?: string;
   /** For a room: most players allowed in at once. */
   capacity?: number;
+  /** For a room: the party game played in it. */
+  game?: RoomGameKind;
 }
 
 /**
@@ -420,6 +432,7 @@ export function getInteriorLayouts(map: MapDocument): Map<string, InteriorLayout
       entrySpawn: { x: origin.x, y: 0, z: origin.z + depth / 2 - INSIDE_SPAWN_INSET },
       parentId: b.id,
       capacity: room.capacity,
+      game: room.game,
     });
   });
   return out;

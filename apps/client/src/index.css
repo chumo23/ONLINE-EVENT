@@ -331,6 +331,7 @@ body {
   font-weight: 600;
   pointer-events: none;
 }
+.map-label.clue-table { background: #f3e2bd; color: #5e3c22; font-size: 12px; box-shadow: 0 0 0 2px #b9854d; }
 .map-label.podium {
   background: #c4323a;
   color: #fff;
@@ -1441,3 +1442,53 @@ body {
 .rooms-editor h4 { margin: 4px 0 0; font-size: 13px; }
 .room-card { border: 1px solid rgba(120, 130, 160, 0.35); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
 .room-actions { display: flex; gap: 6px; justify-content: space-between; }
+
+/* ---------- Podium screen sharing ---------- */
+.av-button.on.share { background: #c0392b; }
+.watch-screen {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  top: 156px;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(20, 40, 77, 0.92);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.watch-screen b { color: #ffd76a; }
+.watch-screen:hover { background: rgba(36, 70, 122, 0.95); }
+.screen-share-view video:first-child {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #000;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+.screen-share-cam {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: min(22%, 260px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #d8ad48;
+  background: #000;
+}
+.screen-share-view.camera-only video:first-child { width: min(100%, 1280px); aspect-ratio: 4 / 3; transform: scaleX(1); }
+.stage-mic { margin-left: 12px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, 0.15); }
+.stage-mic.on { background: rgba(47, 143, 91, 0.85); }
+.stage-mic.speaking { background: #2f8f5b; box-shadow: 0 0 0 3px rgba(110, 230, 150, 0.6); animation: stage-talk 0.9s ease-in-out infinite; }
+.stage-mic.off { background: rgba(192, 57, 43, 0.85); }
+@keyframes stage-talk { 50% { box-shadow: 0 0 0 6px rgba(110, 230, 150, 0.25); } }
+.stage-namecard { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fff; text-align: center; }
+.stage-namecard b { font-size: 28px; }
+.stage-namecard span:last-child { color: #cfe0ff; }
+.stage-avatar { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: #24467a; border: 4px solid #d8ad48; font-size: 56px; font-weight: 800; }

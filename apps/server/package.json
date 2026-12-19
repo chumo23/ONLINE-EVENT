@@ -13,7 +13,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:generate": "prisma generate",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "data:copy-to-firebase": "tsx scripts/copy-to-firebase.ts"
   },
   "dependencies": {
     "@colyseus/core": "^0.18.30",

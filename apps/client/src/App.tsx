@@ -11,6 +11,7 @@ import { ErrorBoundary, FatalScreen, hasWebGL } from "./ui/ErrorBoundary";
 import { LoadingScreen } from "./ui/LoadingScreen";
 import { useState } from "react";
 import { BulletinViewer } from "./ui/BulletinViewer";
+import { MiniGamePanel } from "./ui/minigames/MiniGamePanel";
 import { Hud } from "./ui/Hud";
 import { qualitySettings, stepQuality, useQualityStore } from "./game/quality";
 import { PerfStats, statsEnabled } from "./scene/PerfStats";
@@ -63,6 +64,7 @@ export function App() {
       <Multiplayer />
       <Hud />
       <BulletinViewer />
+      <MiniGamePanel />
     </KeyboardControls>
   );
 }

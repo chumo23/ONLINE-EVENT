@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<rect width="900" height="1200" fill="#24476b"/>
+<rect x="40" y="40" width="820" height="1120" rx="28" fill="none" stroke="#ffd98a" stroke-width="10" stroke-dasharray="30 20"/>
+<text x="450" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="110" text-anchor="middle">🕵️</text>
+<text x="450" y="290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="70" font-weight="800" fill="#fff" text-anchor="middle">Two Truths, One Lie</text>
+<text x="450" y="350" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="600" fill="#ffd98a" text-anchor="middle">Everyone plays · cosy &amp; chatty</text>
+<text x="100" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea" xml:space="preserve">1. Write 3 things about yourself:</text>
+<text x="100" y="514" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea" xml:space="preserve">   2 true, 1 made up (90 s).</text>
+<text x="100" y="588" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea" xml:space="preserve">2. One by one, everyone is the</text>
+<text x="100" y="662" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea" xml:space="preserve">   storyteller. Others have 30 s</text>
+<text x="100" y="736" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea" xml:space="preserve">   to vote for the lie.</text>
+<text x="100" y="810" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea" xml:space="preserve">3. Spot the lie: +100 points.</text>
+<text x="100" y="884" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea" xml:space="preserve">   Storyteller: +50 per person</text>
+<text x="100" y="958" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea" xml:space="preserve">   fooled. Then tell the stories!</text>
+<text x="100" y="1032" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#fff8ea" xml:space="preserve">Keep it light, nothing too personal.</text>
+<text x="450" y="1120" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="600" fill="#ffd98a" text-anchor="middle">The game opens when you walk in</text>
+</svg>

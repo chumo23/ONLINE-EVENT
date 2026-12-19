@@ -1,4 +1,4 @@
-import type { LiveKitGrantMessage } from "@ves/shared";
+import { defaultConfig, type LiveKitGrantMessage } from "@ves/shared";
 import {
   ConnectionState,
   MediaDeviceFailure,
@@ -34,6 +34,8 @@ interface VoiceState {
   error: string | null;
   micOn: boolean;
   camOn: boolean;
+  /** Sharing this computer's screen (only offered on a podium). */
+  screenOn: boolean;
   /** Mic/camera toggle in progress (waiting for the permission prompt, etc.). */
   busy: boolean;
   /** Last mic/camera failure, shown in the HUD as a help card. */
@@ -48,6 +50,7 @@ export const useVoiceStore = create<VoiceState>()(() => ({
   error: null,
   micOn: false,
   camOn: false,
+  screenOn: false,
   busy: false,
   deviceError: null,
   permissions: { mic: "unknown", cam: "unknown" },
@@ -123,7 +126,7 @@ export function classifyDeviceError(err: unknown): DeviceReason {
 export async function connectVoice(grant: LiveKitGrantMessage) {
   disconnectVoice();
   const set = useVoiceStore.setState;
-  set({ status: "connecting", error: null, micOn: false, camOn: false, deviceError: null });
+  set({ status: "connecting", error: null, micOn: false, camOn: false, screenOn: false, deviceError: null });
 
   const r = new Room({
     adaptiveStream: true, // only receive the video resolution the billboard actually needs
@@ -147,6 +150,10 @@ export async function connectVoice(grant: LiveKitGrantMessage) {
     audioElements.get(track)?.remove();
     audioElements.delete(track);
   });
+  // The browser's own "Stop sharing" bar ends the screen track without going through toggleScreen.
+  r.on(RoomEvent.LocalTrackUnpublished, (pub) => {
+    if (pub.source === Track.Source.ScreenShare) set({ screenOn: false });
+  });
   r.on(RoomEvent.AudioPlaybackStatusChanged, () => set({ canPlayAudio: r.canPlaybackAudio }));
   r.on(RoomEvent.ConnectionStateChanged, (state) => {
     if (room !== r) return;
@@ -155,7 +162,7 @@ export async function connectVoice(grant: LiveKitGrantMessage) {
   });
   r.on(RoomEvent.Disconnected, () => {
     if (room !== r) return;
-    set({ status: "error", error: "Voice service disconnected", micOn: false, camOn: false });
+    set({ status: "error", error: "Voice service disconnected", micOn: false, camOn: false, screenOn: false });
   });
 
   try {
@@ -174,7 +181,7 @@ export function disconnectVoice() {
   room = null;
   if (r) void r.disconnect();
   audioRoot?.replaceChildren();
-  useVoiceStore.setState({ status: "off", error: null, micOn: false, camOn: false, busy: false });
+  useVoiceStore.setState({ status: "off", error: null, micOn: false, camOn: false, screenOn: false, busy: false });
 }
 
 async function toggle(kind: "mic" | "cam") {
@@ -196,6 +203,29 @@ async function toggle(kind: "mic" | "cam") {
     useVoiceStore.setState({ busy: false });
   }
 }
+
+/** Screen sharing needs getDisplayMedia (desktop browsers; not phones). */
+export const canShareScreen = () => typeof navigator !== "undefined" && !!navigator.mediaDevices?.getDisplayMedia;
+
+/** Start/stop sharing this computer's screen (with its audio, where the browser offers it). */
+export async function setScreenShare(on: boolean) {
+  const r = room;
+  const state = useVoiceStore.getState();
+  if (!r || state.status !== "connected" || state.busy || state.screenOn === on) return;
+  useVoiceStore.setState({ busy: true });
+  try {
+    const { width, height, frameRate } = defaultConfig.performance.screenShare;
+    await r.localParticipant.setScreenShareEnabled(on, { audio: true, contentHint: "detail", resolution: { width, height, frameRate } });
+    useVoiceStore.setState({ screenOn: on });
+  } catch (err) {
+    // Cancelling the browser's "choose what to share" dialog lands here too: nothing to report.
+    console.warn("[voice] screen share failed", err);
+    useVoiceStore.setState({ screenOn: r.localParticipant.isScreenShareEnabled });
+  } finally {
+    useVoiceStore.setState({ busy: false });
+  }
+}
+export const toggleScreen = () => setScreenShare(!useVoiceStore.getState().screenOn);
 
 export const dismissDeviceError = () => useVoiceStore.setState({ deviceError: null });
 
