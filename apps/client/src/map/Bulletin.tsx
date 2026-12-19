@@ -5,6 +5,7 @@ import type { BulletinObject, Vec3 } from "@ves/shared";
 import { Component, Suspense, useMemo, type ReactNode } from "react";
 import { CanvasTexture, SRGBColorSpace } from "three";
 import { getToonGradient } from "../scene/toon";
+import { fileUrl } from "../net/server";
 
 const BOARD_W = 1.7;
 const BOARD_H = 1.2;
@@ -57,7 +58,8 @@ class FaceBoundary extends Component<{ children: ReactNode; url: string }, { fai
 
 /** A bulletin board on two posts; its face shows the image (or a PDF card). */
 export function Bulletin({ board, position }: { board: BulletinObject; position: Vec3 }) {
-  const { title, file, fileType } = board.props;
+  const { title, fileType } = board.props;
+  const file = fileUrl(board.props.file);
   const pdf = useMemo(() => (fileType === "pdf" ? pdfTexture(title) : null), [fileType, title]);
   const toon = getToonGradient();
 

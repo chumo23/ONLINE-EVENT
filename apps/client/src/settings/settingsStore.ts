@@ -1,5 +1,6 @@
 import { DEFAULT_EVENT, defaultConfig, type EventInfo, type ProximityConfig, type PublicSettings } from "@ves/shared";
 import { create } from "zustand";
+import { serverUrl } from "../net/server";
 
 /**
  * Admin-editable settings (event info, distance falloff), from GET /api/settings.
@@ -18,7 +19,7 @@ export const useSettingsStore = create<SettingsState>()(() => ({
 
 export async function loadSettings() {
   try {
-    const res = await fetch("/api/settings", { cache: "no-cache" });
+    const res = await fetch(serverUrl("/api/settings"), { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const s = (await res.json()) as PublicSettings;
     useSettingsStore.setState({ event: s.event, proximity: s.proximity });

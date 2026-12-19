@@ -31,6 +31,7 @@ import { clearPreview, commit, deleteSelection, duplicateSelection, previewObjec
 import { Dropdown } from "./Dropdown";
 import { askConfirm } from "./ConfirmDialog";
 import { LinesField, NumberField, Section, TextField } from "./fields";
+import { fileUrl } from "../net/server";
 
 const TYPE_LABEL: Record<MapObject["type"], string> = {
   model: "Decoration",
@@ -223,7 +224,7 @@ function TypeProps({ o }: { o: MapObject }) {
           <TextField label="Title" value={o.props.title} maxLength={60} onCommit={(title) => set({ title })} />
           <label className="field-row">
             <span>File</span>
-            <a href={o.props.file} target="_blank" rel="noreferrer" className="file-link">
+            <a href={fileUrl(o.props.file)} target="_blank" rel="noreferrer" className="file-link">
               {o.props.fileType === "pdf" ? "📄" : "🖼️"} {o.props.file.split("/").pop()}
             </a>
           </label>

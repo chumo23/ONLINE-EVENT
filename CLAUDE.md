@@ -98,6 +98,7 @@
   - 视频上限：`@ves/shared/video.ts` 的 `pickVisibleVideos`（讲台优先、最近优先、1.5 m 迟滞）；`ProximityAV` 只订阅被选中的人的 camera track，其他人名牌显示 📷（`.cam-capped`）。
   - 画质：`game/quality.ts`（high/medium/low，drei `PerformanceMonitor` 自动升降，触控装置预设 medium）；`?quality=` 固定、`?stats` 显示 FPS/draw calls（`scene/PerfStats.tsx`，注意 useFrame 不能用正 priority，否则 R3F 停止自动 render）。
   - 载入画面 `ui/LoadingScreen.tsx`（drei `useProgress`，地图一载入就 `preloadAssets`）；`ui/ErrorBoundary.tsx`（WebGL 检查、render 错误、context lost）。镜头/麦克风失败分类在 `voice.ts` 的 `classifyDeviceError`，说明卡片 `ui/DeviceHelp.tsx`，`navigator.permissions` 监听权限变化。
+  - **拆开部署（网页 Vercel + 服务器 Railway）**：见 `docs/deploy-vercel-railway.md`。client 所有请求经 `src/net/server.ts`（`serverUrl` / `fileUrl` / `colyseusEndpoint`），build 时设 `VITE_SERVER_URL` 就直连服务器，没设就同 origin（本机照旧）。服务器 API 端口也转发 `/colyseus/*`（含 WebSocket，`colyseusProxy.ts` 用 Fastify `serverFactory`）；有 `PORT` 时 API 听 `PORT`、Colyseus 只绑 127.0.0.1。`CLIENT_ORIGIN` 可逗号分隔多个。Firebase key 可用 `FIREBASE_SERVICE_ACCOUNT_JSON`（`data/firebaseKey.ts`）。Railway 用根目录 `railway.json` → `deploy/railway.Dockerfile`；Vercel 用 `apps/client/vercel.json`（Root Directory = `apps/client`，SPA fallback）。2026-12-19 本机模拟过：单端口 + key 环境变量 + 跨 origin 网页 + bot 经 /colyseus 连线、干净副本跑过 Vercel 与 Railway 的 install/build/start。**还没在真的 Vercel/Railway 上部署过。**
   - 部署：见 `docs/deployment.md`；`deploy/`（Dockerfile 两个 target：server / web(Caddy)、Caddyfile、docker-compose.prod.yml、livekit.yaml、.env.production.example）。**这些还没在真服务器上验证过。**
 
 ## UI language & editor picking (after stage 8)

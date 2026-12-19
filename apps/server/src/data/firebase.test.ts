@@ -172,3 +172,25 @@ describe("Firestore REST requests", () => {
     await expect(fs.commit([{ set: "users/x", data: {}, mustNotExist: true }])).rejects.toMatchObject({ status: "ALREADY_EXISTS" });
   });
 });
+
+describe("Firebase key from the environment", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const key = { type: "service_account", project_id: "p1", client_email: "x@p1.iam.gserviceaccount.com", private_key: "-----BEGIN PRIVATE KEY-----\nAAA\n-----END PRIVATE KEY-----\n" };
+
+  it("reads the key JSON, its base64, and fixes escaped line breaks", async () => {
+    const { loadServiceAccount } = await import("./firebaseKey");
+    vi.stubEnv("FIREBASE_SERVICE_ACCOUNT", "");
+    vi.stubEnv("FIREBASE_SERVICE_ACCOUNT_JSON", JSON.stringify(key));
+    expect(loadServiceAccount()).toEqual({ project_id: "p1", client_email: key.client_email, private_key: key.private_key });
+    vi.stubEnv("FIREBASE_SERVICE_ACCOUNT_JSON", Buffer.from(JSON.stringify(key)).toString("base64"));
+    expect(loadServiceAccount()!.project_id).toBe("p1");
+    vi.stubEnv("FIREBASE_SERVICE_ACCOUNT_JSON", JSON.stringify({ ...key, private_key: key.private_key.replace(/\n/g, "\\n") }));
+    expect(loadServiceAccount()!.private_key).toBe(key.private_key);
+    vi.stubEnv("FIREBASE_SERVICE_ACCOUNT_JSON", "{not json");
+    expect(() => loadServiceAccount()).toThrow(/not valid JSON/);
+    vi.stubEnv("FIREBASE_SERVICE_ACCOUNT_JSON", JSON.stringify({ project_id: "p1" }));
+    expect(() => loadServiceAccount()).toThrow(/not a Firebase service account key/);
+    vi.stubEnv("FIREBASE_SERVICE_ACCOUNT_JSON", "");
+    expect(loadServiceAccount()).toBeNull();
+  });
+});

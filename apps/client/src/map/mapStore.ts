@@ -13,6 +13,7 @@ import {
 import { create } from "zustand";
 import { localPlayer } from "../game/playerRef";
 import { preloadAssets } from "./modelCache";
+import { serverUrl } from "../net/server";
 
 /**
  * The map currently shown. Fetched from the server's /api/map (a JSON document, see
@@ -62,7 +63,7 @@ const RELOCATE_RANDOM = () => 0.5;
  */
 export async function reloadMap() {
   try {
-    const res = await fetch("/api/map", { cache: "no-cache" });
+    const res = await fetch(serverUrl("/api/map"), { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { map, errors } = parseMapDocument(await res.json());
     if (!map) throw new Error(errors.slice(0, 3).join("; "));
@@ -80,7 +81,7 @@ export async function reloadMap() {
 export async function loadMap() {
   useMapStore.setState({ status: "loading", error: null });
   try {
-    const res = await fetch("/api/map", { cache: "no-cache" });
+    const res = await fetch(serverUrl("/api/map"), { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { map, errors } = parseMapDocument(await res.json());
     if (!map) throw new Error(errors.slice(0, 3).join("; "));

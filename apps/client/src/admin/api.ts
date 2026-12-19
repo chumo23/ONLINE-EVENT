@@ -1,5 +1,6 @@
 /** Small fetch wrapper for /api/admin (Bearer account token, JSON, readable error messages). */
 import { getAuthToken, logOut } from "../auth/authStore";
+import { serverUrl } from "../net/server";
 
 export class ApiError extends Error {
   constructor(
@@ -25,7 +26,7 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
   }
   let res: Response;
   try {
-    res = await fetch(`/api/admin${path}`, { ...init, headers, body });
+    res = await fetch(serverUrl(`/api/admin${path}`), { ...init, headers, body });
   } catch {
     throw new ApiError("Can't reach the server", 0);
   }

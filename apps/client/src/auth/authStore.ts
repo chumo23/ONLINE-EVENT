@@ -1,6 +1,7 @@
 import type { AuthConfigInfo, AuthResponse, AuthUser, CodePurpose } from "@ves/shared";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { serverUrl } from "../net/server";
 
 /**
  * The signed-in account, shared by the game and /admin (same origin, one token).
@@ -36,7 +37,7 @@ async function call<T>(path: string, body?: unknown, token?: string | null): Pro
   if (token) headers.authorization = `Bearer ${token}`;
   let res: Response;
   try {
-    res = await fetch(`/api/auth${path}`, { method: body === undefined ? "GET" : "POST", headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    res = await fetch(serverUrl(`/api/auth${path}`), { method: body === undefined ? "GET" : "POST", headers, body: body === undefined ? undefined : JSON.stringify(body) });
   } catch {
     throw new AuthError("Can't reach the server. Check your connection", 0);
   }

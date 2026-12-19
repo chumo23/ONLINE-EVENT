@@ -7,16 +7,14 @@
  * Uploaded files themselves stay where they are (local folder or S3); only their records move.
  */
 import "../src/env";
-import { readFileSync } from "node:fs";
-import { isAbsolute, resolve } from "node:path";
 import { db } from "../src/db";
 import { objectCount, pack, releaseId } from "../src/data/firebase";
+import { loadServiceAccount } from "../src/data/firebaseKey";
 import { Firestore, type Write } from "../src/data/firestoreRest";
 
-const keyPath = process.env.FIREBASE_SERVICE_ACCOUNT?.trim();
 const emulator = process.env.FIRESTORE_EMULATOR_HOST?.trim();
-if (!keyPath && !emulator) throw new Error("Set FIREBASE_SERVICE_ACCOUNT (path of the key JSON) in .env first");
-const account = keyPath ? JSON.parse(readFileSync(isAbsolute(keyPath) ? keyPath : resolve(import.meta.dirname, "..", keyPath), "utf8")) : null;
+const account = loadServiceAccount();
+if (!account && !emulator) throw new Error("Set FIREBASE_SERVICE_ACCOUNT (path of the key JSON) in .env first");
 const fs = new Firestore(process.env.FIREBASE_PROJECT_ID?.trim() || account?.project_id || "demo-snow-town", account, emulator || undefined);
 
 /** Firestore takes at most 500 writes per commit; maps are big, so keep batches small. */
